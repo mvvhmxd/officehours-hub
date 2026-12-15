@@ -94,7 +94,7 @@ describe('POST /api/slots', () => {
 
 describe('PATCH / cancel / DELETE', () => {
   const futureSlot = (owner: string) =>
-    prisma.slot.findFirstOrThrow({ where: { owner: { email: email(owner) }, startsAt: { gt: new Date() }, allocatedAt: null, mode: 'IN_PERSON' } });
+    prisma.slot.findFirstOrThrow({ where: { owner: { email: email(owner) }, startsAt: { gt: new Date() }, allocatedAt: null, mode: 'IN_PERSON', requests: { none: {} } }, orderBy: [{ startsAt: 'asc' }, { id: 'asc' }] });
 
   it('owner edits a slot (200); ta.karim gets 403; ta.lina gets 404', async () => {
     const slot = await futureSlot('ta.hana');
