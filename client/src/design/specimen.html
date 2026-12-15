@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OfficeHours Hub: design specimen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Host+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  /* specimen-only chrome */
+  .spec-h { font-family: var(--font-ui); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .1em; color: var(--ink-muted); border-top: 2px solid var(--ink); padding-top: var(--s-2); margin: var(--s-7) 0 var(--s-4); font-weight: 700; }
+  .results-layout { display: grid; gap: var(--s-4); }
+  @media (min-width: 64rem) { .results-layout { grid-template-columns: 14rem 1fr; align-items: start; } .filters { position: sticky; top: 1rem; } }
+  .form-layout { display: grid; gap: var(--s-5); }
+  @media (min-width: 48rem) { .form-layout { grid-template-columns: 1fr 1fr; } }
+  .bar { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--s-3); flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="app-shell has-sidebar">
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark" aria-hidden="true"></span>OfficeHours Hub</a>
+    <nav class="topbar-nav" aria-label="Main">
+      <a href="#" aria-current="page">Find</a>
+      <a href="#">My requests</a>
+      <a href="#">Staff</a>
+    </nav>
+    <span class="points-pill" title="Reliability points"><span aria-hidden="true">&#9733;</span> 8 pts<span class="sr-only"> reliability points</span></span>
+  </header>
+
+  <aside class="sidebar" aria-label="Section">
+    <nav>
+      <a href="#" aria-current="page">Find office hours</a>
+      <a href="#">My requests</a>
+      <a href="#">My points</a>
+    </nav>
+  </aside>
+
+  <main id="main" class="app-main">
+    <div class="page-title">
+      <h1>Find office hours</h1>
+      <p class="text-muted" style="margin:0">Open slots for CSE362c-A. Requests close 6 hours before a slot starts.</p>
+    </div>
+
+    <h2 class="spec-h">1 &middot; Find: filter chips + results</h2>
+    <div class="results-layout">
+      <form class="filters stack" role="search" aria-label="Filter slots" onsubmit="return false">
+        <div class="field">
+          <label class="label" for="q">Search TA or course</label>
+          <input class="input" id="q" type="search" placeholder="Hana, CSE362c">
+        </div>
+        <div class="field">
+          <label class="label" for="day">Day</label>
+          <select class="select" id="day"><option>Any day</option><option>Tue 17 Dec</option><option>Wed 18 Dec</option></select>
+        </div>
+        <div class="stack stack-sm">
+          <span class="label" id="mode-l">Mode</span>
+          <div class="chip-row" role="group" aria-labelledby="mode-l">
+            <button class="chip" type="button" aria-pressed="true">In person</button>
+            <button class="chip" type="button" aria-pressed="false">Online</button>
+            <button class="chip" type="button" aria-pressed="false">Has free spots</button>
+          </div>
+        </div>
+      </form>
+
+      <section aria-labelledby="res-h" class="stack">
+        <h2 id="res-h" class="sr-only">Results</h2>
+        <p class="text-muted" role="status" style="margin:0">3 slots found</p>
+
+        <a class="card slot-card" href="#">
+          <div class="slot-date" aria-hidden="true"><span>Tue</span><b>17</b><span>Dec</span></div>
+          <div class="stack stack-sm">
+            <h3 class="card-title">CSE362c Web Design Concepts</h3>
+            <dl class="card-meta">
+              <div><dt>With</dt> <dd>Hana Adel (TA)</dd></div>
+              <div><dt>When</dt> <dd class="num">14:00 to 15:00</dd></div>
+              <div><dt>Where</dt> <dd>Room B-214</dd></div>
+            </dl>
+            <span class="capacity"><span class="capacity-bar" aria-hidden="true"><i class="is-taken"></i><i class="is-taken"></i><i></i><i></i></span> 2 of 4 spots left</span>
+          </div>
+          <span class="btn btn-primary">Request</span>
+        </a>
+
+        <a class="card slot-card" href="#">
+          <div class="slot-date" aria-hidden="true"><span>Wed</span><b>18</b><span>Dec</span></div>
+          <div class="stack stack-sm">
+            <h3 class="card-title">CSE362c Web Design Concepts</h3>
+            <dl class="card-meta">
+              <div><dt>With</dt> <dd>Prof. Nadia Samir</dd></div>
+              <div><dt>When</dt> <dd class="num">11:00 to 12:00</dd></div>
+              <div><dt>Where</dt> <dd>Online (link after booking)</dd></div>
+            </dl>
+            <span class="capacity"><span class="capacity-bar" aria-hidden="true"><i class="is-taken"></i><i></i><i></i><i></i></span> 3 of 4 spots left</span>
+          </div>
+          <span class="btn btn-primary">Request</span>
+        </a>
+        <a class="card slot-card" href="#">
+          <div class="slot-date" aria-hidden="true"><span>Thu</span><b>19</b><span>Dec</span></div>
+          <div class="stack stack-sm">
+            <h3 class="card-title">CSE362c Web Design Concepts</h3>
+            <dl class="card-meta"><div><dt>With</dt> <dd>Karim Fouad (TA)</dd></div><div><dt>When</dt> <dd class="num">09:30 to 10:00</dd></div><div><dt>Where</dt> <dd>Room B-120</dd></div></dl>
+            <span class="capacity">Full: you can still join the waitlist</span>
+          </div>
+          <span class="btn btn-secondary">Request</span>
+        </a>
+      </section>
+    </div>
+
+    <h2 class="spec-h">2 &middot; Slot detail + request form (error state shown)</h2>
+    <div class="form-layout">
+      <section class="card stack" aria-labelledby="sd-h">
+        <h2 id="sd-h" class="card-title">Slot details</h2>
+        <dl class="card-meta" style="flex-direction:column">
+          <div><dt>Course</dt> <dd>CSE362c Web Design Concepts</dd></div>
+          <div><dt>Host</dt> <dd>Hana Adel, TA</dd></div>
+          <div><dt>Time</dt> <dd class="num">Tue 17 Dec, 14:00 to 15:00 (4 x 15 min)</dd></div>
+          <div><dt>Room</dt> <dd>B-214</dd></div>
+          <div><dt>Bring</dt> <dd>Your wireframe draft, laptop</dd></div>
+          <div><dt>Closes</dt> <dd class="num">Tue 17 Dec, 08:00</dd></div>
+        </dl>
+      </section>
+
+      <form class="stack" novalidate aria-labelledby="rf-h">
+        <h2 id="rf-h" class="card-title">Request a time</h2>
+        <div class="alert" role="alert" id="err-sum"><strong>Fix 1 problem before sending.</strong> <a href="#reason">Reason is too long</a></div>
+        <fieldset class="fieldset">
+          <legend class="legend">Priority</legend>
+          <div class="stack stack-sm">
+            <label class="choice"><input type="radio" name="p" value="red"><span class="choice-body"><span class="choice-title"><span class="badge badge-red">Red</span> Urgent</span><span class="hint">Deadline or blocker. Max 2 per week.</span></span></label>
+            <label class="choice"><input type="radio" name="p" value="green" checked><span class="choice-body"><span class="choice-title"><span class="badge badge-green">Green</span> Routine</span><span class="hint">A question that can wait for a free spot.</span></span></label>
+          </div>
+        </fieldset>
+        <div class="field is-invalid">
+          <div class="cluster"><label class="label" for="reason">Reason, one sentence <span class="req" aria-hidden="true">*</span></label><span class="counter is-over" id="cnt" aria-live="polite">53 / 50 words</span></div>
+          <textarea class="textarea" id="reason" aria-invalid="true" aria-describedby="reason-hint reason-err" rows="4">I would like to go through my wireframe draft for the second design assignment because I am not sure whether the navigation structure, the colour choices and the typography scale meet the criteria that were described in the rubric and in the lecture slides last week.</textarea>
+          <span class="hint" id="reason-hint">One sentence, up to 50 words, no line breaks.</span>
+          <span class="error" id="reason-err">Shorten your reason to 50 words or fewer.</span>
+        </div>
+        <div class="cluster"><button class="btn btn-primary" type="submit">Send request</button><a class="btn btn-ghost" href="#">Cancel</a></div>
+      </form>
+    </div>
+
+    <h2 class="spec-h">3 &middot; My requests: status badges + score breakdown</h2>
+    <div class="stack">
+      <article class="card stack" aria-labelledby="r1">
+        <div class="bar"><h3 class="card-title" id="r1">CSE362c &middot; Tue 17 Dec, 14:15 (B-214)</h3><span class="cluster"><span class="badge badge-red">Red priority</span><span class="badge badge-allocated">Allocated</span></span></div>
+        <p style="margin:0">&ldquo;Review my wireframe before Friday&rsquo;s submission.&rdquo;</p>
+        <details class="disclosure"><summary>Score: 80 points (how?)</summary>
+          <dl class="score"><dt>Red request</dt><dd>+50</dd><dt>Unserved last round</dt><dd>+30</dd><dt class="total">Total</dt><dd class="total">80</dd></dl>
+        </details>
+      </article>
+      <article class="card stack" aria-labelledby="r2">
+        <div class="bar"><h3 class="card-title" id="r2">CSE362c &middot; Wed 18 Dec, 11:00 (online)</h3><span class="cluster"><span class="badge badge-green">Green priority</span><span class="badge badge-waitlisted">Waitlisted #2</span></span></div>
+        <p style="margin:0">&ldquo;Ask about the colour contrast rubric.&rdquo;</p>
+        <dl class="score"><dt>Green request</dt><dd>+20</dd><dt>Served last round</dt><dd>&minus;20</dd><dt class="total">Total</dt><dd class="total">0</dd></dl>
+      </article>
+      <article class="card stack" aria-labelledby="r3">
+        <div class="bar"><h3 class="card-title" id="r3">CSE362c &middot; Thu 19 Dec, 09:30</h3><span class="cluster"><span class="badge badge-green">Green priority</span><span class="badge badge-pending">Pending</span><span class="badge badge-booked">Booked</span><span class="badge badge-attended">Attended</span><span class="badge badge-no-show">No-show</span></span></div>
+        <p class="hint" style="margin:0">Badge key: every status has its own icon, border style and label.</p>
+      </article>
+    </div>
+
+    <h2 class="spec-h">4 &middot; Staff bookings table (stacks on mobile)</h2>
+    <div class="table-wrap">
+      <table class="table is-stacked">
+        <caption>Booked: Tue 17 Dec, B-214 (4 spots)</caption>
+        <thead><tr><th scope="col">Time</th><th scope="col">Student</th><th scope="col">Priority</th><th scope="col">Reason</th><th scope="col">Status</th><th scope="col" class="col-actions">Attendance</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Time" class="num">14:00</td><td data-label="Student">Ali Hassan (group rep.)</td><td data-label="Priority"><span class="badge badge-red">Red</span></td><td data-label="Reason">Group question on the navigation pattern.</td><td data-label="Status"><span class="badge badge-booked">Booked</span></td>
+            <td class="col-actions"><div class="cluster"><button class="btn btn-secondary btn-sm" type="button" aria-label="Mark Ali Hassan attended">Attended</button><button class="btn btn-danger btn-sm" type="button" aria-label="Mark Ali Hassan no-show">No-show</button></div></td></tr>
+          <tr><td data-label="Time" class="num">14:15</td><td data-label="Student">Mona Khaled</td><td data-label="Priority"><span class="badge badge-green">Green</span></td><td data-label="Reason">Review my wireframe draft.</td><td data-label="Status"><span class="badge badge-attended">Attended</span></td>
+            <td class="col-actions"><span class="text-muted">Marked 15:20, +1 pt</span></td></tr>
+          <tr><td data-label="Time" class="num">14:30</td><td data-label="Student">Omar Nabil</td><td data-label="Priority"><span class="badge badge-red">Red</span></td><td data-label="Reason">Stuck on the grid layout exercise.</td><td data-label="Status"><span class="badge badge-no-show">No-show</span></td>
+            <td class="col-actions"><span class="text-muted">Marked 15:20, &minus;3 pts</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="spec-h">5 &middot; Empty state</h2>
+    <div class="empty-state">
+      <h3>No open office hours match</h3>
+      <p class="text-muted">Try another day or clear the filters. New slots appear when your TAs publish them.</p>
+      <a class="btn btn-secondary" href="#" style="display:inline-flex">Clear filters</a>
+    </div>
+
+    <h2 class="spec-h">6 &middot; Buttons</h2>
+    <div class="cluster">
+      <button class="btn btn-primary">Primary</button><button class="btn btn-secondary">Secondary</button><button class="btn btn-danger">Danger</button><button class="btn btn-ghost">Ghost</button><button class="btn btn-primary" disabled>Disabled</button>
+    </div>
+  </main>
+</div>
+<script>
+  // word counter demo
+  const ta = document.getElementById('reason'), cnt = document.getElementById('cnt');
+  ta.addEventListener('input', () => {
+    const n = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0;
+    cnt.textContent = n + ' / 50 words';
+    cnt.classList.toggle('is-over', n > 50);
+  });
+</script>
+</body>
+</html>
