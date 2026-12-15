@@ -1,0 +1,215 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  STUDENT
+  TA
+  PROFESSOR
+}
+
+enum SlotMode {
+  IN_PERSON
+  ONLINE
+}
+
+enum SlotStatus {
+  OPEN
+  CANCELLED
+}
+
+enum Priority {
+  RED
+  GREEN
+}
+
+enum RequestStatus {
+  PENDING
+  ALLOCATED
+  WAITLISTED
+  WITHDRAWN
+}
+
+enum BookingStatus {
+  BOOKED
+  ATTENDED
+  NO_SHOW
+}
+
+enum PointsReason {
+  ATTENDED
+  NO_SHOW
+  SEMESTER_START
+}
+
+model User {
+  id             String   @id @default(cuid())
+  email          String   @unique
+  passwordHash   String
+  name           String
+  role           Role
+  points         Int      @default(10)
+  suspendedUntil DateTime?
+  failedLogins   Int      @default(0)
+  lockedUntil    DateTime?
+  createdAt      DateTime @default(now())
+
+  representing  CourseGroup?    @relation("GroupRepresentative")
+  enrollments   Enrollment[]
+  assignments   StaffAssignment[]
+  slots         Slot[]
+  requests      Request[]
+  bookings      Booking[]       @relation("BookingStudent")
+  pointsEntries PointsEntry[]
+  sessions      Session[]
+}
+
+model Department {
+  id      String   @id @default(cuid())
+  code    String   @unique
+  name    String
+  courses Course[]
+}
+
+model Course {
+  id           String   @id @default(cuid())
+  code         String   @unique
+  name         String
+  departmentId String
+  department   Department @relation(fields: [departmentId], references: [id])
+  groups       CourseGroup[]
+  assignments  StaffAssignment[]
+  slots        Slot[]
+}
+
+model CourseGroup {
+  id               String  @id @default(cuid())
+  name             String
+  courseId         String
+  representativeId String? @unique
+  course           Course  @relation(fields: [courseId], references: [id])
+  representative   User?   @relation("GroupRepresentative", fields: [representativeId], references: [id])
+  enrollments      Enrollment[]
+  slots            Slot[]
+
+  @@unique([courseId, name])
+}
+
+model Enrollment {
+  userId  String
+  groupId String
+  user    User        @relation(fields: [userId], references: [id])
+  group   CourseGroup @relation(fields: [groupId], references: [id])
+
+  @@id([userId, groupId])
+}
+
+model StaffAssignment {
+  userId   String
+  courseId String
+  user     User   @relation(fields: [userId], references: [id])
+  course   Course @relation(fields: [courseId], references: [id])
+
+  @@id([userId, courseId])
+}
+
+model Slot {
+  id                 String     @id @default(cuid())
+  ownerId            String
+  courseId           String
+  groupId            String
+  mode               SlotMode
+  room               String?
+  meetingLink        String?
+  startsAt           DateTime
+  endsAt             DateTime
+  appointmentMinutes Int        @default(15)
+  whatToBring        String?
+  status             SlotStatus @default(OPEN)
+  allocatedAt        DateTime?
+  createdAt          DateTime   @default(now())
+  updatedAt          DateTime   @updatedAt
+
+  owner    User        @relation(fields: [ownerId], references: [id])
+  course   Course      @relation(fields: [courseId], references: [id])
+  group    CourseGroup @relation(fields: [groupId], references: [id])
+  requests Request[]
+  bookings Booking[]
+
+  @@index([courseId, startsAt])
+  @@index([ownerId])
+}
+
+model Request {
+  id               String        @id @default(cuid())
+  slotId           String
+  studentId        String
+  priority         Priority
+  reason           String
+  isGroup          Boolean       @default(false)
+  groupQuestions   String?
+  status           RequestStatus @default(PENDING)
+  score            Int
+  scoreBreakdown   Json
+  waitlistPosition Int?
+  createdAt        DateTime      @default(now())
+
+  slot    Slot     @relation(fields: [slotId], references: [id])
+  student User     @relation(fields: [studentId], references: [id])
+  booking Booking?
+
+  @@unique([slotId, studentId])
+  @@index([studentId])
+}
+
+model Booking {
+  id         String        @id @default(cuid())
+  requestId  String        @unique
+  slotId     String
+  studentId  String
+  startsAt   DateTime
+  endsAt     DateTime
+  status     BookingStatus @default(BOOKED)
+  note       String?
+  markedById String?
+  markedAt   DateTime?
+
+  request Request @relation(fields: [requestId], references: [id])
+  slot    Slot    @relation(fields: [slotId], references: [id])
+  student User    @relation("BookingStudent", fields: [studentId], references: [id])
+  points  PointsEntry[]
+
+  @@unique([slotId, startsAt])
+}
+
+model PointsEntry {
+  id             String       @id @default(cuid())
+  studentId      String
+  bookingId      String?
+  requestedDelta Int
+  appliedDelta   Int
+  reason         PointsReason
+  balanceAfter   Int
+  createdAt      DateTime     @default(now())
+
+  student User     @relation(fields: [studentId], references: [id])
+  booking Booking? @relation(fields: [bookingId], references: [id])
+
+  @@index([studentId])
+}
+
+model Session {
+  id         String   @id
+  userId     String
+  csrfToken  String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
