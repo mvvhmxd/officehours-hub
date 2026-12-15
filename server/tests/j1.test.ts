@@ -21,9 +21,9 @@ describe('J1 GET /api/slots', () => {
     expect(res.statusCode).toBe(200);
     expect(items.length).toBe(5);
     expect(Object.keys(items[0]!).sort()).toEqual(
-      ['allocated', 'capacity', 'course', 'endsAt', 'group', 'id', 'mode', 'owner', 'remaining', 'requestDeadline', 'room', 'startsAt', 'whatToBring'].sort(),
+      ['allocated', 'capacity', 'course', 'endsAt', 'group', 'id', 'mode', 'owner', 'remaining', 'requested', 'requestDeadline', 'room', 'startsAt', 'whatToBring'].sort(),
     );
-    expect(items[0]!.owner).toEqual({ name: expect.any(String), role: expect.stringMatching(/^(ta|professor)$/) });
+    expect(items[0]!.owner).toEqual({ id: expect.any(String), name: expect.any(String), role: expect.stringMatching(/^(ta|professor)$/) });
     // sorted by start time, all in the future for a student
     const times = items.map((i) => Date.parse(i.startsAt));
     expect([...times].sort((a, b) => a - b)).toEqual(times);

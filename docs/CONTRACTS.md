@@ -46,7 +46,7 @@ Auth: cookie `ohh_session` (HttpOnly, SameSite=Lax, Secure in production, 8h). E
 | POST /api/auth/login | any | 200 `{user, csrfToken}` | `{email, password}`; 401 on bad creds (generic) |
 | POST /api/auth/logout | authed | 204 | |
 | GET /api/auth/me | authed | 200 `{user, csrfToken}` | user = `{id,name,email,role,points,suspendedUntil}` |
-| GET /api/courses | authed | 200 `[{id,code,name}]` | courses in the user's scope |
+| GET /api/courses | authed | 200 `[{id,code,name,groups:[{id,name}]}]` | courses in the user's scope; students get only their own groups |
 | GET /api/slots | authed | 200 `{items:[SlotSummary]}` | query: `q` (staff name or course code/name), `course` (code), `mode` (online/in_person), `day` (YYYY-MM-DD), `available` (true) |
 | GET /api/slots/:id | visible | 200 `SlotDetail` | 404 if not visible |
 | POST /api/slots | TA/prof | 201 `SlotDetail` | `{courseId, groupId, mode, room?, meetingLink?, startsAt, endsAt, appointmentMinutes, whatToBring?}`; must be assigned to the course; online needs meetingLink, in_person needs room |
@@ -61,7 +61,7 @@ Auth: cookie `ohh_session` (HttpOnly, SameSite=Lax, Secure in production, 8h). E
 | PATCH /api/bookings/:id/status | owner | 200 `BookingView` | `{status:"attended"|"no_show", note?}` |
 | GET /api/me/points | student | 200 `{balance, suspendedUntil, history:[…]}` | |
 
-`SlotSummary` = `{id, owner:{name, role}, course:{code,name}, group:{name}, startsAt, endsAt, mode, room, whatToBring, capacity, remaining, requestDeadline, allocated}` — **never** `meetingLink`. `SlotDetail` = summary + `meetingLink` only for the owner or a student with a BOOKED booking on an online slot. `RequestView` = `{id, slot:SlotSummary, priority, reason, isGroup, status, score, scoreBreakdown, waitlistPosition, booking: {startsAt, endsAt, status, meetingLink?} | null, createdAt}`.
+`SlotSummary` = `{id, owner:{id, name, role}, course:{code,name}, group:{id, name}, startsAt, endsAt, mode, room, whatToBring, capacity, remaining, requested, requestDeadline, allocated}` — **never** `meetingLink`. `SlotDetail` = summary + `meetingLink` only for the owner or a student with a BOOKED booking on an online slot. `RequestView` = `{id, slot:SlotSummary, priority, reason, isGroup, status, score, scoreBreakdown, waitlistPosition, booking: {startsAt, endsAt, status, meetingLink?} | null, createdAt}`.
 
 ## Seed (`server/prisma/seed.ts`, synthetic, times relative to now)
 

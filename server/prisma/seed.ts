@@ -1,7 +1,8 @@
 import 'dotenv/config';
 import { pathToFileURL } from 'node:url';
-import { PrismaClient, type Priority, type Role } from '@prisma/client';
+import { PrismaClient, type Prisma, type Priority, type Role } from '@prisma/client';
 import bcrypt from 'bcryptjs';
+import { computePreviousRounds, scoreRequest } from '../src/domain/allocation.js';
 
 export const DEMO_PASSWORD = 'Demo!2026'; // demo value only
 const DOMAIN = '@demo.msa.test';
@@ -141,6 +142,16 @@ export async function seed(prisma: PrismaClient) {
   // youssef: balance 3 (started with +2 in this synthetic data, +1 for attending yesterday's slot)
   await pts(youssef.id, 2, 2, 'SEMESTER_START');
   await pts(youssef.id, 1, 3, 'ATTENDED', pBooking.id);
+
+  // ---- Score seeded pending requests the same way POST /api/requests does ----
+  const pendingRows = await prisma.request.findMany({ where: { status: 'PENDING' }, include: { slot: { include: { group: true } } } });
+  for (const r of pendingRows) {
+    const previousRounds = await computePreviousRounds(prisma, r.studentId, r.slot.courseId, r.slot.startsAt);
+    const { score, breakdown } = scoreRequest({
+      priority: r.priority, isGroup: r.isGroup, isRepresentative: r.slot.group.representativeId === r.studentId, previousRounds,
+    });
+    await prisma.request.update({ where: { id: r.id }, data: { score, scoreBreakdown: breakdown as unknown as Prisma.InputJsonValue } });
+  }
 }
 
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
