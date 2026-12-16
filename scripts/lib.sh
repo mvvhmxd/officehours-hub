@@ -56,7 +56,8 @@ stop_server() {
   local p; p="$(lsof -ti tcp:$API_PORT -sTCP:LISTEN || true)"
   [ -n "$p" ] && kill $p 2>/dev/null || true
   for _ in $(seq 1 20); do server_up || break; sleep 0.25; done
-  pkill -f "tsx.*src/index.ts" -P 1 2>/dev/null || true
+  # Only the process that listens on our own port is stopped. Never use pkill/killall here:
+  # on macOS `pkill -f PATTERN -P 1` ORs the criteria and kills every launchd child (whole login session).
 }
 cleanup() { [ "$STARTED_SERVER" = 1 ] && stop_server; rm -rf "$WORK"; }
 trap cleanup EXIT
