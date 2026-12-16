@@ -70,7 +70,7 @@ D1: dashboards, surveys, group sessions, appeals, notifications, PWA, mobile app
 D4: it needs extra infrastructure and does not run on serverless. Allocation is triggered by the owner, or lazily by `maybeAutoAllocate`/`autoAllocateDue` on reads after the cutoff (`startsAt - 6h`), both through the same locked, idempotent `runAllocation`. Trade-off: it happens at first read, not at the exact cutoff; requests are closed by then, so the result is the same.
 
 **15. What was AI used for and how did you check it?**
-`[[CONFIRM against the course AI-use rule and your own memory; write only what is true]]`. Safe structure for the answer: name the tasks (for example drafting code, tests and documentation), then the checks: we ran the full test suite (145 pass locally and in CI), read the code we claim to understand, ran the scripted journeys against a real database and read the transcripts, and we can explain each file listed under "things to read tonight". If you cannot explain a part, say so.
+We used Claude (Anthropic) to draft most of the code, tests, scripts and documents from our approved proposal and instructions. We set the scope, rules and decisions, ran the tests and the journeys, and checked every reported result against the evidence files. Say only what is true for you personally. Safe structure for the answer: name the tasks (for example drafting code, tests and documentation), then the checks: we ran the full test suite (145 pass locally and in CI), read the code we claim to understand, ran the scripted journeys against a real database and read the transcripts, and we can explain each file listed under "things to read tonight". If you cannot explain a part, say so.
 
 Extra short answers: **Why Fastify and Prisma?** Approved stack (D2, D5). **Why one error shape?** `registerErrorHandler` in `S:errors.ts` maps AppError, Zod errors and unknown errors to `{error:{code,message,fields?}}`; unknown errors give a generic 500 with details only in the log (SEC-16). **How is a meeting link protected?** `SlotSummary` never has it; `SlotDetail` includes it only for the owner or a booked student (SEC-15).
 
@@ -139,11 +139,41 @@ React escapes text output; no `dangerouslySetInnerHTML` anywhere in `client/src`
 D1 list (dashboards, notifications, PWA, etc.). UI-specific: no real-device testing `[[TBD]]`, no notifications, no waitlist promotion UI. Next: waitlist promotion, points restore path, per-IP rate limit.
 
 **15. How did you use AI and check it?**
-`[[CONFIRM against the course AI-use rule]]`. Structure: tasks it helped with; then your checks: ran the app, ran tests (145 pass, CI green), read the diffs, can explain each file in the list below, and verified behaviour in the browser with the keyboard. If you did not check something, say so.
+We used Claude (Anthropic) to draft most of the code, tests, scripts and documents from our approved proposal and instructions. We set the scope, rules and decisions, ran the tests and the journeys, and checked every reported result against the evidence files. Say only what is true for you personally. Structure: tasks it helped with; then your checks: ran the app, ran tests (145 pass, CI green), read the diffs, can explain each file in the list below, and verified behaviour in the browser with the keyboard. If you did not check something, say so.
 
 Extra short answers: **Why Georgia/Fraunces and blue?** The "Exercise Book" identity in `docs/design-system.md`: paper background, ballpoint-blue accent used only for actions, links, focus. **What does the demo prove that tests do not?** The journeys end to end in a real browser with a real database, and the restart.
 
 ---
+
+# Part C: Mohamed Mostafa (testing, evidence, diagnosis, report, slides)
+
+## C1. Two-minute walkthrough: how we prove J3 worked, not just that it returned 200
+
+1. "The rule from the course is that a 200 does not prove the business result, so every journey script checks the database too." Open `scripts/lib.sh`: `api()` sends the real curl request, saves the response next to the transcript and records PASS/FAIL against the expected status; `sql()` and `expect_sql()` run psql and compare a value.
+2. Open `scripts/evidence-j3.sh`. It re-seeds the evidence database, starts the API on its own port, logs in ta.hana, ta.karim and ta.lina, and finds the past slot and s.omar's booking with SQL.
+3. Before the change it prints the booking status, the student's points and the number of ledger rows. Then `PATCH /api/bookings/:id/status {"status":"no_show"}` as ta.hana → 200.
+4. After: booking is `NO_SHOW`, a new `PointsEntry` with −3, and points dropped by exactly 3 (10 → 7). That is `expect_sql`, not a screenshot.
+5. Then the refusals, each followed by the same SQL to show nothing changed: ta.karim (same course, not owner) 403, ta.lina (other course) 404, marking twice 409, a booking that has not ended 400 `TOO_EARLY`.
+6. Show `evidence/journeys/J3/transcript.md` ending with "Summary: 0 failing assertion(s)", and `restart/transcript.md`, where the server is killed and restarted and the diffs show no differences.
+7. Browser side: `e2e/j3.spec.ts` does the same journey through the UI and reloads the page to check persistence; `playwright.config.ts` runs every spec in Chromium, Firefox and WebKit at 375 and 1280 px.
+
+## C2. Fifteen likely questions
+
+1. **What is the difference between your server tests and your e2e tests?** Server tests (`server/tests/*`, Vitest) call the API in-process with `app.inject()` against a test database and check status, body and stored rows. E2E tests (`e2e/*`, Playwright) drive a real browser against the running client and API, so they also cover the UI, routing, state and rendering.
+2. **How do tests avoid affecting each other?** Server: `beforeEach(resetDb)` re-seeds the test database before every test, and `fileParallelism: false` runs files one at a time. E2E: its own database `officehours_e2e`, re-seeded in `global-setup.ts`, one worker.
+3. **Why separate databases?** So tests never touch the dev or demo data, and the evidence scripts use `officehours_evidence`; `lib.sh` refuses to run against any other database.
+4. **Which test proves the business rule?** `allocation.test.ts` "BUSINESS RULE: reference scenario": capacity 2, scores 90/80/50/30, ali and mona allocated, sara and omar waitlisted 1 and 2, checked in the DB. Two negative controls change mona's history and her score changes to 30 and 50, which shows the test would fail if the rule were wrong.
+5. **How did you test concurrency?** Two simultaneous allocate calls with `Promise.all` give one set of bookings (row lock), and two simultaneous attendance marks give one 200, one 409 and one ledger row.
+6. **What does axe check, and what does it not check?** Automated WCAG 2.2 A/AA rules (contrast, labels, roles, landmarks) on six pages; results in `evidence/quality/axe/`. It cannot judge whether text makes sense or whether focus order is logical, so `keyboard.spec.ts` completes login, J1 and J2 with only the keyboard and checks visible focus and the skip link.
+7. **Why three engines?** Chromium covers Chrome and Edge, Firefox its own engine, WebKit is Safari's engine. We did not test on physical phones; that is stated in the report.
+8. **Describe defect 01.** At 375 px the stacked table caption wrapped one word per line, because the table became `display:block` while the caption kept `display: table-caption`. Fix: `app.css:100-102`. We reproduced it by disabling that rule, took the before screenshot, restored the file byte-identically (`defect-01-restore-diff.txt`) and took the after screenshot.
+9. **What was the insufficient-evidence case?** A test that failed only in CI with a unique-constraint error. The log did not show which slot the test picked. Extra evidence: reset per test and serial files ruled out leaking state, SQL showed two matching slots, the query had no `orderBy`, and the next CI run passed. Forcing the order reproduced it locally. Fix: pick only slots without requests, with an explicit order (commit 96a1447).
+10. **How do you know the transcripts are real and not edited?** Each one is generated by a script you can re-run (`bash scripts/evidence-j2.sh`); the PASS/FAIL lines are computed from the responses and SQL. Only the session cookie and CSRF token are redacted, by `sed`/`jq`.
+11. **What is in network.json?** The browser's own list of `/api` requests captured during the UI session: the action, the request and the status. It links the click to the HTTP request.
+12. **What is regression evidence here?** GitHub Actions runs the type check and all 145 server tests on every push; the run history shows the failing run and the fixed run.
+13. **How was the setup tested?** A fresh clone into an empty folder, two empty databases, only the README steps: install, migrate, seed, tests, build, login (`evidence/quality/clean-clone-check.md`).
+14. **What would you test next?** A dedicated assertion for the caption width (added to `responsive.spec.ts`), physical devices, load on allocation, and the hardening of unordered `findFirst` calls in two test files.
+15. **How did you use AI, and how did you check it?** Claude drafted most code, tests and documents. We ran every test and script ourselves and compared each claim in the report with a file in `evidence/`; claims without a run behind them were not written.
 
 # Things to read tonight (the 10 most important files)
 

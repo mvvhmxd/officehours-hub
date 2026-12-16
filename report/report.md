@@ -2,6 +2,7 @@
 
 - Anas Mohamed, Student ID 232877, anas.mohmed7@msa.edu.eg
 - Mahmoud Balash, Student ID 233111, mahmoud.mohamed102@msa.edu.eg
+- Mohamed Mostafa, Student ID [[MM_ID]], [[MM_EMAIL]]
 
 CSE5531/CSE362c | Web Design Concepts | Dr. Ahmed Ayoub
 Department of Computer Systems Engineering, MSA University
@@ -72,7 +73,7 @@ In local development, Vite serves the client on port 5173 and proxies `/api` to 
 
 ## 5.2 Module structure
 
-- `client/src/features/{slots,requests,bookings,auth}`: each feature has `state.ts` (reducer and actions), `selectors.ts` (derived values) and `api.ts`; one `api/client.ts` adds the CSRF header and maps the error format.
+- `client/src/features/{auth,bookings,find,myRequests,request,slots,staffSlots}`: each feature has `state.ts` (reducer and actions), `selectors.ts` (derived values) and `api.ts`; one `api/client.ts` adds the CSRF header and maps the error format.
 - `client/src/pages/`: the routes `/login`, `/find`, `/slots/:id`, `/my-requests`, `/staff/slots`, `/staff/slots/:id/bookings`.
 - `server/src/`: `app.ts` (`buildApp()`), `index.ts` (listener), `routes/*.ts`, `permissions.ts` (scope and ownership), `domain/allocation.ts` (pure scoring and allocation), `domain/attendance.ts`, `auth/session.ts`, `errors.ts`.
 - `server/prisma/`: `schema.prisma`, migration, `seed.ts`. Tests: `server/tests/` (Vitest with `app.inject()`) and `e2e/` (Playwright with axe).
@@ -221,7 +222,7 @@ Full write-up and logs: `evidence/diagnosis/insufficient-evidence-01.md`.
 | axe violations | [[AXE]] |
 | Keyboard-only J1 and J2 | [[KEYBOARD]] |
 | CI on the tagged commit | [[CI_TAG]] |
-| Setup from README | Followed step by step on a fresh database (migrate, seed, health, login, slot list through the Vite proxy): all worked (`evidence/quality/setup-check.md`) |
+| Setup from README | Fresh clone into an empty folder with two empty databases: install, migrate, seed, 145/145 tests, type check, build, API login and slot list all worked (`evidence/quality/clean-clone-check.md`, `setup-check.md`) |
 
 **Discussion.** The numbers show that the rules are enforced by the server and not only by the interface: every refusal in the J2 and J3 transcripts leaves the database unchanged, which a status code alone would not prove. The hardest journey to verify was J2, because the weekly and red limits depend on ISO weeks and on the seeded history; the evidence script had to create its slots in a clean ISO week two weeks ahead so the limits started from zero. The seeded allocation produced an order we consider fair: the representative's group request ranks first, the student who was not served last round comes before a new requester, and the student served last round comes last. What surprised us was that the most instructive failure was in a test rather than the application (section 10.2).
 
@@ -268,11 +269,17 @@ OfficeHours Hub implements the three required journeys with server-enforced scop
 
 # 17 Individual Contributions
 
-[[CONTRIBUTIONS]]
+| Member | Area owned | Main files |
+|---|---|---|
+| Mahmoud Balash (233111) | API, data model, allocation and scoring, security, CI | `server/src/routes/*`, `server/src/domain/allocation.ts`, `server/src/permissions.ts`, `server/src/auth/session.ts`, `server/prisma/schema.prisma`, `docs/security.md`, `.github/workflows/ci.yml` |
+| Anas Mohamed (232877) | User interface, state management, accessibility, responsive design, live demo | `client/src/pages/*`, `client/src/features/*` (`state.ts`, `selectors.ts`), `client/src/styles/app.css`, `client/src/design/tokens.css`, `docs/state-plan.md`, `presentation/demo-script.md` |
+| Mohamed Mostafa ([[MM_ID]]) | Testing and evidence: browser tests, journey evidence, both diagnoses, report and slides | `e2e/*`, `scripts/*`, `evidence/*`, `report/`, `presentation/slides.pptx` |
+
+Shared: the scope decisions D1-D9 (`docs/decisions.md`), review of the frozen contract (`docs/CONTRACTS.md`) and defense rehearsal.
 
 # 18 AI-Use Statement
 
-[[AI_USE]]
+We used Claude (Anthropic), an AI coding assistant, throughout the project. It drafted most of the code, tests, scripts and documentation, including this report, from our approved proposal and our instructions. We set the scope, the business rules and the decisions D1-D9, reviewed the output, ran the tests and the three journeys, and checked every result in this report against the stored data and the evidence files. No result was written without a real run behind it. Each member can explain the part of the system listed under their name in section 17.
 
 # Appendix A Evidence Index
 

@@ -40,8 +40,16 @@ def set_text(p, text, bold=None):
 set_text(title_p, 'Project Report')
 set_text(proj_p, cover['title'])
 info = [l.strip()[2:] for l in cover_lines if l.strip().startswith('- ')]
+import copy
 for k, line in enumerate(info[:2]):
     set_text(paras[2 + k], line)
+last = paras[3]
+for line in info[2:]:
+    el = copy.deepcopy(last._element)
+    last._element.addnext(el)
+    newp = docx.text.paragraph.Paragraph(el, last._parent)
+    set_text(newp, line)
+    last = newp
 extra = [l.strip() for l in cover_lines if l.strip() and not l.startswith('#') and not l.strip().startswith('- ')
          and not l.startswith('**') and not l.startswith('CSE5531') and not l.startswith('Department') and not l.startswith('Fall')]
 anchor = paras[6]
