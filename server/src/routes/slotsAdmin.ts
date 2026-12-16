@@ -8,19 +8,19 @@ import { assertSlotOwner, assertSlotVisible, isAssignedToCourse } from '../permi
 
 const idParam = z.object({ id: z.string().min(1).max(64) });
 const dt = (label: string) =>
-  z.string({ required_error: `${label} is required.` }).refine((s) => !Number.isNaN(Date.parse(s)), `${label} must be a valid date-time.`).transform((s) => new Date(s));
+  z.string({ error: `${label} is required.` }).refine((s) => !Number.isNaN(Date.parse(s)), `${label} must be a valid date-time.`).transform((s) => new Date(s));
 const text = (max: number) => z.string().trim().max(max, `Must be ${max} characters or fewer.`);
 
 const createSchema = z
   .object({
-    courseId: z.string({ required_error: 'Course is required.' }).min(1, 'Course is required.'),
-    groupId: z.string({ required_error: 'Group is required.' }).min(1, 'Group is required.'),
-    mode: z.enum(['online', 'in_person'], { errorMap: () => ({ message: 'Mode must be online or in_person.' }) }),
+    courseId: z.string({ error: 'Course is required.' }).min(1, 'Course is required.'),
+    groupId: z.string({ error: 'Group is required.' }).min(1, 'Group is required.'),
+    mode: z.enum(['online', 'in_person'], { error: 'Mode must be online or in_person.' }),
     room: text(80).optional().nullable(),
     meetingLink: text(300).optional().nullable(),
     startsAt: dt('Start time'),
     endsAt: dt('End time'),
-    appointmentMinutes: z.number({ required_error: 'Appointment length is required.' }).int('Must be a whole number.').min(5, 'At least 5 minutes.').max(120, 'At most 120 minutes.'),
+    appointmentMinutes: z.number({ error: 'Appointment length is required.' }).int('Must be a whole number.').min(5, 'At least 5 minutes.').max(120, 'At most 120 minutes.'),
     whatToBring: text(300).optional().nullable(),
   })
   .strict();

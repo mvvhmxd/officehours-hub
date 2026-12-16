@@ -7,7 +7,7 @@ import { markAttendance } from '../domain/attendance.js';
 
 const statusSchema = z
   .object({
-    status: z.enum(['attended', 'no_show'], { errorMap: () => ({ message: 'Status must be attended or no_show.' }) }),
+    status: z.enum(['attended', 'no_show'], { error: 'Status must be attended or no_show.' }),
     note: z.string().max(500, 'Note must be 500 characters or fewer.').optional(),
   })
   .strict();
