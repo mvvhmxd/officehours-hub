@@ -1,9 +1,8 @@
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { DATABASE_URL } from './env';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const root = path.resolve(__dirname, '..');
 
 /** Wipes and re-seeds the dedicated e2e database (synthetic demo data, times relative to now). */
 export function reseed() {

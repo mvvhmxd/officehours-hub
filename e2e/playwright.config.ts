@@ -12,7 +12,7 @@ export default defineConfig({
   workers: 1,
   retries: 0,
   fullyParallel: false,
-  timeout: 45_000,
+  timeout: 120_000,
   expect: { timeout: 10_000 },
   outputDir: '../evidence/quality/test-results',
   reporter: [

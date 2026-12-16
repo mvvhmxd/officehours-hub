@@ -14,12 +14,12 @@ test.describe('J1 find office hours', () => {
     await expect(cards.first()).toBeVisible();
     const all = await cards.count();
     expect(all).toBeGreaterThanOrEqual(4);
-    await expect(page.getByText('CSE362c Web Design Concepts').first()).toBeVisible();
+    await expect(cards.first()).toContainText('CSE362c Web Design Concepts');
     await expect(page.getByText('LANG101')).toHaveCount(0);
     await expect(page.getByRole('status').filter({ hasText: 'slots found' })).toHaveText(`${all} slots found`);
 
     // mode filter
-    const online = page.getByRole('button', { name: 'Online', exact: true });
+    const online = page.getByRole('button', { name: /^(✓ )?Online$/ });
     await online.click();
     await expect(online).toHaveAttribute('aria-pressed', 'true');
     await expect(page).toHaveURL(/[?&]mode=online/);
@@ -33,7 +33,7 @@ test.describe('J1 find office hours', () => {
     await expect(page).not.toHaveURL(/mode=/);
 
     // course filter
-    await page.getByLabel('Course').selectOption('CSE362c');
+    await page.getByLabel('Course', { exact: true }).selectOption('CSE362c');
     await expect(page).toHaveURL(/[?&]course=CSE362c/);
     await expect(cards.first()).toBeVisible();
     for (const t of await cards.allInnerTexts()) expect(t).toContain('CSE362c');
@@ -65,8 +65,8 @@ test.describe('J1 find office hours', () => {
   test('filters are restored from the URL', async ({ page }) => {
     await uiLogin(page, 's.ali');
     await page.goto('/find?mode=online&course=CSE362c');
-    await expect(page.getByRole('button', { name: 'Online', exact: true })).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.getByLabel('Course')).toHaveValue('CSE362c');
+    await expect(page.getByRole('button', { name: /^(✓ )?Online$/ })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByLabel('Course', { exact: true })).toHaveValue('CSE362c');
   });
 
   test('s.layla sees LANG101 only', async ({ page }) => {
