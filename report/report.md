@@ -235,7 +235,7 @@ Full write-up and logs: `evidence/diagnosis/insufficient-evidence-01.md`.
 | axe violations | 0 violations of any impact in 42 scans (7 pages × 6 projects), WCAG 2.2 A/AA rules (`evidence/quality/axe/`) |
 | Keyboard-only J1 and J2 | Yes: `keyboard.spec.ts` completes login, J1 filters and the J2 form with the keyboard only and checks visible focus and the skip link, in all six projects |
 | CI on the tagged commit | [[CI_TAG]] |
-| Setup from README | Fresh clone into an empty folder with two empty databases: install, migrate, seed, 145/145 tests, type check, build, API login and slot list all worked (`evidence/quality/clean-clone-check.md`, `setup-check.md`) |
+| Setup from README | Fresh clone into an empty folder with two empty databases: install, both migrations, seed, 167/167 tests, type check, build, API login, slot list and matchmaker profile all worked (`evidence/quality/clean-clone-check.md`, `setup-check.md`) |
 
 **Discussion.** The numbers show that the rules are enforced by the server and not only by the interface: every refusal in the J2 and J3 transcripts leaves the database unchanged, which a status code alone would not prove. The hardest journey to verify was J2, because the weekly and red limits depend on ISO weeks and on the seeded history; the evidence script had to create its slots in a clean ISO week two weeks ahead so the limits started from zero. The seeded allocation produced an order we consider fair: the representative's group request ranks first, the student who was not served last round comes before a new requester, and the student served last round comes last. What surprised us was that the most instructive failure was in a test rather than the application (section 10.2).
 
