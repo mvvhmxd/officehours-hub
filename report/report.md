@@ -19,7 +19,7 @@ OfficeHours Hub is a web application for booking office hours with teaching assi
 
 The report covers the three required journeys: J1 browse, J2 create with server validation and persistence, and J3 authorised update. The stack is React with TypeScript, Fastify, Prisma and PostgreSQL, as approved in the proposal. We deliberately left out the larger proposal items (dean dashboards, surveys, group sessions, appeals, notifications, PWA) so that the core could be built, tested and explained properly.
 
-Results: 145 of 145 server tests pass locally and in GitHub Actions (run 49674392115 and every later push), including 19 security tests that each attempt an attack, the 90/80/50/30 allocation scenario and two concurrency tests. Scripted journey evidence for J1, J2, J3 and a server restart finished with 0 failing assertions, each checked against the stored data with SQL. [[E2E_SUMMARY]] Known limitations are in section 13.
+Results: 145 of 145 server tests pass locally and in GitHub Actions (run 49674392115 and every later push), including 19 security tests that each attempt an attack, the 90/80/50/30 allocation scenario and two concurrency tests. Scripted journey evidence for J1, J2, J3 and a server restart finished with 0 failing assertions, each checked against the stored data with SQL. In the browser, 147 Playwright tests pass (0 failed) across Chromium, Firefox and WebKit at 375 px and 1280 px, and 36 axe scans report 0 accessibility violations. Known limitations are in section 13.
 
 # 2 Introduction
 
@@ -191,7 +191,7 @@ Test data uses a separate `TEST_DATABASE_URL`; the database is reset and re-seed
 - **Reproduction:** with the fix rule disabled, sign in as ta.hana, open `/staff/slots` at 375 × 812 (Figure 4, left).
 - **Root cause:** below 48 rem `.table.is-stacked` becomes `display: block` so each row turns into a card, but the `<caption>` kept its default `display: table-caption`. Outside a table box it is wrapped in an anonymous table whose width is the caption's min-content, so every word wraps.
 - **Fix:** `client/src/styles/app.css:100-102`: `.table.is-stacked caption { display: block; width: 100%; }` inside the mobile media query.
-- **After:** the caption fits on one line and the card layout is normal (Figure 4, right). The file was restored byte-identically after the "before" capture (`evidence/diagnosis/defect-01-restore-diff.txt`). [[DEFECT_GUARD]]
+- **After:** the caption fits on one line and the card layout is normal (Figure 4, right). The file was restored byte-identically after the "before" capture (`evidence/diagnosis/defect-01-restore-diff.txt`). A regression test now guards it: `e2e/responsive.spec.ts` "defect-01 regression" checks on every mobile project that the caption is under 80 px high and spans the table width; it passes on all three engines.
 
 ![Figure 4a. Before: caption wraps one word per line at 375 px.](evidence/diagnosis/defect-01-before-375.jpg)
 
@@ -218,9 +218,9 @@ Full write-up and logs: `evidence/diagnosis/insufficient-evidence-01.md`.
 | J3 points change | s.omar no-show: booking `NO_SHOW`, ledger −3, points 10 → 7; ta.karim 403, ta.lina 404, second mark 409, future booking 400, data unchanged each time |
 | Journey scripts (J1, J2, J3, restart) | 0 failing assertions each |
 | Restart persistence | pass: no differences in API responses or SQL snapshot after a new server process |
-| End-to-end matrix | [[E2E_MATRIX]] |
-| axe violations | [[AXE]] |
-| Keyboard-only J1 and J2 | [[KEYBOARD]] |
+| End-to-end matrix | 147 passed, 0 failed, 3 skipped (a mobile-only check on the desktop projects): 24-25 per project for Chromium, Firefox and WebKit at 1280 × 800 and 375 × 812 (`evidence/quality/e2e-summary.md`) |
+| axe violations | 0 violations of any impact in 36 scans (6 pages × 6 projects), WCAG 2.2 A/AA rules (`evidence/quality/axe/`) |
+| Keyboard-only J1 and J2 | Yes: `keyboard.spec.ts` completes login, J1 filters and the J2 form with the keyboard only and checks visible focus and the skip link, in all six projects |
 | CI on the tagged commit | [[CI_TAG]] |
 | Setup from README | Fresh clone into an empty folder with two empty databases: install, migrate, seed, 145/145 tests, type check, build, API login and slot list all worked (`evidence/quality/clean-clone-check.md`, `setup-check.md`) |
 
