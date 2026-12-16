@@ -17,7 +17,7 @@ PAST="$(sqlv "SELECT id FROM \"Slot\" WHERE room='C3.204' AND \"whatToBring\" IS
 BK="$(sqlv "SELECT b.id FROM \"Booking\" b JOIN \"User\" u ON u.id=b.\"studentId\" WHERE b.\"slotId\"='$PAST' AND u.email='s.omar@demo.msa.test'")"
 api 200 j3-mark ta.hana PATCH "/api/bookings/$BK/status" '{"status":"no_show"}'
 
-SNAP="SELECT 'req' k, r.id, u.email, r.status, r.score, r.\"scoreBreakdown\"::text v FROM \"Request\" r JOIN \"User\" u ON u.id=r.\"studentId\"
+SNAP="SELECT 'req' k, r.id, u.email, r.status::text, r.score, r.\"scoreBreakdown\"::text v FROM \"Request\" r JOIN \"User\" u ON u.id=r.\"studentId\"
 UNION ALL SELECT 'booking', b.id, u.email, b.status::text, 0, coalesce(b.\"markedById\",'') FROM \"Booking\" b JOIN \"User\" u ON u.id=b.\"studentId\"
 UNION ALL SELECT 'points', p.id, u.email, p.reason::text, p.\"appliedDelta\", p.\"balanceAfter\"::text FROM \"PointsEntry\" p JOIN \"User\" u ON u.id=p.\"studentId\"
 UNION ALL SELECT 'user', u.id, u.email, u.points::text, 0, coalesce(u.\"suspendedUntil\"::text,'') FROM \"User\" u ORDER BY 1,3,2"

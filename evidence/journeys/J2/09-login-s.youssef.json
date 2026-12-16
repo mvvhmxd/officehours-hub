@@ -1,11 +1,11 @@
 {
   "user": {
-    "id": "cmxpfnkn5000gy4sdhzefrazj",
+    "id": "cmxq5w6uw000gy46g3r7tb775",
     "name": "Youssef Tarek",
     "email": "s.youssef@demo.msa.test",
     "role": "student",
     "points": 3,
-    "suspendedUntil": "2026-12-23T01:09:35.673Z"
+    "suspendedUntil": "2026-12-23T13:24:07.727Z"
   },
   "csrfToken": "<redacted>"
 }
