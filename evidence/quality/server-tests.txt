@@ -34,8 +34,8 @@
  ✓ tests/security.test.ts > SEC-03 / SEC-05 IDOR and ownership on bookings > SEC-05 other TA gets 403 (same course, not owner), other-course TA 404, professor 403; booking and ledger unchanged
  ✓ tests/security.test.ts > SEC-04 privilege escalation > SEC-04 student receives 403 on POST /api/slots, allocate, cancel and bookings status
  ✓ tests/security.test.ts > SEC-08 CSRF > SEC-08 POST without or with wrong x-csrf-token returns 403 CSRF and changes nothing (every mutating route in B2 files)
- ✓ tests/security.test.ts > SEC-09 / SEC-10 brute force and enumeration > SEC-09 sixth attempt returns 429 even with the correct password; message does not reveal whether the email exists 440ms
- ✓ tests/security.test.ts > SEC-09 / SEC-10 brute force and enumeration > SEC-09b a successful login resets the failure counter 549ms
+ ✓ tests/security.test.ts > SEC-09 / SEC-10 brute force and enumeration > SEC-09 sixth attempt returns 429 even with the correct password; message does not reveal whether the email exists 449ms
+ ✓ tests/security.test.ts > SEC-09 / SEC-10 brute force and enumeration > SEC-09b a successful login resets the failure counter 551ms
  ✓ tests/security.test.ts > SEC-09 / SEC-10 brute force and enumeration > SEC-10 unknown email and wrong password give identical responses
  ✓ tests/security.test.ts > SEC-11 / SEC-12 sessions > SEC-11 login issues a new token and a pre-set cookie value is not accepted
  ✓ tests/security.test.ts > SEC-11 / SEC-12 sessions > SEC-12 cookie flags are set (HttpOnly, SameSite=Lax, Path=/, 8h)
@@ -112,11 +112,11 @@
  ✓ tests/security.j1j2.test.ts > SEC-07 stored XSS in reason (validator decision: store verbatim as inert JSON text when it passes the one-sentence rules) > SEC-07 groupQuestions with markup is stored verbatim as JSON text
  ✓ tests/security.j1j2.test.ts > SEC-13 score / state tampering through body fields > SEC-13 score, status, studentId, scoreBreakdown, waitlistPosition, isGroup, id are rejected with 400 and nothing is stored
  ✓ tests/security.j1j2.test.ts > SEC-13 score / state tampering through body fields > SEC-13 a normal request ignores nothing: score is computed server-side only
- ✓ tests/security.j1j2.test.ts > SEC-15 meeting link is not leaked > SEC-15 list never has meetingLink; detail hides it from unbooked, waitlisted and withdrawn students; shows it to the booked student and owner 958ms
+ ✓ tests/security.j1j2.test.ts > SEC-15 meeting link is not leaked > SEC-15 list never has meetingLink; detail hides it from unbooked, waitlisted and withdrawn students; shows it to the booked student and owner 985ms
  ✓ tests/security.j1j2.test.ts > SEC-04 privilege escalation > SEC-04 a student receives 403 on POST /api/slots/:id/allocate and nothing changes
  ✓ tests/j1.test.ts > J1 GET /api/slots > returns SlotSummary with exactly the contract keys (and never meetingLink)
  ✓ tests/j1.test.ts > J1 GET /api/slots > SEC-01 out-of-scope LANG101 slot is absent for s.ali and GET /api/slots/:id returns 404
- ✓ tests/j1.test.ts > J1 GET /api/slots > filter q matches staff name and course code or name (case-insensitive) 453ms
+ ✓ tests/j1.test.ts > J1 GET /api/slots > filter q matches staff name and course code or name (case-insensitive) 464ms
  ✓ tests/j1.test.ts > J1 GET /api/slots > filter course (code) and a course outside the scope returns nothing
  ✓ tests/j1.test.ts > J1 GET /api/slots > filter mode online / in_person
  ✓ tests/j1.test.ts > J1 GET /api/slots > filter day (UTC calendar day) returns only slots that start that day
@@ -126,12 +126,34 @@
  ✓ tests/j1.test.ts > J1 staff scope > ta.karim (other TA of the course) sees ta.hana's CSE362c slot, read-only
  ✓ tests/j1.test.ts > J1 staff scope > staff also see past slots; students never do
  ✓ tests/j1.test.ts > J1 staff scope > ta.lina sees only LANG101; ta.lina gets 404 on a CSE362c slot
- ✓ tests/j1.test.ts > J1 meeting link > SEC-15 list never has meetingLink; detail hides it from non-booked students and shows it to owner and booked student 620ms
+ ✓ tests/j1.test.ts > J1 meeting link > SEC-15 list never has meetingLink; detail hides it from non-booked students and shows it to owner and booked student 646ms
  ✓ tests/j1.test.ts > J1 meeting link > in-person slot detail has no meetingLink key and shows the room
+ ✓ tests/matchmaker.test.ts > rankTeammates (pure) > +2 per complementary skill
+ ✓ tests/matchmaker.test.ts > rankTeammates (pure) > +1 per shared skill, capped at 2 counted
+ ✓ tests/matchmaker.test.ts > rankTeammates (pure) > mixes both and sorts by score desc, then name asc
+ ✓ tests/matchmaker.test.ts > rankTeammates (pure) > does not include me
+ ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > upserts and stores the profile (200), GET returns it; null before
+ ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > 400 VALIDATION_ERROR for 6 skills and nothing stored
+ ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > 400 VALIDATION_ERROR for unknown skill and nothing stored
+ ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > 400 VALIDATION_ERROR for duplicate skill and nothing stored
+ ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > 400 VALIDATION_ERROR for empty skills and nothing stored
+ ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > 400 VALIDATION_ERROR for 31-word note and nothing stored
+ ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > 400 VALIDATION_ERROR for line break in note and nothing stored
+ ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > 400 VALIDATION_ERROR for extra field and nothing stored
+ ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > 400 VALIDATION_ERROR for missing lookingForTeam and nothing stored
+ ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > 400 reports the field name for skills and note
+ ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > accepts exactly 30 words
+ ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > 404 for a course the student is not enrolled in (both directions), nothing stored
+ ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > 403 for staff
+ ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > 403 CSRF without the header, nothing stored
+ ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > 401 when logged out
+ ✓ tests/matchmaker.test.ts > GET /api/matchmaker/:course/suggestions > s.ali sees mona then sara with exact scores; omar (not looking) and self excluded; no email/points
+ ✓ tests/matchmaker.test.ts > GET /api/matchmaker/:course/suggestions > 409 PROFILE_REQUIRED for a student without a profile
+ ✓ tests/matchmaker.test.ts > GET /api/matchmaker/:course/suggestions > a student who turns lookingForTeam off disappears from others
  ✓ tests/auth.test.ts > health > returns ok
  ✓ tests/auth.test.ts > auth > logs in and sets an HttpOnly cookie
  ✓ tests/auth.test.ts > auth > rejects a bad password with a generic 401
- ✓ tests/auth.test.ts > auth > locks the account after 5 failures (429), even with the right password 356ms
+ ✓ tests/auth.test.ts > auth > locks the account after 5 failures (429), even with the right password 340ms
  ✓ tests/auth.test.ts > auth > validates the login body (400 VALIDATION_ERROR with fields)
  ✓ tests/auth.test.ts > auth > GET /me requires auth and returns the user
  ✓ tests/auth.test.ts > auth > logout returns 204 and invalidates the session
@@ -147,8 +169,8 @@
  ✓ tests/permissions.test.ts > assertSlotVisible / assertSlotOwner / isAssignedToCourse > 403 when visible but not owned; passes for owner
  ✓ tests/permissions.test.ts > assertSlotVisible / assertSlotOwner / isAssignedToCourse > isAssignedToCourse
 
- Test Files  9 passed (9)
-      Tests  145 passed (145)
-   Start at  16:30:24
-   Duration  25.83s (transform 141ms, setup 0ms, collect 1.11s, tests 22.92s, environment 1ms, prepare 201ms)
+ Test Files  10 passed (10)
+      Tests  167 passed (167)
+   Start at  21:32:55
+   Duration  29.58s (transform 116ms, setup 0ms, collect 2.08s, tests 25.79s, environment 1ms, prepare 222ms)
 
