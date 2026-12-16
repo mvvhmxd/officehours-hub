@@ -38,7 +38,7 @@ Every course requirement → the file, test or command that proves it. All evide
 
 | Requirement | Evidence |
 |---|---|
-| Positive and negative tests | `evidence/quality/server-tests.txt` (145/145, every test name) |
+| Positive and negative tests | `evidence/quality/server-tests.txt` (167/167, every test name) |
 | Business-rule test | `server/tests/allocation.test.ts` "BUSINESS RULE: reference scenario" (90/80/50/30) with two negative controls |
 | Concurrency | `allocation.test.ts` "two simultaneous allocate calls"; `j3.test.ts` "ATOMICITY: two concurrent PATCHes" |
 | Compatibility (3 engines × 2 widths) | `evidence/quality/e2e-summary.md`, `evidence/quality/playwright-report/`, `playwright-results.json` |

@@ -19,7 +19,9 @@ OfficeHours Hub is a web application for booking office hours with teaching assi
 
 The report covers the three required journeys: J1 browse, J2 create with server validation and persistence, and J3 authorised update. The stack is React with TypeScript, Fastify, Prisma and PostgreSQL, as approved in the proposal. We deliberately left out the larger proposal items (dean dashboards, surveys, group sessions, appeals, notifications, PWA) so that the core could be built, tested and explained properly.
 
-Results: 145 of 145 server tests pass locally and in GitHub Actions (run 49674392115 and every later push), including 19 security tests that each attempt an attack, the 90/80/50/30 allocation scenario and two concurrency tests. Scripted journey evidence for J1, J2, J3 and a server restart finished with 0 failing assertions, each checked against the stored data with SQL. In the browser, 147 Playwright tests pass (0 failed) across Chromium, Firefox and WebKit at 375 px and 1280 px, and 36 axe scans report 0 accessibility violations. Known limitations are in section 13.
+Beyond the three journeys we added one small feature, a project matchmaker that suggests teammates by complementary skills (section 4.1).
+
+Results: 167 of 167 server tests pass locally and in GitHub Actions ([[CI_RUN]]), including 19 security tests that each attempt an attack, the 90/80/50/30 allocation scenario and two concurrency tests. Scripted journey evidence for J1, J2, J3 and a server restart finished with 0 failing assertions, each checked against the stored data with SQL. In the browser, 147 Playwright tests pass (0 failed) across Chromium, Firefox and WebKit at 375 px and 1280 px, and 36 axe scans report 0 accessibility violations. Known limitations are in section 13.
 
 # 2 Introduction
 
@@ -47,6 +49,7 @@ Deans and faculty leadership appear in the proposal but are outside this project
 - Rule-based scoring, allocation and waitlist.
 - Attendance marking with an append-only reliability-points ledger and automatic suspension.
 - Slot management for staff: create, read, edit, cancel, delete when empty (full CRUD).
+- Project matchmaker: a per-course skills profile and ranked teammate suggestions (section 4.1, decision D10).
 - PostgreSQL persistence, migrations and synthetic seed data.
 
 ## 3.2 Excluded
@@ -60,6 +63,14 @@ Dean and faculty dashboards, minimum weekly hours rule, surveys, group sessions,
 | J1 Browse | Student | Opens "Find office hours", searches by staff or course, filters by course, day, mode and availability, opens a slot | `GET /api/slots` returns only slots of enrolled groups and never the meeting link; `GET /api/slots/:id` returns 404 outside the scope | `evidence/journeys/J1/` (transcript, JSON, screenshots at 1280 and 375 px, network log) |
 | J2 Create | Student | Fills the request form: priority, reason with live word counter, optional group request | `POST /api/requests` validates every rule and stores the request with its score breakdown; allocation creates bookings or waitlist positions | `evidence/journeys/J2/` (201 and every refusal with row counts unchanged; 90/80/50/30 allocation) |
 | J3 Update | TA or professor who owns the slot | Opens the slot's bookings after the appointment and marks attended or no-show | `PATCH /api/bookings/:id/status` checks ownership, end time and status; one transaction updates the booking and appends a `PointsEntry` | `evidence/journeys/J3/` (200 with points 10 → 7; 403, 404, 409, 400 with data unchanged) |
+
+## 4.1 Additional feature: project matchmaker
+
+Students often look for project teammates in the same course. On the Matchmaker page a student picks a course they are enrolled in, chooses 1-5 skills from a fixed list (frontend, backend, database, UI design, testing, security, DevOps, documentation), adds an optional note of up to 30 words and says whether they are looking for a team. They then see classmates from the same course who are looking, ranked by a pure function `rankTeammates` (`server/src/domain/matchmaker.ts`): +2 for each skill the classmate has that the student lacks, +1 for each shared skill (at most two counted), ties by name. Each suggestion shows its breakdown, for example "Complements you: Frontend, UI design (+4)".
+
+It follows the same rules as the rest of the system (decision D10): a course the student is not enrolled in returns 404, staff get 403, `PUT` needs the CSRF token, unknown fields and invalid skills return 400, suggestions require the student's own profile (409 `PROFILE_REQUIRED`), and responses never contain email or points. Evidence: 22 tests in `server/tests/matchmaker.test.ts`, `evidence/journeys/matchmaker/transcript.md` (0 failing assertions, SQL before and after) and screenshots at 375 and 1280 px.
+
+![Figure 5. Project matchmaker: profile form and ranked suggestions with their score breakdown.](evidence/journeys/matchmaker/matchmaker-1280.jpg)
 
 Non-functional requirements: semantic, responsive and keyboard-accessible interface; modular client code with explicit state; correct status codes with one error format; data that survives a restart.
 
@@ -117,10 +128,12 @@ The full reference with captured examples is `docs/api.md`.
 | GET /api/slots/:id/bookings | slot owner | 200 | ordered by score |
 | PATCH /api/bookings/:id/status | slot owner | 200 | `attended` or `no_show` |
 | GET /api/me/points | student | 200 | balance, suspension, history |
+| GET, PUT /api/matchmaker/:courseCode/profile | student enrolled in the course | 200 | 404 other course; 400 invalid skills or note |
+| GET /api/matchmaker/:courseCode/suggestions | student enrolled in the course | 200 `{items}` | 409 `PROFILE_REQUIRED` |
 
 ## 6.2 Error format
 
-Every error uses `{ "error": { "code", "message", "fields"? } }`. Codes: `VALIDATION_ERROR`, `REQUEST_WINDOW_CLOSED`, `WEEKLY_COURSE_LIMIT`, `RED_LIMIT`, `GROUP_WEEKLY_LIMIT`, `TOO_EARLY` (400); `UNAUTHENTICATED` (401); `FORBIDDEN`, `CSRF`, `SUSPENDED`, `NOT_REPRESENTATIVE` (403); `NOT_FOUND` (404); `ALREADY_MARKED`, `SLOT_NOT_EMPTY`, `SLOT_LOCKED`, `ALREADY_REQUESTED`, `REQUEST_NOT_PENDING` (409); `RATE_LIMITED` (429); `INTERNAL` (500, generic message, details only in the server log). Test SEC-16 forces an internal error and checks that no stack trace, SQL or file path is returned.
+Every error uses `{ "error": { "code", "message", "fields"? } }`. Codes: `VALIDATION_ERROR`, `REQUEST_WINDOW_CLOSED`, `WEEKLY_COURSE_LIMIT`, `RED_LIMIT`, `GROUP_WEEKLY_LIMIT`, `TOO_EARLY` (400); `UNAUTHENTICATED` (401); `FORBIDDEN`, `CSRF`, `SUSPENDED`, `NOT_REPRESENTATIVE` (403); `NOT_FOUND` (404); `ALREADY_MARKED`, `SLOT_NOT_EMPTY`, `SLOT_LOCKED`, `ALREADY_REQUESTED`, `REQUEST_NOT_PENDING`, `PROFILE_REQUIRED` (409); `RATE_LIMITED` (429); `INTERNAL` (500, generic message, details only in the server log). Test SEC-16 forces an internal error and checks that no stack trace, SQL or file path is returned.
 
 ## 6.3 Validation rules
 
@@ -212,11 +225,11 @@ Full write-up and logs: `evidence/diagnosis/insufficient-evidence-01.md`.
 
 | Measure | Result |
 |---|---|
-| Server tests passed / total | 145 / 145 (9 files), locally and in CI |
+| Server tests passed / total | 167 / 167 (10 files) locally and in CI ([[CI_RUN]]); 145 before the matchmaker was added |
 | of which security tests | 19 / 19 in `security.test.ts`, plus SEC cases in the J1/J2 files |
 | Business-rule scenario | s.ali 90 and s.mona 80 allocated; s.sara 50 waitlisted 1; s.omar 30 waitlisted 2 (API test and SQL in `evidence/journeys/J2`) |
 | J3 points change | s.omar no-show: booking `NO_SHOW`, ledger −3, points 10 → 7; ta.karim 403, ta.lina 404, second mark 409, future booking 400, data unchanged each time |
-| Journey scripts (J1, J2, J3, restart) | 0 failing assertions each |
+| Journey scripts (J1, J2, J3, restart, matchmaker) | 0 failing assertions each |
 | Restart persistence | pass: no differences in API responses or SQL snapshot after a new server process |
 | End-to-end matrix | 147 passed, 0 failed, 3 skipped (a mobile-only check on the desktop projects): 24-25 per project for Chromium, Firefox and WebKit at 1280 × 800 and 375 × 812 (`evidence/quality/e2e-summary.md`) |
 | axe violations | 0 violations of any impact in 36 scans (6 pages × 6 projects), WCAG 2.2 A/AA rules (`evidence/quality/axe/`) |
@@ -265,7 +278,7 @@ The full list with impact and next action is `docs/known-issues.md`. The main po
 
 # 16 Conclusion
 
-OfficeHours Hub implements the three required journeys with server-enforced scope, a rule-based allocation and a transactional attendance update. The acceptance checks for J1-J3 passed, with each result verified against the stored data, a restart proof, 145 passing server tests in CI and a browser matrix across three engines and two widths; the evidence is indexed in `EVIDENCE_INDEX.md`. The system is smaller than the proposal by choice, so that every part could be tested and explained.
+OfficeHours Hub implements the three required journeys with server-enforced scope, a rule-based allocation and a transactional attendance update. The acceptance checks for J1-J3 passed, with each result verified against the stored data, a restart proof, 167 passing server tests in CI and a browser matrix across three engines and two widths; the evidence is indexed in `EVIDENCE_INDEX.md`. The system is smaller than the proposal by choice, so that every part could be tested and explained.
 
 # 17 Individual Contributions
 

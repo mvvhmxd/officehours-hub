@@ -142,12 +142,20 @@ Audience sees one row per role (PROFESSOR, STUDENT, TA) with counts; read the nu
 
 **Fallback:** `evidence/journeys/restart/transcript.md` (BEFORE and AFTER snapshots identical, 0 failing assertions).
 
+## 5b. Project matchmaker as s.ali (about 40 s) - Mohamed browser
+
+1. Logged in as `s.ali@demo.msa.test`, click **Matchmaker** in the nav (bottom tab bar on a phone).
+2. Course **CSE362c**, tick Backend and Database (already saved in the seed), press **Save profile**.
+3. Audience sees **Suggested teammates**: Mona Ezzat 4 ("Complements you: Frontend, UI design (+4)"), then Sara Nabil 4; s.omar is absent because he is not looking for a team.
+4. Tick more skills until six are chosen: the counter shows "6 / 5 skills chosen" and Save is disabled; say "the server also rejects it with 400, see `evidence/journeys/matchmaker/transcript.md`."
+5. Fallback: show `evidence/journeys/matchmaker/matchmaker-1280.jpg` and the transcript.
+
 ## 6. Tests and CI (5:45 to 6:30) - Mahmoud
 
 ```bash
 npm test
 ```
-It uses `TEST_DATABASE_URL`, not the demo database. Audience sees Vitest finish with **145 passed**. Then show the CI page `https://github.com/mvvhmxd/officehours-hub/actions/runs/49674392115`: green, 145/145. If asked about the earlier red run, point to `evidence/diagnosis/insufficient-evidence-01.md`.
+It uses `TEST_DATABASE_URL`, not the demo database. Audience sees Vitest finish with **167 passed**. Then show the CI page `https://github.com/mvvhmxd/officehours-hub/actions/runs/49674392115`: green, 145/145. If asked about the earlier red run, point to `evidence/diagnosis/insufficient-evidence-01.md`.
 E2E matrix and axe results: 147 passed, 0 failed, 3 skipped across 3 engines × 2 widths; axe 0 violations in 36 scans (`evidence/quality/e2e-summary.md`).
 **Fallback:** if `npm test` is slow, show `evidence/diagnosis/insufficient-evidence-01-fixed.log` and the CI page only.
 
