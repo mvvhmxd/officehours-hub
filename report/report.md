@@ -2,7 +2,7 @@
 
 - Anas Mohamed, Student ID 232877, anas.mohmed7@msa.edu.eg
 - Mahmoud Balash, Student ID 233111, mahmoud.mohamed102@msa.edu.eg
-- Mohamed Mostafa, Student ID [[MM_ID]], [[MM_EMAIL]]
+- Mohamed Mostafa, Student ID 233309, 233309@msa.edu.eg
 
 CSE5531/CSE362c | Web Design Concepts | Dr. Ahmed Ayoub
 Department of Computer Systems Engineering, MSA University
@@ -273,7 +273,7 @@ OfficeHours Hub implements the three required journeys with server-enforced scop
 |---|---|---|
 | Mahmoud Balash (233111) | API, data model, allocation and scoring, security, CI | `server/src/routes/*`, `server/src/domain/allocation.ts`, `server/src/permissions.ts`, `server/src/auth/session.ts`, `server/prisma/schema.prisma`, `docs/security.md`, `.github/workflows/ci.yml` |
 | Anas Mohamed (232877) | User interface, state management, accessibility, responsive design, live demo | `client/src/pages/*`, `client/src/features/*` (`state.ts`, `selectors.ts`), `client/src/styles/app.css`, `client/src/design/tokens.css`, `docs/state-plan.md`, `presentation/demo-script.md` |
-| Mohamed Mostafa ([[MM_ID]]) | Testing and evidence: browser tests, journey evidence, both diagnoses, report and slides | `e2e/*`, `scripts/*`, `evidence/*`, `report/`, `presentation/slides.pptx` |
+| Mohamed Mostafa (233309) | Testing and evidence: browser tests, journey evidence, both diagnoses, report and slides | `e2e/*`, `scripts/*`, `evidence/*`, `report/`, `presentation/slides.pptx` |
 
 Shared: the scope decisions D1-D9 (`docs/decisions.md`), review of the frozen contract (`docs/CONTRACTS.md`) and defense rehearsal.
 

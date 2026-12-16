@@ -157,7 +157,6 @@ The hosted copy (Vercel and Neon) is optional; the assessed setup is the local o
 
 ## Team
 
-- Anas Mohamed: web UI, UX and demo
-- Mahmoud Balash: API, data, allocation and security
-
-(Roles as recorded in the project brief; confirm with team.)
+- Mahmoud Balash (233111): API, data model, allocation and scoring, security, CI
+- Anas Mohamed (232877): user interface, state management, accessibility, responsive design, live demo
+- Mohamed Mostafa (233309): testing and evidence (browser tests, journey evidence, diagnoses), report and slides
