@@ -21,6 +21,7 @@ This file is the single source of truth for every builder. Do not change it with
 - `Request` id, slotId, studentId, priority `RED|GREEN`, reason, isGroup Boolean default false, groupQuestions String?, status `PENDING|ALLOCATED|WAITLISTED|WITHDRAWN`, score Int, scoreBreakdown Json (array of `{rule, points}`), waitlistPosition Int?, createdAt. `@@unique([slotId, studentId])`.
 - `Booking` id, requestId (unique), slotId, studentId, startsAt, endsAt, status `BOOKED|ATTENDED|NO_SHOW`, note String?, markedById String?, markedAt DateTime?. `@@unique([slotId, startsAt])` (no two bookings in the same appointment time).
 - `PointsEntry` id, studentId, bookingId String?, requestedDelta Int, appliedDelta Int, reason `ATTENDED|NO_SHOW|SEMESTER_START`, balanceAfter Int, createdAt. Append-only (never updated or deleted).
+- `ProjectProfile` id (cuid), userId, courseId, skills String[], note String?, lookingForTeam Boolean default true, updatedAt. `@@unique([userId, courseId])`.
 - `Session` id (sha256 of the cookie token), userId, csrfToken, expiresAt, createdAt.
 
 ## Business rules (server-side, `server/src/domain/`)
@@ -36,7 +37,7 @@ This file is the single source of truth for every builder. Do not change it with
 
 ## HTTP API (all JSON, camelCase, enums lowercase in JSON)
 
-Errors always: `{ "error": { "code": "…", "message": "…", "fields": { … }? } }`. Codes: `VALIDATION_ERROR` 400, `REQUEST_WINDOW_CLOSED` 400, `WEEKLY_COURSE_LIMIT` 400, `RED_LIMIT` 400, `GROUP_WEEKLY_LIMIT` 400, `TOO_EARLY` 400, `UNAUTHENTICATED` 401, `FORBIDDEN` 403, `CSRF` 403, `SUSPENDED` 403, `NOT_REPRESENTATIVE` 403, `NOT_FOUND` 404, `ALREADY_MARKED` 409, `SLOT_NOT_EMPTY` 409, `SLOT_LOCKED` 409 (edit after allocation or on a cancelled slot), `REQUEST_NOT_PENDING` 409 (withdraw a non-pending request), `ALREADY_REQUESTED` 409, `RATE_LIMITED` 429, `INTERNAL` 500 (generic message, details only in server log).
+Errors always: `{ "error": { "code": "…", "message": "…", "fields": { … }? } }`. Codes: `VALIDATION_ERROR` 400, `REQUEST_WINDOW_CLOSED` 400, `WEEKLY_COURSE_LIMIT` 400, `RED_LIMIT` 400, `GROUP_WEEKLY_LIMIT` 400, `TOO_EARLY` 400, `UNAUTHENTICATED` 401, `FORBIDDEN` 403, `CSRF` 403, `SUSPENDED` 403, `NOT_REPRESENTATIVE` 403, `NOT_FOUND` 404, `ALREADY_MARKED` 409, `SLOT_NOT_EMPTY` 409, `SLOT_LOCKED` 409 (edit after allocation or on a cancelled slot), `REQUEST_NOT_PENDING` 409 (withdraw a non-pending request), `ALREADY_REQUESTED` 409, `PROFILE_REQUIRED` 409 (matchmaker suggestions without an own profile), `RATE_LIMITED` 429, `INTERNAL` 500 (generic message, details only in server log).
 
 Auth: cookie `ohh_session` (HttpOnly, SameSite=Lax, Secure in production, 8h). Every non-GET except login requires header `x-csrf-token` equal to the session's csrfToken → else 403 `CSRF`. Login: 5 failed attempts → `lockedUntil = now + 15 min` → 429 `RATE_LIMITED`.
 
@@ -60,6 +61,9 @@ Auth: cookie `ohh_session` (HttpOnly, SameSite=Lax, Secure in production, 8h). E
 | GET /api/slots/:id/bookings | owner | 200 `{bookings:[…], waitlist:[…]}` | bookings by score desc, include student name, priority, reason, isGroup |
 | PATCH /api/bookings/:id/status | owner | 200 `BookingView` | `{status:"attended"|"no_show", note?}` |
 | GET /api/me/points | student | 200 `{balance, suspendedUntil, history:[…]}` | |
+| GET /api/matchmaker/:courseCode/profile | student | 200 profile or `null` | 404 if not enrolled in the course |
+| PUT /api/matchmaker/:courseCode/profile | student | 200 profile (upsert) | `{skills: 1..5 unique of the fixed SKILLS list, note?: ≤30 words, no line breaks, lookingForTeam: boolean}`, strict |
+| GET /api/matchmaker/:courseCode/suggestions | student | 200 `{items:[{student:{id,name}, skills, note, score, breakdown}]}` | same-course students with `lookingForTeam`; 409 `PROFILE_REQUIRED`; never email or points |
 
 `SlotSummary` = `{id, owner:{id, name, role}, course:{code,name}, group:{id, name}, startsAt, endsAt, mode, room, whatToBring, capacity, remaining, requested, requestDeadline, allocated}` — **never** `meetingLink`. `SlotDetail` = summary + `meetingLink` only for the owner or a student with a BOOKED booking on an online slot. `RequestView` = `{id, slot:SlotSummary, priority, reason, isGroup, status, score, scoreBreakdown, waitlistPosition, booking: {startsAt, endsAt, status, meetingLink?} | null, createdAt}`.
 
@@ -73,4 +77,4 @@ Password for every demo account: `Demo!2026` (demo value only). Domain `@demo.ms
 
 ## Client routes
 
-`/login`, `/find` (J1), `/slots/:id` (detail + J2 form), `/my-requests` (J2 result, waitlist, points), `/staff/slots` (staff list + create/edit/cancel/delete), `/staff/slots/:id/bookings` (J3). Feature modules with `useReducer` state, one `api/client.ts` (adds CSRF header, maps error shape), derived values computed from state.
+`/login`, `/find` (J1), `/slots/:id` (detail + J2 form), `/my-requests` (J2 result, waitlist, points), `/matchmaker` (students: project profile + suggested teammates), `/staff/slots` (staff list + create/edit/cancel/delete), `/staff/slots/:id/bookings` (J3). Feature modules with `useReducer` state, one `api/client.ts` (adds CSRF header, maps error shape), derived values computed from state.

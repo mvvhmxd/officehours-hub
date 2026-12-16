@@ -68,6 +68,7 @@ model User {
   bookings      Booking[]       @relation("BookingStudent")
   pointsEntries PointsEntry[]
   sessions      Session[]
+  projectProfiles ProjectProfile[]
 }
 
 model Department {
@@ -86,6 +87,7 @@ model Course {
   groups       CourseGroup[]
   assignments  StaffAssignment[]
   slots        Slot[]
+  projectProfiles ProjectProfile[]
 }
 
 model CourseGroup {
@@ -212,4 +214,18 @@ model Session {
   createdAt  DateTime @default(now())
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model ProjectProfile {
+  id             String   @id @default(cuid())
+  userId         String
+  courseId       String
+  skills         String[]
+  note           String?
+  lookingForTeam Boolean  @default(true)
+  updatedAt      DateTime @updatedAt
+  user           User     @relation(fields: [userId], references: [id])
+  course         Course   @relation(fields: [courseId], references: [id])
+
+  @@unique([userId, courseId])
 }

@@ -1,0 +1,11 @@
+{
+  "user": {
+    "id": "cmxqgubi6000hy4kdy3eszvsa",
+    "name": "Layla Mansour",
+    "email": "s.layla@demo.msa.test",
+    "role": "student",
+    "points": 10,
+    "suspendedUntil": null
+  },
+  "csrfToken": "<redacted>"
+}

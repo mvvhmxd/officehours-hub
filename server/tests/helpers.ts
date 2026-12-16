@@ -47,5 +47,6 @@ export function api(app: FastifyInstance, auth?: Auth) {
     post: (url: string, body?: unknown) => call('POST', url, body ?? {}),
     patch: (url: string, body?: unknown) => call('PATCH', url, body ?? {}),
     delete: (url: string) => call('DELETE', url),
+    put: (url: string, body?: unknown) => call('PUT', url, body ?? {}),
   };
 }
