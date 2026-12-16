@@ -1,176 +1,176 @@
 
- RUN  v2.1.9 /Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/server
+ RUN  v5.1.2 /Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/server
 
- ✓ tests/j2.test.ts > J2 POST /api/requests: success > 201 red request: RequestView + stored row + score breakdown (no history = 50)
- ✓ tests/j2.test.ts > J2 POST /api/requests: success > 201 green request: score 20, and history is applied (omar served last round: 20 - 20 = 0; mona unserved: 50 + 30 = 80)
- ✓ tests/j2.test.ts > J2 POST /api/requests: success > 201 group request by the representative (90) with groupQuestions; personal rep request gets +10
- ✓ tests/j2.test.ts > J2 POST /api/requests: success > reason is trimmed and a trailing . ? ! is accepted
- ✓ tests/j2.test.ts > J2 POST /api/requests: success > the same course in the NEXT ISO week is allowed (weekly limit is per week)
- ✓ tests/j2.test.ts > J2 POST /api/requests: reason validation (400 VALIDATION_ERROR, fields.reason) > 51-word reason
- ✓ tests/j2.test.ts > J2 POST /api/requests: reason validation (400 VALIDATION_ERROR, fields.reason) > two sentences
- ✓ tests/j2.test.ts > J2 POST /api/requests: reason validation (400 VALIDATION_ERROR, fields.reason) > line break (LF, CRLF, inside the text)
- ✓ tests/j2.test.ts > J2 POST /api/requests: reason validation (400 VALIDATION_ERROR, fields.reason) > empty / whitespace-only reason and wrong types
- ✓ tests/j2.test.ts > J2 POST /api/requests: reason validation (400 VALIDATION_ERROR, fields.reason) > 400 missing priority (and invalid priority value)
- ✓ tests/j2.test.ts > J2 POST /api/requests: reason validation (400 VALIDATION_ERROR, fields.reason) > groupQuestions: needs onBehalfOfGroup, max 150 words
- ✓ tests/j2.test.ts > J2 POST /api/requests: reason validation (400 VALIDATION_ERROR, fields.reason) > validateReason unit checks
- ✓ tests/j2.test.ts > J2 POST /api/requests: limits and access rules > 400 WEEKLY_COURSE_LIMIT: a second personal request for the same course in the same week
- ✓ tests/j2.test.ts > J2 POST /api/requests: limits and access rules > a withdrawn request no longer counts toward the weekly limit
- ✓ tests/j2.test.ts > J2 POST /api/requests: limits and access rules > 400 RED_LIMIT: the 3rd red request in a week (three courses)
- ✓ tests/j2.test.ts > J2 POST /api/requests: limits and access rules > 400 GROUP_WEEKLY_LIMIT: second group request for the course in a week
- ✓ tests/j2.test.ts > J2 POST /api/requests: limits and access rules > 403 NOT_REPRESENTATIVE: group request by s.mona
- ✓ tests/j2.test.ts > J2 POST /api/requests: limits and access rules > SEC-18 403 SUSPENDED: s.youssef cannot request
- ✓ tests/j2.test.ts > J2 POST /api/requests: limits and access rules > SEC-01 404: slot outside the student's scope (LANG101) and unknown id
- ✓ tests/j2.test.ts > J2 POST /api/requests: limits and access rules > SEC-19 400 REQUEST_WINDOW_CLOSED: less than 6 h before start, and after allocation
- ✓ tests/j2.test.ts > J2 POST /api/requests: limits and access rules > SEC-19 409 ALREADY_REQUESTED: same slot twice
- ✓ tests/j2.test.ts > J2 POST /api/requests: limits and access rules > SEC-08 403 CSRF without the x-csrf-token header (and with a wrong one)
- ✓ tests/j2.test.ts > J2 POST /api/requests: limits and access rules > SEC-13 extra field score: 999 is rejected with 400 and nothing is stored
- ✓ tests/j2.test.ts > J2 POST /api/requests: limits and access rules > 401 logged out; 403 for staff
- ✓ tests/j2.test.ts > J2 GET mine / DELETE > GET /api/requests/mine lists only my requests as RequestView
- ✓ tests/j2.test.ts > J2 GET mine / DELETE > GET mine shows the seeded history for s.mona (allocated + waitlisted) with booking info
- ✓ tests/j2.test.ts > J2 GET mine / DELETE > DELETE own pending request -> 204 and the row is WITHDRAWN (re-requesting afterwards works)
- ✓ tests/j2.test.ts > J2 GET mine / DELETE > SEC-02 DELETE someone else's request -> 404 and the row is untouched
- ✓ tests/j2.test.ts > J2 GET mine / DELETE > DELETE a non-pending (allocated) request -> 409 and unchanged
- ✓ tests/security.test.ts > SEC-03 / SEC-05 IDOR and ownership on bookings > SEC-03 non-owner gets 404/403 on GET /api/slots/:id/bookings and PATCH /api/bookings/:id/status
- ✓ tests/security.test.ts > SEC-03 / SEC-05 IDOR and ownership on bookings > SEC-05 other TA gets 403 (same course, not owner), other-course TA 404, professor 403; booking and ledger unchanged
- ✓ tests/security.test.ts > SEC-04 privilege escalation > SEC-04 student receives 403 on POST /api/slots, allocate, cancel and bookings status
- ✓ tests/security.test.ts > SEC-08 CSRF > SEC-08 POST without or with wrong x-csrf-token returns 403 CSRF and changes nothing (every mutating route in B2 files)
- ✓ tests/security.test.ts > SEC-09 / SEC-10 brute force and enumeration > SEC-09 sixth attempt returns 429 even with the correct password; message does not reveal whether the email exists 449ms
- ✓ tests/security.test.ts > SEC-09 / SEC-10 brute force and enumeration > SEC-09b a successful login resets the failure counter 551ms
- ✓ tests/security.test.ts > SEC-09 / SEC-10 brute force and enumeration > SEC-10 unknown email and wrong password give identical responses
- ✓ tests/security.test.ts > SEC-11 / SEC-12 sessions > SEC-11 login issues a new token and a pre-set cookie value is not accepted
- ✓ tests/security.test.ts > SEC-11 / SEC-12 sessions > SEC-12 cookie flags are set (HttpOnly, SameSite=Lax, Path=/, 8h)
- ✓ tests/security.test.ts > SEC-11 / SEC-12 sessions > SEC-12 cookie is Secure when NODE_ENV=production
- ✓ tests/security.test.ts > SEC-11 / SEC-12 sessions > SEC-12 expired session returns 401
- ✓ tests/security.test.ts > SEC-11 / SEC-12 sessions > SEC-12 logged-out token returns 401 and the session row is gone
- ✓ tests/security.test.ts > SEC-13 / SEC-14 points and ledger integrity > SEC-13 extra body fields on PATCH /api/bookings/:id/status return 400 and nothing is stored
- ✓ tests/security.test.ts > SEC-13 / SEC-14 points and ledger integrity > SEC-13 a student has no endpoint to change points or the ledger
- ✓ tests/security.test.ts > SEC-13 / SEC-14 points and ledger integrity > SEC-14 balance equals sum of appliedDelta after attended and no_show marks
- ✓ tests/security.test.ts > SEC-13 / SEC-14 points and ledger integrity > SEC-14 the application source never updates or deletes PointsEntry rows
- ✓ tests/security.test.ts > SEC-16 error responses leak nothing > SEC-16 forced internal error returns generic 500 body with no stack, SQL or file path
- ✓ tests/security.test.ts > SEC-16 error responses leak nothing > SEC-16 malformed JSON, unknown routes and invalid ids use the standard error shape without internals
- ✓ tests/security.test.ts > SEC-17 secrets > SEC-17 .gitignore lists .env and .env.example holds placeholders only
- ✓ tests/allocation.test.ts > scoreRequest (pure) > base scores: red 50, green 20
- ✓ tests/allocation.test.ts > scoreRequest (pure) > red: +30 per consecutive unserved round, capped at +60
- ✓ tests/allocation.test.ts > scoreRequest (pure) > green: +10 per consecutive unserved round, capped at +20
- ✓ tests/allocation.test.ts > scoreRequest (pure) > served last round: -20; only the most recent round decides, unserved rounds must be consecutive
- ✓ tests/allocation.test.ts > scoreRequest (pure) > representative: group +40, personal +10 (only for the representative)
- ✓ tests/allocation.test.ts > scoreRequest (pure) > breakdown points always sum to the score
- ✓ tests/allocation.test.ts > allocate (pure) > highest scores get consecutive appointment times, the rest are waitlisted with positions
- ✓ tests/allocation.test.ts > allocate (pure) > ties go to the earlier createdAt
- ✓ tests/allocation.test.ts > allocate (pure) > capacity larger than demand and capacity 0
- ✓ tests/allocation.test.ts > allocate (pure) > does not mutate its input
- ✓ tests/allocation.test.ts > BUSINESS RULE: reference scenario (capacity 2) via POST /api/slots/:id/allocate > scores 90/80/50/30, allocates ali+mona, waitlists sara(1) and omar(2); stored in the DB
- ✓ tests/allocation.test.ts > BUSINESS RULE: reference scenario (capacity 2) via POST /api/slots/:id/allocate > is idempotent: a second call changes nothing and reports the same counts
- ✓ tests/allocation.test.ts > BUSINESS RULE: reference scenario (capacity 2) via POST /api/slots/:id/allocate > two simultaneous allocate calls (row lock) produce exactly one set of bookings and no error
- ✓ tests/allocation.test.ts > BUSINESS RULE: reference scenario (capacity 2) via POST /api/slots/:id/allocate > negative control 1: remove only mona's waitlisted round and her older served round applies (80 -> 30)
- ✓ tests/allocation.test.ts > BUSINESS RULE: reference scenario (capacity 2) via POST /api/slots/:id/allocate > negative control 2: remove ALL of mona's history and her score is the plain 50 (80 -> 50)
- ✓ tests/allocation.test.ts > BUSINESS RULE: reference scenario (capacity 2) via POST /api/slots/:id/allocate > stale scores are recomputed at allocation (a tampered stored score is overwritten)
- ✓ tests/allocation.test.ts > POST /api/slots/:id/allocate permissions > 401 logged out; 403 student; 403 other TA of the course (visible, not owner); 404 TA of another course
- ✓ tests/allocation.test.ts > lazy auto-allocation (now >= startsAt - 6h) > GET /api/slots/:id allocates a due slot exactly once
- ✓ tests/j3.test.ts > J3 attendance > lists bookings of the owned slot ordered by score with student details
- ✓ tests/j3.test.ts > J3 attendance > PATCH attended: booking ATTENDED, ledger requested +1 applied 0 at the cap
- ✓ tests/j3.test.ts > J3 attendance > attended below the cap adds exactly +1
- ✓ tests/j3.test.ts > J3 attendance > PATCH no_show: -3 in ledger and User.points drops by exactly 3
- ✓ tests/j3.test.ts > J3 attendance > non-owner of the same course (ta.karim) gets 403 and nothing changes
- ✓ tests/j3.test.ts > J3 attendance > staff of another course (ta.lina) gets 404 and nothing changes
- ✓ tests/j3.test.ts > J3 attendance > a student (even the booked one) cannot mark attendance
- ✓ tests/j3.test.ts > J3 attendance > marking a booking that has not ended yet returns 400 TOO_EARLY and changes nothing
- ✓ tests/j3.test.ts > J3 attendance > marking the same booking again returns 409 ALREADY_MARKED and changes nothing
- ✓ tests/j3.test.ts > J3 attendance > validation: bad status and extra fields return 400; unknown booking 404
- ✓ tests/j3.test.ts > J3 attendance > suspension: 4 points + no-show -> 1 point and 7 day suspension
- ✓ tests/j3.test.ts > J3 attendance > suspension: 3 points + no-show -> 0 points and a long suspension
- ✓ tests/j3.test.ts > J3 attendance > points never go below 0 (applied delta is clamped)
- ✓ tests/j3.test.ts > J3 attendance > ATOMICITY: two concurrent PATCHes on one booking give exactly one 200, one 409, one ledger row
- ✓ tests/j3.test.ts > GET /api/me/points > returns balance, suspension and history newest first for a student; staff get 403
- ✓ tests/slotsAdmin.test.ts > POST /api/slots > creates an in-person slot (201) and the row exists
- ✓ tests/slotsAdmin.test.ts > POST /api/slots > creates an online slot with an https link
- ✓ tests/slotsAdmin.test.ts > POST /api/slots > rejects online without meetingLink with 400 and stores nothing
- ✓ tests/slotsAdmin.test.ts > POST /api/slots > rejects online with non-https link with 400 and stores nothing
- ✓ tests/slotsAdmin.test.ts > POST /api/slots > rejects online with javascript: link with 400 and stores nothing
- ✓ tests/slotsAdmin.test.ts > POST /api/slots > rejects in_person without room with 400 and stores nothing
- ✓ tests/slotsAdmin.test.ts > POST /api/slots > rejects endsAt before startsAt with 400 and stores nothing
- ✓ tests/slotsAdmin.test.ts > POST /api/slots > rejects startsAt in the past with 400 and stores nothing
- ✓ tests/slotsAdmin.test.ts > POST /api/slots > rejects duration shorter than one appointment with 400 and stores nothing
- ✓ tests/slotsAdmin.test.ts > POST /api/slots > rejects unknown mode with 400 and stores nothing
- ✓ tests/slotsAdmin.test.ts > POST /api/slots > rejects invalid date with 400 and stores nothing
- ✓ tests/slotsAdmin.test.ts > POST /api/slots > rejects group of another course with 400 and stores nothing
- ✓ tests/slotsAdmin.test.ts > POST /api/slots > rejects unknown extra field with 400 and stores nothing
- ✓ tests/slotsAdmin.test.ts > POST /api/slots > student gets 403
- ✓ tests/slotsAdmin.test.ts > POST /api/slots > TA not assigned to the course gets 403
- ✓ tests/slotsAdmin.test.ts > POST /api/slots > missing CSRF header gets 403 CSRF
- ✓ tests/slotsAdmin.test.ts > PATCH / cancel / DELETE > owner edits a slot (200); ta.karim gets 403; ta.lina gets 404
- ✓ tests/slotsAdmin.test.ts > PATCH / cancel / DELETE > edit validation: switching to online without link is 400; extra fields 400
- ✓ tests/slotsAdmin.test.ts > PATCH / cancel / DELETE > time fields are locked (409) after allocation, other fields stay editable
- ✓ tests/slotsAdmin.test.ts > PATCH / cancel / DELETE > owner cancels (200 -> CANCELLED); non-owner and student cannot
- ✓ tests/slotsAdmin.test.ts > PATCH / cancel / DELETE > deleting an empty slot returns 204 and removes it
- ✓ tests/slotsAdmin.test.ts > PATCH / cancel / DELETE > deleting a slot with a request returns 409 SLOT_NOT_EMPTY and keeps the slot
- ✓ tests/slotsAdmin.test.ts > PATCH / cancel / DELETE > CSRF is enforced on PATCH, cancel and DELETE
- ✓ tests/security.j1j2.test.ts > SEC-06 SQL injection in query parameters > SEC-06 q=' OR 1=1 -- and q='; DROP TABLE users; -- return 200 with only in-scope results; tables still exist
- ✓ tests/security.j1j2.test.ts > SEC-06 SQL injection in query parameters > SEC-06 payloads in course, mode, day and :id are handled safely
- ✓ tests/security.j1j2.test.ts > SEC-07 stored XSS in reason (validator decision: store verbatim as inert JSON text when it passes the one-sentence rules) > SEC-07 <script>alert(1)</script> contains no . ? ! and one word, so it is stored and returned verbatim as application/json text
- ✓ tests/security.j1j2.test.ts > SEC-07 stored XSS in reason (validator decision: store verbatim as inert JSON text when it passes the one-sentence rules) > SEC-07 a payload that breaks the one-sentence rule (contains a dot) is rejected and not stored
- ✓ tests/security.j1j2.test.ts > SEC-07 stored XSS in reason (validator decision: store verbatim as inert JSON text when it passes the one-sentence rules) > SEC-07 groupQuestions with markup is stored verbatim as JSON text
- ✓ tests/security.j1j2.test.ts > SEC-13 score / state tampering through body fields > SEC-13 score, status, studentId, scoreBreakdown, waitlistPosition, isGroup, id are rejected with 400 and nothing is stored
- ✓ tests/security.j1j2.test.ts > SEC-13 score / state tampering through body fields > SEC-13 a normal request ignores nothing: score is computed server-side only
- ✓ tests/security.j1j2.test.ts > SEC-15 meeting link is not leaked > SEC-15 list never has meetingLink; detail hides it from unbooked, waitlisted and withdrawn students; shows it to the booked student and owner 985ms
- ✓ tests/security.j1j2.test.ts > SEC-04 privilege escalation > SEC-04 a student receives 403 on POST /api/slots/:id/allocate and nothing changes
- ✓ tests/j1.test.ts > J1 GET /api/slots > returns SlotSummary with exactly the contract keys (and never meetingLink)
- ✓ tests/j1.test.ts > J1 GET /api/slots > SEC-01 out-of-scope LANG101 slot is absent for s.ali and GET /api/slots/:id returns 404
- ✓ tests/j1.test.ts > J1 GET /api/slots > filter q matches staff name and course code or name (case-insensitive) 464ms
- ✓ tests/j1.test.ts > J1 GET /api/slots > filter course (code) and a course outside the scope returns nothing
- ✓ tests/j1.test.ts > J1 GET /api/slots > filter mode online / in_person
- ✓ tests/j1.test.ts > J1 GET /api/slots > filter day (UTC calendar day) returns only slots that start that day
- ✓ tests/j1.test.ts > J1 GET /api/slots > filter available=true hides allocated slots and slots inside the 6 h window
- ✓ tests/j1.test.ts > J1 GET /api/slots > rejects malformed filters with 400
- ✓ tests/j1.test.ts > J1 GET /api/slots > 401 when logged out (list and detail)
- ✓ tests/j1.test.ts > J1 staff scope > ta.karim (other TA of the course) sees ta.hana's CSE362c slot, read-only
- ✓ tests/j1.test.ts > J1 staff scope > staff also see past slots; students never do
- ✓ tests/j1.test.ts > J1 staff scope > ta.lina sees only LANG101; ta.lina gets 404 on a CSE362c slot
- ✓ tests/j1.test.ts > J1 meeting link > SEC-15 list never has meetingLink; detail hides it from non-booked students and shows it to owner and booked student 646ms
- ✓ tests/j1.test.ts > J1 meeting link > in-person slot detail has no meetingLink key and shows the room
- ✓ tests/matchmaker.test.ts > rankTeammates (pure) > +2 per complementary skill
- ✓ tests/matchmaker.test.ts > rankTeammates (pure) > +1 per shared skill, capped at 2 counted
- ✓ tests/matchmaker.test.ts > rankTeammates (pure) > mixes both and sorts by score desc, then name asc
- ✓ tests/matchmaker.test.ts > rankTeammates (pure) > does not include me
- ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > upserts and stores the profile (200), GET returns it; null before
- ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > 400 VALIDATION_ERROR for 6 skills and nothing stored
- ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > 400 VALIDATION_ERROR for unknown skill and nothing stored
- ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > 400 VALIDATION_ERROR for duplicate skill and nothing stored
- ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > 400 VALIDATION_ERROR for empty skills and nothing stored
- ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > 400 VALIDATION_ERROR for 31-word note and nothing stored
- ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > 400 VALIDATION_ERROR for line break in note and nothing stored
- ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > 400 VALIDATION_ERROR for extra field and nothing stored
- ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > 400 VALIDATION_ERROR for missing lookingForTeam and nothing stored
- ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > 400 reports the field name for skills and note
- ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > accepts exactly 30 words
- ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > 404 for a course the student is not enrolled in (both directions), nothing stored
- ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > 403 for staff
- ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > 403 CSRF without the header, nothing stored
- ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > 401 when logged out
- ✓ tests/matchmaker.test.ts > GET /api/matchmaker/:course/suggestions > s.ali sees mona then sara with exact scores; omar (not looking) and self excluded; no email/points
- ✓ tests/matchmaker.test.ts > GET /api/matchmaker/:course/suggestions > 409 PROFILE_REQUIRED for a student without a profile
- ✓ tests/matchmaker.test.ts > GET /api/matchmaker/:course/suggestions > a student who turns lookingForTeam off disappears from others
- ✓ tests/auth.test.ts > health > returns ok
- ✓ tests/auth.test.ts > auth > logs in and sets an HttpOnly cookie
- ✓ tests/auth.test.ts > auth > rejects a bad password with a generic 401
- ✓ tests/auth.test.ts > auth > locks the account after 5 failures (429), even with the right password 340ms
- ✓ tests/auth.test.ts > auth > validates the login body (400 VALIDATION_ERROR with fields)
- ✓ tests/auth.test.ts > auth > GET /me requires auth and returns the user
- ✓ tests/auth.test.ts > auth > logout returns 204 and invalidates the session
- ✓ tests/auth.test.ts > auth > rejects a state-changing request without the CSRF header
- ✓ tests/auth.test.ts > auth > GET /courses lists courses in scope
- ✓ tests/auth.test.ts > auth > unknown errors do not leak details
- ✓ tests/permissions.test.ts > visibleSlotWhere > student sees CSE362c-A open slots but not LANG101
- ✓ tests/permissions.test.ts > visibleSlotWhere > LANG101 student sees only LANG101 slots
- ✓ tests/permissions.test.ts > visibleSlotWhere > professor sees own slots and TA slots of own course, not LANG101
- ✓ tests/permissions.test.ts > visibleSlotWhere > ta.karim (assigned, owns nothing) sees ta.hana slots; ta.lina does not
- ✓ tests/permissions.test.ts > assertSlotVisible / assertSlotOwner / isAssignedToCourse > 404 for a student requesting an out-of-scope slot
- ✓ tests/permissions.test.ts > assertSlotVisible / assertSlotOwner / isAssignedToCourse > 404 for ta.lina on a CSE362c slot; ok for ta.karim
- ✓ tests/permissions.test.ts > assertSlotVisible / assertSlotOwner / isAssignedToCourse > 403 when visible but not owned; passes for owner
- ✓ tests/permissions.test.ts > assertSlotVisible / assertSlotOwner / isAssignedToCourse > isAssignedToCourse
+ ✓ tests/j2.test.ts > J2 POST /api/requests: success > 201 red request: RequestView + stored row + score breakdown (no history = 50) 182ms
+ ✓ tests/j2.test.ts > J2 POST /api/requests: success > 201 green request: score 20, and history is applied (omar served last round: 20 - 20 = 0; mona unserved: 50 + 30 = 80) 262ms
+ ✓ tests/j2.test.ts > J2 POST /api/requests: success > 201 group request by the representative (90) with groupQuestions; personal rep request gets +10 144ms
+ ✓ tests/j2.test.ts > J2 POST /api/requests: success > reason is trimmed and a trailing . ? ! is accepted 144ms
+ ✓ tests/j2.test.ts > J2 POST /api/requests: success > the same course in the NEXT ISO week is allowed (weekly limit is per week) 137ms
+ ✓ tests/j2.test.ts > J2 POST /api/requests: reason validation (400 VALIDATION_ERROR, fields.reason) > 51-word reason 140ms
+ ✓ tests/j2.test.ts > J2 POST /api/requests: reason validation (400 VALIDATION_ERROR, fields.reason) > two sentences 131ms
+ ✓ tests/j2.test.ts > J2 POST /api/requests: reason validation (400 VALIDATION_ERROR, fields.reason) > line break (LF, CRLF, inside the text) 134ms
+ ✓ tests/j2.test.ts > J2 POST /api/requests: reason validation (400 VALIDATION_ERROR, fields.reason) > empty / whitespace-only reason and wrong types 134ms
+ ✓ tests/j2.test.ts > J2 POST /api/requests: reason validation (400 VALIDATION_ERROR, fields.reason) > 400 missing priority (and invalid priority value) 136ms
+ ✓ tests/j2.test.ts > J2 POST /api/requests: reason validation (400 VALIDATION_ERROR, fields.reason) > groupQuestions: needs onBehalfOfGroup, max 150 words 141ms
+ ✓ tests/j2.test.ts > J2 POST /api/requests: reason validation (400 VALIDATION_ERROR, fields.reason) > validateReason unit checks 80ms
+ ✓ tests/j2.test.ts > J2 POST /api/requests: limits and access rules > 400 WEEKLY_COURSE_LIMIT: a second personal request for the same course in the same week 141ms
+ ✓ tests/j2.test.ts > J2 POST /api/requests: limits and access rules > a withdrawn request no longer counts toward the weekly limit 145ms
+ ✓ tests/j2.test.ts > J2 POST /api/requests: limits and access rules > 400 RED_LIMIT: the 3rd red request in a week (three courses) 155ms
+ ✓ tests/j2.test.ts > J2 POST /api/requests: limits and access rules > 400 GROUP_WEEKLY_LIMIT: second group request for the course in a week 141ms
+ ✓ tests/j2.test.ts > J2 POST /api/requests: limits and access rules > 403 NOT_REPRESENTATIVE: group request by s.mona 135ms
+ ✓ tests/j2.test.ts > J2 POST /api/requests: limits and access rules > SEC-18 403 SUSPENDED: s.youssef cannot request 135ms
+ ✓ tests/j2.test.ts > J2 POST /api/requests: limits and access rules > SEC-01 404: slot outside the student's scope (LANG101) and unknown id 134ms
+ ✓ tests/j2.test.ts > J2 POST /api/requests: limits and access rules > SEC-19 400 REQUEST_WINDOW_CLOSED: less than 6 h before start, and after allocation 139ms
+ ✓ tests/j2.test.ts > J2 POST /api/requests: limits and access rules > SEC-19 409 ALREADY_REQUESTED: same slot twice 135ms
+ ✓ tests/j2.test.ts > J2 POST /api/requests: limits and access rules > SEC-08 403 CSRF without the x-csrf-token header (and with a wrong one) 131ms
+ ✓ tests/j2.test.ts > J2 POST /api/requests: limits and access rules > SEC-13 extra field score: 999 is rejected with 400 and nothing is stored 130ms
+ ✓ tests/j2.test.ts > J2 POST /api/requests: limits and access rules > 401 logged out; 403 for staff 132ms
+ ✓ tests/j2.test.ts > J2 GET mine / DELETE > GET /api/requests/mine lists only my requests as RequestView 199ms
+ ✓ tests/j2.test.ts > J2 GET mine / DELETE > GET mine shows the seeded history for s.mona (allocated + waitlisted) with booking info 131ms
+ ✓ tests/j2.test.ts > J2 GET mine / DELETE > DELETE own pending request -> 204 and the row is WITHDRAWN (re-requesting afterwards works) 136ms
+ ✓ tests/j2.test.ts > J2 GET mine / DELETE > SEC-02 DELETE someone else's request -> 404 and the row is untouched 244ms
+ ✓ tests/j2.test.ts > J2 GET mine / DELETE > DELETE a non-pending (allocated) request -> 409 and unchanged 128ms
+ ✓ tests/security.test.ts > SEC-03 / SEC-05 IDOR and ownership on bookings > SEC-03 non-owner gets 404/403 on GET /api/slots/:id/bookings and PATCH /api/bookings/:id/status 288ms
+ ✓ tests/security.test.ts > SEC-03 / SEC-05 IDOR and ownership on bookings > SEC-05 other TA gets 403 (same course, not owner), other-course TA 404, professor 403; booking and ledger unchanged 243ms
+ ✓ tests/security.test.ts > SEC-04 privilege escalation > SEC-04 student receives 403 on POST /api/slots, allocate, cancel and bookings status 148ms
+ ✓ tests/security.test.ts > SEC-08 CSRF > SEC-08 POST without or with wrong x-csrf-token returns 403 CSRF and changes nothing (every mutating route in B2 files) 153ms
+ ✓ tests/security.test.ts > SEC-09 / SEC-10 brute force and enumeration > SEC-09 sixth attempt returns 429 even with the correct password; message does not reveal whether the email exists 442ms
+ ✓ tests/security.test.ts > SEC-09 / SEC-10 brute force and enumeration > SEC-09b a successful login resets the failure counter 558ms
+ ✓ tests/security.test.ts > SEC-09 / SEC-10 brute force and enumeration > SEC-10 unknown email and wrong password give identical responses 177ms
+ ✓ tests/security.test.ts > SEC-11 / SEC-12 sessions > SEC-11 login issues a new token and a pre-set cookie value is not accepted 235ms
+ ✓ tests/security.test.ts > SEC-11 / SEC-12 sessions > SEC-12 cookie flags are set (HttpOnly, SameSite=Lax, Path=/, 8h) 130ms
+ ✓ tests/security.test.ts > SEC-11 / SEC-12 sessions > SEC-12 cookie is Secure when NODE_ENV=production 179ms
+ ✓ tests/security.test.ts > SEC-11 / SEC-12 sessions > SEC-12 expired session returns 401 133ms
+ ✓ tests/security.test.ts > SEC-11 / SEC-12 sessions > SEC-12 logged-out token returns 401 and the session row is gone 137ms
+ ✓ tests/security.test.ts > SEC-13 / SEC-14 points and ledger integrity > SEC-13 extra body fields on PATCH /api/bookings/:id/status return 400 and nothing is stored 137ms
+ ✓ tests/security.test.ts > SEC-13 / SEC-14 points and ledger integrity > SEC-13 a student has no endpoint to change points or the ledger 138ms
+ ✓ tests/security.test.ts > SEC-13 / SEC-14 points and ledger integrity > SEC-14 balance equals sum of appliedDelta after attended and no_show marks 146ms
+ ✓ tests/security.test.ts > SEC-13 / SEC-14 points and ledger integrity > SEC-14 the application source never updates or deletes PointsEntry rows 73ms
+ ✓ tests/security.test.ts > SEC-16 error responses leak nothing > SEC-16 forced internal error returns generic 500 body with no stack, SQL or file path 80ms
+ ✓ tests/security.test.ts > SEC-16 error responses leak nothing > SEC-16 malformed JSON, unknown routes and invalid ids use the standard error shape without internals 133ms
+ ✓ tests/security.test.ts > SEC-17 secrets > SEC-17 .gitignore lists .env and .env.example holds placeholders only 78ms
+ ✓ tests/allocation.test.ts > scoreRequest (pure) > base scores: red 50, green 20 104ms
+ ✓ tests/allocation.test.ts > scoreRequest (pure) > red: +30 per consecutive unserved round, capped at +60 76ms
+ ✓ tests/allocation.test.ts > scoreRequest (pure) > green: +10 per consecutive unserved round, capped at +20 74ms
+ ✓ tests/allocation.test.ts > scoreRequest (pure) > served last round: -20; only the most recent round decides, unserved rounds must be consecutive 81ms
+ ✓ tests/allocation.test.ts > scoreRequest (pure) > representative: group +40, personal +10 (only for the representative) 81ms
+ ✓ tests/allocation.test.ts > scoreRequest (pure) > breakdown points always sum to the score 78ms
+ ✓ tests/allocation.test.ts > allocate (pure) > highest scores get consecutive appointment times, the rest are waitlisted with positions 74ms
+ ✓ tests/allocation.test.ts > allocate (pure) > ties go to the earlier createdAt 76ms
+ ✓ tests/allocation.test.ts > allocate (pure) > capacity larger than demand and capacity 0 79ms
+ ✓ tests/allocation.test.ts > allocate (pure) > does not mutate its input 77ms
+ ✓ tests/allocation.test.ts > BUSINESS RULE: reference scenario (capacity 2) via POST /api/slots/:id/allocate > scores 90/80/50/30, allocates ali+mona, waitlists sara(1) and omar(2); stored in the DB 154ms
+ ✓ tests/allocation.test.ts > BUSINESS RULE: reference scenario (capacity 2) via POST /api/slots/:id/allocate > is idempotent: a second call changes nothing and reports the same counts 146ms
+ ✓ tests/allocation.test.ts > BUSINESS RULE: reference scenario (capacity 2) via POST /api/slots/:id/allocate > two simultaneous allocate calls (row lock) produce exactly one set of bookings and no error 144ms
+ ✓ tests/allocation.test.ts > BUSINESS RULE: reference scenario (capacity 2) via POST /api/slots/:id/allocate > negative control 1: remove only mona's waitlisted round and her older served round applies (80 -> 30) 151ms
+ ✓ tests/allocation.test.ts > BUSINESS RULE: reference scenario (capacity 2) via POST /api/slots/:id/allocate > negative control 2: remove ALL of mona's history and her score is the plain 50 (80 -> 50) 141ms
+ ✓ tests/allocation.test.ts > BUSINESS RULE: reference scenario (capacity 2) via POST /api/slots/:id/allocate > stale scores are recomputed at allocation (a tampered stored score is overwritten) 136ms
+ ✓ tests/allocation.test.ts > POST /api/slots/:id/allocate permissions > 401 logged out; 403 student; 403 other TA of the course (visible, not owner); 404 TA of another course 242ms
+ ✓ tests/allocation.test.ts > lazy auto-allocation (now >= startsAt - 6h) > GET /api/slots/:id allocates a due slot exactly once 191ms
+ ✓ tests/j3.test.ts > J3 attendance > lists bookings of the owned slot ordered by score with student details 179ms
+ ✓ tests/j3.test.ts > J3 attendance > PATCH attended: booking ATTENDED, ledger requested +1 applied 0 at the cap 158ms
+ ✓ tests/j3.test.ts > J3 attendance > attended below the cap adds exactly +1 141ms
+ ✓ tests/j3.test.ts > J3 attendance > PATCH no_show: -3 in ledger and User.points drops by exactly 3 135ms
+ ✓ tests/j3.test.ts > J3 attendance > non-owner of the same course (ta.karim) gets 403 and nothing changes 189ms
+ ✓ tests/j3.test.ts > J3 attendance > staff of another course (ta.lina) gets 404 and nothing changes 186ms
+ ✓ tests/j3.test.ts > J3 attendance > a student (even the booked one) cannot mark attendance 184ms
+ ✓ tests/j3.test.ts > J3 attendance > marking a booking that has not ended yet returns 400 TOO_EARLY and changes nothing 133ms
+ ✓ tests/j3.test.ts > J3 attendance > marking the same booking again returns 409 ALREADY_MARKED and changes nothing 134ms
+ ✓ tests/j3.test.ts > J3 attendance > validation: bad status and extra fields return 400; unknown booking 404 133ms
+ ✓ tests/j3.test.ts > J3 attendance > suspension: 4 points + no-show -> 1 point and 7 day suspension 132ms
+ ✓ tests/j3.test.ts > J3 attendance > suspension: 3 points + no-show -> 0 points and a long suspension 140ms
+ ✓ tests/j3.test.ts > J3 attendance > points never go below 0 (applied delta is clamped) 128ms
+ ✓ tests/j3.test.ts > J3 attendance > ATOMICITY: two concurrent PATCHes on one booking give exactly one 200, one 409, one ledger row 136ms
+ ✓ tests/j3.test.ts > GET /api/me/points > returns balance, suspension and history newest first for a student; staff get 403 187ms
+ ✓ tests/slotsAdmin.test.ts > POST /api/slots > creates an in-person slot (201) and the row exists 175ms
+ ✓ tests/slotsAdmin.test.ts > POST /api/slots > creates an online slot with an https link 144ms
+ ✓ tests/slotsAdmin.test.ts > POST /api/slots > rejects online without meetingLink with 400 and stores nothing 126ms
+ ✓ tests/slotsAdmin.test.ts > POST /api/slots > rejects online with non-https link with 400 and stores nothing 132ms
+ ✓ tests/slotsAdmin.test.ts > POST /api/slots > rejects online with javascript: link with 400 and stores nothing 133ms
+ ✓ tests/slotsAdmin.test.ts > POST /api/slots > rejects in_person without room with 400 and stores nothing 129ms
+ ✓ tests/slotsAdmin.test.ts > POST /api/slots > rejects endsAt before startsAt with 400 and stores nothing 135ms
+ ✓ tests/slotsAdmin.test.ts > POST /api/slots > rejects startsAt in the past with 400 and stores nothing 130ms
+ ✓ tests/slotsAdmin.test.ts > POST /api/slots > rejects duration shorter than one appointment with 400 and stores nothing 133ms
+ ✓ tests/slotsAdmin.test.ts > POST /api/slots > rejects unknown mode with 400 and stores nothing 129ms
+ ✓ tests/slotsAdmin.test.ts > POST /api/slots > rejects invalid date with 400 and stores nothing 124ms
+ ✓ tests/slotsAdmin.test.ts > POST /api/slots > rejects group of another course with 400 and stores nothing 131ms
+ ✓ tests/slotsAdmin.test.ts > POST /api/slots > rejects unknown extra field with 400 and stores nothing 132ms
+ ✓ tests/slotsAdmin.test.ts > POST /api/slots > student gets 403 183ms
+ ✓ tests/slotsAdmin.test.ts > POST /api/slots > TA not assigned to the course gets 403 183ms
+ ✓ tests/slotsAdmin.test.ts > POST /api/slots > missing CSRF header gets 403 CSRF 131ms
+ ✓ tests/slotsAdmin.test.ts > PATCH / cancel / DELETE > owner edits a slot (200); ta.karim gets 403; ta.lina gets 404 242ms
+ ✓ tests/slotsAdmin.test.ts > PATCH / cancel / DELETE > edit validation: switching to online without link is 400; extra fields 400 133ms
+ ✓ tests/slotsAdmin.test.ts > PATCH / cancel / DELETE > time fields are locked (409) after allocation, other fields stay editable 136ms
+ ✓ tests/slotsAdmin.test.ts > PATCH / cancel / DELETE > owner cancels (200 -> CANCELLED); non-owner and student cannot 240ms
+ ✓ tests/slotsAdmin.test.ts > PATCH / cancel / DELETE > deleting an empty slot returns 204 and removes it 139ms
+ ✓ tests/slotsAdmin.test.ts > PATCH / cancel / DELETE > deleting a slot with a request returns 409 SLOT_NOT_EMPTY and keeps the slot 181ms
+ ✓ tests/slotsAdmin.test.ts > PATCH / cancel / DELETE > CSRF is enforced on PATCH, cancel and DELETE 131ms
+ ✓ tests/security.j1j2.test.ts > SEC-06 SQL injection in query parameters > SEC-06 q=' OR 1=1 -- and q='; DROP TABLE users; -- return 200 with only in-scope results; tables still exist 256ms
+ ✓ tests/security.j1j2.test.ts > SEC-06 SQL injection in query parameters > SEC-06 payloads in course, mode, day and :id are handled safely 204ms
+ ✓ tests/security.j1j2.test.ts > SEC-07 stored XSS in reason (validator decision: store verbatim as inert JSON text when it passes the one-sentence rules) > SEC-07 <script>alert(1)</script> contains no . ? ! and one word, so it is stored and returned verbatim as application/json text 201ms
+ ✓ tests/security.j1j2.test.ts > SEC-07 stored XSS in reason (validator decision: store verbatim as inert JSON text when it passes the one-sentence rules) > SEC-07 a payload that breaks the one-sentence rule (contains a dot) is rejected and not stored 131ms
+ ✓ tests/security.j1j2.test.ts > SEC-07 stored XSS in reason (validator decision: store verbatim as inert JSON text when it passes the one-sentence rules) > SEC-07 groupQuestions with markup is stored verbatim as JSON text 136ms
+ ✓ tests/security.j1j2.test.ts > SEC-13 score / state tampering through body fields > SEC-13 score, status, studentId, scoreBreakdown, waitlistPosition, isGroup, id are rejected with 400 and nothing is stored 137ms
+ ✓ tests/security.j1j2.test.ts > SEC-13 score / state tampering through body fields > SEC-13 a normal request ignores nothing: score is computed server-side only 134ms
+ ✓ tests/security.j1j2.test.ts > SEC-15 meeting link is not leaked > SEC-15 list never has meetingLink; detail hides it from unbooked, waitlisted and withdrawn students; shows it to the booked student and owner 969ms
+ ✓ tests/security.j1j2.test.ts > SEC-04 privilege escalation > SEC-04 a student receives 403 on POST /api/slots/:id/allocate and nothing changes 134ms
+ ✓ tests/j1.test.ts > J1 GET /api/slots > returns SlotSummary with exactly the contract keys (and never meetingLink) 188ms
+ ✓ tests/j1.test.ts > J1 GET /api/slots > SEC-01 out-of-scope LANG101 slot is absent for s.ali and GET /api/slots/:id returns 404 249ms
+ ✓ tests/j1.test.ts > J1 GET /api/slots > filter q matches staff name and course code or name (case-insensitive) 528ms
+ ✓ tests/j1.test.ts > J1 GET /api/slots > filter course (code) and a course outside the scope returns nothing 246ms
+ ✓ tests/j1.test.ts > J1 GET /api/slots > filter mode online / in_person 190ms
+ ✓ tests/j1.test.ts > J1 GET /api/slots > filter day (UTC calendar day) returns only slots that start that day 249ms
+ ✓ tests/j1.test.ts > J1 GET /api/slots > filter available=true hides allocated slots and slots inside the 6 h window 197ms
+ ✓ tests/j1.test.ts > J1 GET /api/slots > rejects malformed filters with 400 131ms
+ ✓ tests/j1.test.ts > J1 GET /api/slots > 401 when logged out (list and detail) 75ms
+ ✓ tests/j1.test.ts > J1 staff scope > ta.karim (other TA of the course) sees ta.hana's CSE362c slot, read-only 195ms
+ ✓ tests/j1.test.ts > J1 staff scope > staff also see past slots; students never do 191ms
+ ✓ tests/j1.test.ts > J1 staff scope > ta.lina sees only LANG101; ta.lina gets 404 on a CSE362c slot 185ms
+ ✓ tests/j1.test.ts > J1 meeting link > SEC-15 list never has meetingLink; detail hides it from non-booked students and shows it to owner and booked student 634ms
+ ✓ tests/j1.test.ts > J1 meeting link > in-person slot detail has no meetingLink key and shows the room 131ms
+ ✓ tests/matchmaker.test.ts > rankTeammates (pure) > +2 per complementary skill 115ms
+ ✓ tests/matchmaker.test.ts > rankTeammates (pure) > +1 per shared skill, capped at 2 counted 83ms
+ ✓ tests/matchmaker.test.ts > rankTeammates (pure) > mixes both and sorts by score desc, then name asc 82ms
+ ✓ tests/matchmaker.test.ts > rankTeammates (pure) > does not include me 77ms
+ ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > upserts and stores the profile (200), GET returns it; null before 203ms
+ ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > 400 VALIDATION_ERROR for 6 skills and nothing stored 134ms
+ ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > 400 VALIDATION_ERROR for unknown skill and nothing stored 131ms
+ ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > 400 VALIDATION_ERROR for duplicate skill and nothing stored 130ms
+ ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > 400 VALIDATION_ERROR for empty skills and nothing stored 132ms
+ ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > 400 VALIDATION_ERROR for 31-word note and nothing stored 126ms
+ ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > 400 VALIDATION_ERROR for line break in note and nothing stored 129ms
+ ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > 400 VALIDATION_ERROR for extra field and nothing stored 134ms
+ ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > 400 VALIDATION_ERROR for missing lookingForTeam and nothing stored 136ms
+ ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > 400 reports the field name for skills and note 136ms
+ ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > accepts exactly 30 words 140ms
+ ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > 404 for a course the student is not enrolled in (both directions), nothing stored 183ms
+ ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > 403 for staff 128ms
+ ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > 403 CSRF without the header, nothing stored 128ms
+ ✓ tests/matchmaker.test.ts > PUT/GET /api/matchmaker/:course/profile > 401 when logged out 77ms
+ ✓ tests/matchmaker.test.ts > GET /api/matchmaker/:course/suggestions > s.ali sees mona then sara with exact scores; omar (not looking) and self excluded; no email/points 128ms
+ ✓ tests/matchmaker.test.ts > GET /api/matchmaker/:course/suggestions > 409 PROFILE_REQUIRED for a student without a profile 134ms
+ ✓ tests/matchmaker.test.ts > GET /api/matchmaker/:course/suggestions > a student who turns lookingForTeam off disappears from others 187ms
+ ✓ tests/auth.test.ts > health > returns ok 122ms
+ ✓ tests/auth.test.ts > auth > logs in and sets an HttpOnly cookie 135ms
+ ✓ tests/auth.test.ts > auth > rejects a bad password with a generic 401 187ms
+ ✓ tests/auth.test.ts > auth > locks the account after 5 failures (429), even with the right password 342ms
+ ✓ tests/auth.test.ts > auth > validates the login body (400 VALIDATION_ERROR with fields) 84ms
+ ✓ tests/auth.test.ts > auth > GET /me requires auth and returns the user 136ms
+ ✓ tests/auth.test.ts > auth > logout returns 204 and invalidates the session 135ms
+ ✓ tests/auth.test.ts > auth > rejects a state-changing request without the CSRF header 131ms
+ ✓ tests/auth.test.ts > auth > GET /courses lists courses in scope 183ms
+ ✓ tests/auth.test.ts > auth > unknown errors do not leak details 71ms
+ ✓ tests/permissions.test.ts > visibleSlotWhere > student sees CSE362c-A open slots but not LANG101 3ms
+ ✓ tests/permissions.test.ts > visibleSlotWhere > LANG101 student sees only LANG101 slots 1ms
+ ✓ tests/permissions.test.ts > visibleSlotWhere > professor sees own slots and TA slots of own course, not LANG101 1ms
+ ✓ tests/permissions.test.ts > visibleSlotWhere > ta.karim (assigned, owns nothing) sees ta.hana slots; ta.lina does not 2ms
+ ✓ tests/permissions.test.ts > assertSlotVisible / assertSlotOwner / isAssignedToCourse > 404 for a student requesting an out-of-scope slot 3ms
+ ✓ tests/permissions.test.ts > assertSlotVisible / assertSlotOwner / isAssignedToCourse > 404 for ta.lina on a CSE362c slot; ok for ta.karim 2ms
+ ✓ tests/permissions.test.ts > assertSlotVisible / assertSlotOwner / isAssignedToCourse > 403 when visible but not owned; passes for owner 1ms
+ ✓ tests/permissions.test.ts > assertSlotVisible / assertSlotOwner / isAssignedToCourse > isAssignedToCourse 1ms
 
  Test Files  10 passed (10)
       Tests  167 passed (167)
-   Start at  21:32:55
-   Duration  29.58s (transform 116ms, setup 0ms, collect 2.08s, tests 25.79s, environment 1ms, prepare 222ms)
+   Start at  23:33:33
+   Duration  29.57s (tests 93%, import 5%, transform 3%)
 
