@@ -1,0 +1,46 @@
+{
+  "note": "Captured with mcp__Claude_Browser__read_network_requests from the real browser session on :5273 (Vite proxy to API :3201). Statuses are copied verbatim; response bodies for the same calls are in the curl transcripts.",
+  "journey": "J1",
+  "entries": [
+    {
+      "browserAction": "Open /login (not signed in)",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "http://localhost:5273/api/auth/me",
+          "status": 401
+        }
+      ]
+    },
+    {
+      "browserAction": "Sign in as s.ali (demo account)",
+      "requests": [
+        {
+          "method": "POST",
+          "url": "http://localhost:5273/api/auth/login",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "url": "http://localhost:5273/api/courses",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "url": "http://localhost:5273/api/slots",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "browserAction": "Click the 'Online' filter chip (screenshots ui-results-online-filter-1280/375.jpg)",
+      "requests": [
+        {
+          "method": "GET",
+          "url": "http://localhost:5273/api/slots?mode=online",
+          "status": 200
+        }
+      ]
+    }
+  ]
+}
