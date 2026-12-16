@@ -183,7 +183,7 @@ Extra short answers: **Why Georgia/Fraunces and blue?** The "Exercise Book" iden
 3. **Why 409 PROFILE_REQUIRED?** Suggestions are computed from your own skills; without a profile there is nothing to compare, so the server refuses rather than guessing.
 4. **Why not chat or invitations?** They need notifications, which are out of scope (D1); the feature stays small so it is fully tested.
 
-5. **Are your dependencies safe?** No, not fully. `npm audit` reports 7 known vulnerabilities (6 high) in react-router 6, zod 3 and Prisma CLI tooling (`evidence/quality/npm-audit-prod.txt`). Our exposure is low: navigation targets are fixed paths, bodies are capped at 1 MiB, the Prisma CLI does not serve requests. The fix is major upgrades, which we chose not to do the night before submission (known issue #19).
+5. **Are your dependencies safe?** As of v1.0.1, `npm audit` reports 0 known vulnerabilities. v1.0.0 had 7 (6 high) in react-router 6, zod 3 and Prisma tooling; we upgraded to react-router 7, zod 4, Vite 8 and Vitest 5, changed the zod error options in two route files, and re-ran every test (`evidence/security/npm-audit-before.txt`, `-after.txt`). The audit is not in CI yet, so new advisories would be missed until someone runs it.
 
 # Things to read tonight (the 10 most important files)
 

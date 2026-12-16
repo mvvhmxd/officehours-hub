@@ -9,7 +9,9 @@ Department of Computer Systems Engineering, MSA University
 Fall 2026
 
 Repository: https://github.com/mvvhmxd/officehours-hub (private; access on request)
-Tagged version: v1.0.0, commit f6a4ed3 (https://github.com/mvvhmxd/officehours-hub/tree/v1.0.0). Commits after the tag change documentation only (report, slides, docs, evidence index, npm audit output); no code or tests.
+Live demo (optional, decision D8): https://officehours-hub-mvvhmxds-projects.vercel.app (synthetic data only)
+
+Tagged version: v1.0.1, commit bc31153 (https://github.com/mvvhmxd/officehours-hub/tree/v1.0.1). v1.0.0 (f6a4ed3) was the same code before the dependency upgrades. Commits after the v1.0.1 tag change documentation only; no code or tests.
 
 ---
 
@@ -21,7 +23,7 @@ The report covers the three required journeys: J1 browse, J2 create with server 
 
 Beyond the three journeys we added one small feature, a project matchmaker that suggests teammates by complementary skills (section 4.1).
 
-Results: 167 of 167 server tests pass locally and in GitHub Actions (run 49876770981 on the tagged commit), including 19 security tests that each attempt an attack, the 90/80/50/30 allocation scenario and two concurrency tests. Scripted journey evidence for J1, J2, J3 and a server restart finished with 0 failing assertions, each checked against the stored data with SQL. In the browser, 165 Playwright tests pass (0 failed) across Chromium, Firefox and WebKit at 375 px and 1280 px, and 42 axe scans report 0 accessibility violations. Known limitations are in section 13.
+Results: 167 of 167 server tests pass locally and in GitHub Actions (run 49901531913 on the tagged commit), including 19 security tests that each attempt an attack, the 90/80/50/30 allocation scenario and two concurrency tests. Scripted journey evidence for J1, J2, J3 and a server restart finished with 0 failing assertions, each checked against the stored data with SQL. In the browser, 165 Playwright tests pass (0 failed) across Chromium, Firefox and WebKit at 375 px and 1280 px, and 42 axe scans report 0 accessibility violations. Known limitations are in section 13.
 
 # 2 Introduction
 
@@ -225,7 +227,7 @@ Full write-up and logs: `evidence/diagnosis/insufficient-evidence-01.md`.
 
 | Measure | Result |
 |---|---|
-| Server tests passed / total | 167 / 167 (10 files) locally and in CI (run 49876770981 on the tagged commit); 145 before the matchmaker was added |
+| Server tests passed / total | 167 / 167 (10 files) locally and in CI (run 49901531913 on the tagged commit); 145 before the matchmaker was added |
 | of which security tests | 19 / 19 in `security.test.ts`, plus SEC cases in the J1/J2 files |
 | Business-rule scenario | s.ali 90 and s.mona 80 allocated; s.sara 50 waitlisted 1; s.omar 30 waitlisted 2 (API test and SQL in `evidence/journeys/J2`) |
 | J3 points change | s.omar no-show: booking `NO_SHOW`, ledger −3, points 10 → 7; ta.karim 403, ta.lina 404, second mark 409, future booking 400, data unchanged each time |
@@ -234,7 +236,7 @@ Full write-up and logs: `evidence/diagnosis/insufficient-evidence-01.md`.
 | End-to-end matrix | 165 passed, 0 failed, 3 skipped (a mobile-only check on the desktop projects): 27-28 per project for Chromium, Firefox and WebKit at 1280 × 800 and 375 × 812 (`evidence/quality/e2e-summary.md`) |
 | axe violations | 0 violations of any impact in 42 scans (7 pages × 6 projects), WCAG 2.2 A/AA rules (`evidence/quality/axe/`) |
 | Keyboard-only J1 and J2 | Yes: `keyboard.spec.ts` completes login, J1 filters and the J2 form with the keyboard only and checks visible focus and the skip link, in all six projects |
-| CI on the tagged commit | Green: GitHub Actions run 49876770981 on `f6a4ed3` (type check, 167/167 tests, build) |
+| CI on the tagged commit | Green: GitHub Actions run 49901531913 on `bc31153` (type check, 167/167 tests, build) |
 | Setup from README | Fresh clone into an empty folder with two empty databases: install, both migrations, seed, 167/167 tests, type check, build, API login, slot list and matchmaker profile all worked (`evidence/quality/clean-clone-check.md`, `setup-check.md`) |
 
 **Discussion.** The numbers show that the rules are enforced by the server and not only by the interface: every refusal in the J2 and J3 transcripts leaves the database unchanged, which a status code alone would not prove. The hardest journey to verify was J2, because the weekly and red limits depend on ISO weeks and on the seeded history; the evidence script had to create its slots in a clean ISO week two weeks ahead so the limits started from zero. The seeded allocation produced an order we consider fair: the representative's group request ranks first, the student who was not served last round comes before a new requester, and the student served last round comes last. What surprised us was that the most instructive failure was in a test rather than the application (section 10.2).
@@ -260,7 +262,7 @@ The full list with impact and next action is `docs/known-issues.md`. The main po
 - Slot create and edit responses have a different shape from the list item.
 - No testing on physical phones; mobile behaviour was tested with WebKit and Chromium at 375 px.
 - The seed data and shared demo password are for demonstration only.
-- `npm audit` reports 7 known vulnerabilities in dependencies (6 high: react-router 6, zod 3, Prisma CLI tooling). We judge the exposure low for this app (fixed navigation targets, 1 MiB body limit, the Prisma CLI does not serve requests) but did not test it; the fix is major-version upgrades (known issue #19).
+- Dependencies: `npm audit` on v1.0.0 reported 7 known vulnerabilities (6 high) in react-router 6, zod 3 and Prisma CLI tooling. v1.0.1 upgrades to react-router 7, zod 4, Vite 8 and Vitest 5 and pins patched Prisma sub-dependencies; `npm audit` now reports 0, and all server, browser and clean-clone checks were re-run on the upgraded code (known issue #19, resolved). Dependencies are not audited automatically in CI.
 
 # 14 Future Work
 

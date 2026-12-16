@@ -24,7 +24,7 @@ Rule: stop processes with Ctrl-C in the terminal that started them. Never use `p
    ```sql
    SELECT s.id, c.code, s."room", s."startsAt" FROM "Slot" s JOIN "Course" c ON c.id=s."courseId" WHERE c.code='LANG101' OR s."endsAt" < now();
    ```
-5. Fallback files open in a tab: `evidence/journeys/J1/transcript.md`, `J2/transcript.md`, `J3/transcript.md`, `restart/transcript.md`, and the CI page `https://github.com/mvvhmxd/officehours-hub/actions/runs/49876770981` (private repo: be signed in to GitHub).
+5. Fallback files open in a tab: `evidence/journeys/J1/transcript.md`, `J2/transcript.md`, `J3/transcript.md`, `restart/transcript.md`, and the CI page `https://github.com/mvvhmxd/officehours-hub/actions/runs/49901531913` (private repo: be signed in to GitHub).
 
 ---
 
@@ -155,7 +155,7 @@ Audience sees one row per role (PROFESSOR, STUDENT, TA) with counts; read the nu
 ```bash
 npm test
 ```
-It uses `TEST_DATABASE_URL`, not the demo database. Audience sees Vitest finish with **167 passed**. Then show the CI page `https://github.com/mvvhmxd/officehours-hub/actions/runs/49876770981`: green, 145/145. If asked about the earlier red run, point to `evidence/diagnosis/insufficient-evidence-01.md`.
+It uses `TEST_DATABASE_URL`, not the demo database. Audience sees Vitest finish with **167 passed**. Then show the CI page `https://github.com/mvvhmxd/officehours-hub/actions/runs/49901531913`: green, 145/145. If asked about the earlier red run, point to `evidence/diagnosis/insufficient-evidence-01.md`.
 E2E matrix and axe results: 165 passed, 0 failed, 3 skipped across 3 engines × 2 widths; axe 0 violations in 42 scans (`evidence/quality/e2e-summary.md`).
 **Fallback:** if `npm test` is slow, show `evidence/diagnosis/insufficient-evidence-01-fixed.log` and the CI page only.
 

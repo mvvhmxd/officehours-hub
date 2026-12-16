@@ -127,7 +127,7 @@ We ran the setup, migration, seed, login and the API calls in [docs/api.md](docs
 
 ```
 officehours-hub/
-  client/            React 18 + TypeScript + Vite single-page app (pages/, features/, api/)
+  client/            React 18 + TypeScript + Vite 8 single-page app (pages/, features/, api/)
   server/            Fastify 5 + Prisma 6 API
     src/routes/      HTTP routes     src/domain/  allocation, request rules, attendance
     src/auth/        sessions, CSRF   prisma/      schema, migration, seed
@@ -142,7 +142,7 @@ officehours-hub/
 
 ## Live demo
 
-`<to be added>`
+https://officehours-hub-mvvhmxds-projects.vercel.app (synthetic demo data; demo accounts as listed above).
 
 The hosted copy (Vercel and Neon) is optional; the assessed setup is the local one above ([decision D8](docs/decisions.md)).
 
@@ -160,7 +160,7 @@ The hosted copy (Vercel and Neon) is optional; the assessed setup is the local o
 
 ## Version
 
-`<tag>`
+`v1.0.1` (commit bc31153): the release to assess. `v1.0.0` (f6a4ed3) is the same code before the dependency upgrades.
 
 ## Team
 
