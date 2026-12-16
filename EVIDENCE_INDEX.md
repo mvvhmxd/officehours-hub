@@ -20,7 +20,7 @@ Every course requirement → the file, test or command that proves it. All evide
 
 | Requirement | Evidence |
 |---|---|
-| Semantic, labelled, accessible UI | `e2e/a11y.spec.ts` (axe WCAG 2.2 A/AA on six pages); per-page results `evidence/quality/axe/`; `client/src/pages/*` (landmarks, labels, skip link) |
+| Semantic, labelled, accessible UI | `e2e/a11y.spec.ts` (axe WCAG 2.2 A/AA on seven pages); per-page results `evidence/quality/axe/`; `client/src/pages/*` (landmarks, labels, skip link) |
 | Keyboard operation, visible focus | `e2e/keyboard.spec.ts` |
 | Responsive layout 375 px and 1280 px | `e2e/responsive.spec.ts`; screenshots `evidence/ui/`; journey screenshots at both widths |
 | Design system | `docs/design-system.md`, `client/src/design/tokens.css` |

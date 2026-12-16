@@ -21,7 +21,7 @@ The report covers the three required journeys: J1 browse, J2 create with server 
 
 Beyond the three journeys we added one small feature, a project matchmaker that suggests teammates by complementary skills (section 4.1).
 
-Results: 167 of 167 server tests pass locally and in GitHub Actions ([[CI_RUN]]), including 19 security tests that each attempt an attack, the 90/80/50/30 allocation scenario and two concurrency tests. Scripted journey evidence for J1, J2, J3 and a server restart finished with 0 failing assertions, each checked against the stored data with SQL. In the browser, 147 Playwright tests pass (0 failed) across Chromium, Firefox and WebKit at 375 px and 1280 px, and 36 axe scans report 0 accessibility violations. Known limitations are in section 13.
+Results: 167 of 167 server tests pass locally and in GitHub Actions ([[CI_RUN]]), including 19 security tests that each attempt an attack, the 90/80/50/30 allocation scenario and two concurrency tests. Scripted journey evidence for J1, J2, J3 and a server restart finished with 0 failing assertions, each checked against the stored data with SQL. In the browser, 165 Playwright tests pass (0 failed) across Chromium, Firefox and WebKit at 375 px and 1280 px, and 42 axe scans report 0 accessibility violations. Known limitations are in section 13.
 
 # 2 Introduction
 
@@ -189,8 +189,8 @@ All 19 security tests pass (`evidence/quality/server-tests.txt`). Residual risks
 | Business rule | Vitest | 90/80/50/30 scenario with capacity 2; idempotent re-run; two negative controls; tampered score recomputed |
 | Concurrency | Vitest | Two simultaneous allocate calls produce one set of bookings; two simultaneous attendance marks give one 200, one 409 and one ledger row |
 | Security | Vitest | SEC-01 to SEC-19 |
-| End-to-end | Playwright | J1, J2, J3 in Chromium, Firefox and WebKit, each at 375 × 812 and 1280 × 800 |
-| Accessibility | @axe-core/playwright and a keyboard-only spec | WCAG 2.2 A/AA rules on six pages; keyboard-only login, J1 and J2 with visible focus and skip link |
+| End-to-end | Playwright | J1, J2, J3 and the matchmaker in Chromium, Firefox and WebKit, each at 375 × 812 and 1280 × 800 |
+| Accessibility | @axe-core/playwright and a keyboard-only spec | WCAG 2.2 A/AA rules on seven pages; keyboard-only login, J1 and J2 with visible focus and skip link |
 | Journey evidence | bash, curl, psql | Every response compared with the stored data before and after |
 | Regression | GitHub Actions | Type check and the full server suite with PostgreSQL on every push |
 
@@ -231,8 +231,8 @@ Full write-up and logs: `evidence/diagnosis/insufficient-evidence-01.md`.
 | J3 points change | s.omar no-show: booking `NO_SHOW`, ledger −3, points 10 → 7; ta.karim 403, ta.lina 404, second mark 409, future booking 400, data unchanged each time |
 | Journey scripts (J1, J2, J3, restart, matchmaker) | 0 failing assertions each |
 | Restart persistence | pass: no differences in API responses or SQL snapshot after a new server process |
-| End-to-end matrix | 147 passed, 0 failed, 3 skipped (a mobile-only check on the desktop projects): 24-25 per project for Chromium, Firefox and WebKit at 1280 × 800 and 375 × 812 (`evidence/quality/e2e-summary.md`) |
-| axe violations | 0 violations of any impact in 36 scans (6 pages × 6 projects), WCAG 2.2 A/AA rules (`evidence/quality/axe/`) |
+| End-to-end matrix | 165 passed, 0 failed, 3 skipped (a mobile-only check on the desktop projects): 27-28 per project for Chromium, Firefox and WebKit at 1280 × 800 and 375 × 812 (`evidence/quality/e2e-summary.md`) |
+| axe violations | 0 violations of any impact in 42 scans (7 pages × 6 projects), WCAG 2.2 A/AA rules (`evidence/quality/axe/`) |
 | Keyboard-only J1 and J2 | Yes: `keyboard.spec.ts` completes login, J1 filters and the J2 form with the keyboard only and checks visible focus and the skip link, in all six projects |
 | CI on the tagged commit | [[CI_TAG]] |
 | Setup from README | Fresh clone into an empty folder with two empty databases: install, migrate, seed, 145/145 tests, type check, build, API login and slot list all worked (`evidence/quality/clean-clone-check.md`, `setup-check.md`) |

@@ -156,7 +156,7 @@ Audience sees one row per role (PROFESSOR, STUDENT, TA) with counts; read the nu
 npm test
 ```
 It uses `TEST_DATABASE_URL`, not the demo database. Audience sees Vitest finish with **167 passed**. Then show the CI page `https://github.com/mvvhmxd/officehours-hub/actions/runs/49674392115`: green, 145/145. If asked about the earlier red run, point to `evidence/diagnosis/insufficient-evidence-01.md`.
-E2E matrix and axe results: 147 passed, 0 failed, 3 skipped across 3 engines × 2 widths; axe 0 violations in 36 scans (`evidence/quality/e2e-summary.md`).
+E2E matrix and axe results: 165 passed, 0 failed, 3 skipped across 3 engines × 2 widths; axe 0 violations in 42 scans (`evidence/quality/e2e-summary.md`).
 **Fallback:** if `npm test` is slow, show `evidence/diagnosis/insufficient-evidence-01-fixed.log` and the CI page only.
 
 ## 7. Close (6:30 to 6:50) - both
