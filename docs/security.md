@@ -31,5 +31,5 @@ Controls are those in `docs/CONTRACTS.md`. All tests live in `server/tests/secur
 - **Serverless hosting.** On Vercel, each function call can start a cold instance and connections to Neon may be slower. The live demo is optional and not part of the assessed setup. Security headers and the `Secure` cookie flag depend on the hosting configuration, which we have not audited.
 - **Demo credentials are shared and public.** All seeded accounts use one demo password. The seed must never run against a real database.
 - **No email verification, password reset or multi-factor login.** Out of scope.
-- **Dependencies are not continuously audited** beyond `npm audit` at release time. [[EVIDENCE: npm audit output]]
+- **Dependencies have known vulnerabilities and are not continuously audited.** `npm audit --omit=dev` on v1.0.0 reports 7 (6 high, 1 moderate) in react-router 6, zod 3 and the Prisma CLI's dependencies; output in `evidence/quality/npm-audit-prod.txt`, assessment and next action in `docs/known-issues.md` #19.
 - **No penetration test.** The tests above check the controls we designed; they do not prove the absence of other flaws.

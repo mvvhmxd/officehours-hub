@@ -60,7 +60,7 @@ Every course requirement → the file, test or command that proves it. All evide
 |---|---|
 | Defect diagnosed and fixed, before/after | `evidence/diagnosis/defect-01.md`, `defect-01-before-375.jpg`, `defect-01-after-375.jpg`, `defect-01-restore-diff.txt` |
 | Insufficient-evidence diagnosis | `evidence/diagnosis/insufficient-evidence-01.md` with `-ci-failure.log`, `-reproduced.log`, `-fixed.log`; fix commit ddf9721 |
-| Open defects and next actions | `docs/known-issues.md` |
+| Open defects and next actions | `docs/known-issues.md` (19 items, incl. #19 dependency audit: `evidence/quality/npm-audit-prod.txt`) |
 
 ## Project management and submission
 

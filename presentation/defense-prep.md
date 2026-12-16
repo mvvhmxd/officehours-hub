@@ -1,6 +1,6 @@
 # Individual defense prep
 
-Read the code you point at before you say it. Every answer below was written from the source in this repository; where a number or result is not in a file it says `[[TBD]]` or `[[CONFIRM]]`. Say "I would have to check" rather than guess.
+Read the code you point at before you say it. Every answer below was written from the source in this repository; every number quoted is in a file under `evidence/`. Say "I would have to check" rather than guess.
 
 Paths are relative to the project root. `S:` = `server/src/`, `C:` = `client/src/`.
 
@@ -46,7 +46,7 @@ Nothing is lost: requests, bookings, ledger and sessions are all rows. `scripts/
 `scoreRequest` (pure, `S:domain/allocation.ts`): red 50, green 20; if the last allocated earlier round for the course was WAITLISTED, +30 per consecutive round for red (max 60), +10 for green (max 20); if ALLOCATED, -20; representative +40 for a group request, +10 personal. Stored with a breakdown at submit and recomputed at allocation. Example from the evidence: Ali 50+40=90, Mona 50+30=80, Sara 50, Omar 50-20=30.
 
 **7. How does allocation avoid double booking?**
-`runAllocation` (`S:domain/runAllocation.ts`) runs in one transaction that first locks the slot row (`SELECT … FOR UPDATE`). It is idempotent: if `allocatedAt` is set it only returns counts. Backup: database unique `(slotId, startsAt)` on Booking (D9). Test: `allocation.test.ts` fires two concurrent allocate calls; the second call changes nothing. The two TBD numbers in the report's section 10.2 (concurrency write-up) must be replaced by what that test actually shows or the section rewritten: the real diagnosis we have is the CI-only failure (Q12).
+`runAllocation` (`S:domain/runAllocation.ts`) runs in one transaction that first locks the slot row (`SELECT … FOR UPDATE`). It is idempotent: if `allocatedAt` is set it only returns counts. Backup: database unique `(slotId, startsAt)` on Booking (D9). Test: `allocation.test.ts` fires two concurrent allocate calls; the second call changes nothing. The real diagnosis we wrote up is the CI-only test failure (report 10.2, Q12).
 
 **8. How do you prevent SQL injection?**
 Prisma builds parameterised queries; Zod validates query params (`listQuery` in `S:routes/slots.ts`); the only raw SQL is `$queryRaw` tagged templates for `FOR UPDATE/SHARE`, which bind parameters. Test SEC-06 sends `' OR 1=1 --` and `'; DROP TABLE users; --` as `q`, gets normal results, and checks the tables exist.
@@ -115,10 +115,10 @@ The counter is derived from `form.reason`; the client check `clientErrors` mirro
 `ApiError` (`C:api/client.ts`) carries `status`, `code`, `message`, `fields`. Forms map `fields` to the field errors and `code` to a friendly sentence (`friendlyMessage`, `friendlyBookingError`). 404 on a slot shows a "could not find that slot" state, not a blank page; network failure gives code `NETWORK` with a retry message.
 
 **7. How was accessibility verified?**
-Design: contrast ratios computed in `docs/design-system.md` (ink on paper 17.4:1, white on accent 8.5:1, all text pairings AA); visible 3px focus outline; 44px minimum targets. Behaviour: `AppShell` moves focus to `main h1` on route change and has a skip link; errors form a summary with links and focus on the first invalid field; dialogs are `<dialog>` with Esc and focus return; status and counters use `aria-live`; badges use icon plus text, not colour alone. Automated: `e2e/a11y.spec.ts` (axe) and `e2e/keyboard.spec.ts`. Results: axe counts `[[TBD: counts per page]]`, keyboard run `[[TBD: yes/no, notes]]`. Do not quote numbers until those files exist.
+Design: contrast ratios computed in `docs/design-system.md` (ink on paper 17.4:1, white on accent 8.5:1, all text pairings AA); visible 3px focus outline; 44px minimum targets. Behaviour: `AppShell` moves focus to `main h1` on route change and has a skip link; errors form a summary with links and focus on the first invalid field; dialogs are `<dialog>` with Esc and focus return; status and counters use `aria-live`; badges use icon plus text, not colour alone. Automated: `e2e/a11y.spec.ts` (axe) and `e2e/keyboard.spec.ts`. Results: axe 0 violations of any impact in 42 scans (7 pages × 6 projects, `evidence/quality/axe/`); the keyboard spec passed in all six projects (`evidence/quality/e2e-summary.md`).
 
 **8. How is it responsive and how was that checked?**
-Mobile-first CSS in `C:styles/app.css` and tokens in `C:design/tokens.css`; tables stack on phones; top bar becomes a tab bar. `e2e/responsive.spec.ts` and the Playwright projects use 375x812 and a wide viewport. Matrix of engines and widths: `[[TBD]]`. Real phones: `[[TBD: not tested on physical devices unless that changes]]`.
+Mobile-first CSS in `C:styles/app.css` and tokens in `C:design/tokens.css`; tables stack on phones; top bar becomes a tab bar. `e2e/responsive.spec.ts` and the Playwright projects use 375x812 and a wide viewport. Matrix: Chromium, Firefox and WebKit at 1280 × 800 and 375 × 812, 165 passed, 0 failed, 3 skipped (`evidence/quality/e2e-summary.md`). Real phones: not tested on physical devices; say so.
 
 **9. Why does the filter state also live in the URL?**
 `filtersFromParams(URL)` builds initial state, so a link restores the same filters; the effect watches the derived `apiQuery` and fetches. Typing is debounced 300 ms; the URL updates at once.
@@ -182,6 +182,8 @@ Extra short answers: **Why Georgia/Fraunces and blue?** The "Exercise Book" iden
 2. **Who can see a profile?** Only students enrolled in the same course (any group). Another course returns 404, staff get 403, and the response has no email or points (D10).
 3. **Why 409 PROFILE_REQUIRED?** Suggestions are computed from your own skills; without a profile there is nothing to compare, so the server refuses rather than guessing.
 4. **Why not chat or invitations?** They need notifications, which are out of scope (D1); the feature stays small so it is fully tested.
+
+5. **Are your dependencies safe?** No, not fully. `npm audit` reports 7 known vulnerabilities (6 high) in react-router 6, zod 3 and Prisma CLI tooling (`evidence/quality/npm-audit-prod.txt`). Our exposure is low: navigation targets are fixed paths, bodies are capped at 1 MiB, the Prisma CLI does not serve requests. The fix is major upgrades, which we chose not to do the night before submission (known issue #19).
 
 # Things to read tonight (the 10 most important files)
 
