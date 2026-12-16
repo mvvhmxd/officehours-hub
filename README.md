@@ -9,6 +9,7 @@ A web app where students find office-hour slots and request a time, and teaching
 - **J1, find office hours.** A signed-in student browses the open slots of the groups they are enrolled in and filters them by course, day, mode (online or in person), free spots, and a text search on staff or course name. Slots outside their groups are never returned.
 - **J2, request a time.** A student sends a request for a slot with a priority (red or green) and a one-sentence reason. The server checks the rules (request window, weekly limits, suspension, group representative), scores the request, and stores it. After the request window closes (6 hours before the start) or when the owner presses "Allocate now", the server allocates the free appointment times by score and waitlists the rest.
 - **J3, mark attendance.** The owner of a slot marks each booking as attended or no-show once the appointment has ended. Other staff get 403 or 404. Each mark appends one entry to the student's points ledger (+1 attended, capped at 10; -3 no-show, floored at 0). A balance of 3 or less suspends the student for 7 days.
+- **Project matchmaker.** A student saves a skills profile (1-5 skills) for a course they are enrolled in and sees classmates who are looking for a team, ranked by complementary skills (+2 each) and shared skills (+1 each, at most two). Another course returns 404; staff get 403.
 
 Scope is limited to these three journeys; see [docs/decisions.md](docs/decisions.md) (D1) and [docs/known-issues.md](docs/known-issues.md).
 
@@ -102,6 +103,12 @@ Each step lists what you click, who you are, what you should see, and the API ca
 3. With 10 points, attended applies 0 (cap). Sign in as `s.mona` and open `/my-requests`: the points history shows requested +1, applied 0, balance 10. (`GET /api/me/points`)
 4. Marking the same booking again returns `ALREADY_MARKED` (409).
 5. Authorisation: as `ta.karim` (same course) marking returns 403; as `ta.lina` (other course) it returns 404; as a student it returns 403. Nothing changes in the database.
+
+### Project matchmaker (account `s.ali`)
+
+1. Click **Matchmaker**, choose **CSE362c**, keep Backend and Database ticked and press **Save profile**.
+2. Expected: Mona Ezzat (score 4) and Sara Nabil (score 4) with their breakdowns; s.omar is not listed because he is not looking for a team.
+3. API behind it: `PUT /api/matchmaker/CSE362c/profile`, then `GET /api/matchmaker/CSE362c/suggestions`. Evidence: `EV_DB=postgresql://<user>@localhost:5432/officehours_mm EV_API_PORT=3501 bash scripts/evidence-matchmaker.sh` (a separate, migrated database).
 
 ## Tests
 

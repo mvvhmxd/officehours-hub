@@ -12,6 +12,7 @@ Every course requirement → the file, test or command that proves it. All evide
 | J2 in the UI | `J2/ui-client-validation-error-1280.jpg`, `ui-server-field-error-400-1280.jpg`, `ui-confirmation-score-breakdown-1280.jpg`, `ui-my-requests-1280.jpg`, `ui-db-check-after-ui-submit.txt`, `network.json` | demo script, J2 |
 | J3 authorised update | `evidence/journeys/J3/transcript.md`: no-show 200, ledger −3, points exactly −3; other TA 403, other-course TA 404, second mark 409, future booking 400 TOO_EARLY, data unchanged each time | `bash scripts/evidence-j3.sh` |
 | J3 in the UI | `J3/ui-bookings-before-marking-1280.jpg`, `ui-bookings-after-marking-1280.jpg`, `ui-db-before.txt`, `ui-db-after.txt` (10 → 7 points), `network.json` | demo script, J3 |
+| Project matchmaker (extra feature) | `evidence/journeys/matchmaker/transcript.md` (PUT 200 + SQL row, 6 skills 400 unchanged, other course 404, ranked suggestions); `matchmaker-1280.jpg`, `-375.jpg`; `server/tests/matchmaker.test.ts` (22) | `bash scripts/evidence-matchmaker.sh` |
 | Data survives a restart | `evidence/journeys/restart/transcript.md`: kill server, curl fails, new PID, API responses and SQL snapshot identical | `bash scripts/restart-proof.sh` |
 | Behaviour matches the contract | `evidence/journeys/contract-mismatches.md` (none) | — |
 
