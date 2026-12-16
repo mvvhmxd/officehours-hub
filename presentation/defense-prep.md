@@ -133,10 +133,10 @@ Effects use a `live` flag in cleanup (see `SlotDetail.tsx`: `return () => { live
 `RequireAuth` redirects anonymous users to `/login` and wrong-role users to `homePath(user)`. It is only navigation convenience; the real checks are on the server (`requireRole`, `permissions.ts`). I can show that curl as a student to a staff route gives 403 (SEC-04).
 
 **13. How does XSS get prevented in the UI?**
-React escapes text output; no `dangerouslySetInnerHTML` anywhere in `client/src` (SEC-07c grep test); the server returns user text unchanged as JSON. A payload in `reason` is shown as visible text (SEC-07b, Playwright; `[[TBD: confirm this spec passes]]`).
+React escapes text output, and there is no `dangerouslySetInnerHTML` anywhere in `client/src` (show it live: `grep -rn dangerouslySetInnerHTML client/src` prints nothing). On the server, the SEC-07 tests in `server/tests/security.j1j2.test.ts` store `<script>alert(1)</script>` and return it verbatim as `application/json` text, so the browser never treats it as markup. We do not have a browser test that renders the payload; say so if asked.
 
 **14. What did you defer and why? What would you do next?**
-D1 list (dashboards, notifications, PWA, etc.). UI-specific: no real-device testing `[[TBD]]`, no notifications, no waitlist promotion UI. Next: waitlist promotion, points restore path, per-IP rate limit.
+D1 list (dashboards, notifications, PWA, etc.). UI-specific: no real-device testing (WebKit and Chromium at 375 px instead), no notifications, no waitlist promotion UI. Next: waitlist promotion, points restore path, per-IP rate limit.
 
 **15. How did you use AI and check it?**
 We used Claude (Anthropic) to draft most of the code, tests, scripts and documents from our approved proposal and instructions. We set the scope, rules and decisions, ran the tests and the journeys, and checked every reported result against the evidence files. Say only what is true for you personally. Structure: tasks it helped with; then your checks: ran the app, ran tests (145 pass, CI green), read the diffs, can explain each file in the list below, and verified behaviour in the browser with the keyboard. If you did not check something, say so.
