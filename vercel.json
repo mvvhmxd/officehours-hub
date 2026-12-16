@@ -1,8 +1,14 @@
 {
-  "buildCommand": "npm run build -w client && npx prisma generate --schema server/prisma/schema.prisma && DATABASE_URL=\"${DATABASE_URL_UNPOOLED:-$DATABASE_URL}\" npx prisma migrate deploy --schema server/prisma/schema.prisma && if [ \"$SEED_ON_BUILD\" = \"1\" ]; then DATABASE_URL=\"${DATABASE_URL_UNPOOLED:-$DATABASE_URL}\" npx tsx server/prisma/seed.ts; fi",
+  "buildCommand": "bash scripts/vercel-build.sh",
   "outputDirectory": "client/dist",
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/api/(.*)",
+      "destination": "/api"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
   ]
 }
