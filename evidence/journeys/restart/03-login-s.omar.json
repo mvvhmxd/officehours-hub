@@ -1,0 +1,11 @@
+{
+  "user": {
+    "id": "cmxq572dj000ey4y2g0skiqin",
+    "name": "Omar Khaled",
+    "email": "s.omar@demo.msa.test",
+    "role": "student",
+    "points": 10,
+    "suspendedUntil": null
+  },
+  "csrfToken": "<redacted>"
+}

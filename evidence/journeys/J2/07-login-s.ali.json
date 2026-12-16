@@ -1,0 +1,11 @@
+{
+  "user": {
+    "id": "cmxpfnkn3000cy4sd24fiq0a5",
+    "name": "Ali Hassan",
+    "email": "s.ali@demo.msa.test",
+    "role": "student",
+    "points": 10,
+    "suspendedUntil": null
+  },
+  "csrfToken": "<redacted>"
+}

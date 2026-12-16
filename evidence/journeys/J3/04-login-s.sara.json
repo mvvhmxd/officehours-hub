@@ -1,0 +1,11 @@
+{
+  "user": {
+    "id": "cmxpgk8zb000fy4vt01vwuceh",
+    "name": "Sara Nabil",
+    "email": "s.sara@demo.msa.test",
+    "role": "student",
+    "points": 10,
+    "suspendedUntil": null
+  },
+  "csrfToken": "<redacted>"
+}

@@ -1,0 +1,11 @@
+{
+  "user": {
+    "id": "cmxpgk8za000by4vty8vjx37q",
+    "name": "Lina Samir",
+    "email": "ta.lina@demo.msa.test",
+    "role": "ta",
+    "points": 10,
+    "suspendedUntil": null
+  },
+  "csrfToken": "<redacted>"
+}

@@ -1,0 +1,11 @@
+{
+  "user": {
+    "id": "cmxpfnkn2000ay4sdqjmdwjhx",
+    "name": "Prof. Nadia Fouad",
+    "email": "prof.nadia@demo.msa.test",
+    "role": "professor",
+    "points": 10,
+    "suspendedUntil": null
+  },
+  "csrfToken": "<redacted>"
+}

@@ -1,0 +1,11 @@
+{
+  "user": {
+    "id": "cmxpgk8z90009y4vtfrxmjgql",
+    "name": "Karim Adel",
+    "email": "ta.karim@demo.msa.test",
+    "role": "ta",
+    "points": 10,
+    "suspendedUntil": null
+  },
+  "csrfToken": "<redacted>"
+}
