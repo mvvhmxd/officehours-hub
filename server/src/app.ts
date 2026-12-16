@@ -11,6 +11,7 @@ import { allocateRoutes } from './routes/allocate.js';
 import { slotsAdminRoutes } from './routes/slotsAdmin.js';
 import { bookingRoutes } from './routes/bookings.js';
 import { meRoutes } from './routes/me.js';
+import { matchmakerRoutes } from './routes/matchmaker.js';
 
 export async function buildApp(opts: FastifyServerOptions = {}) {
   const app = Fastify({ logger: false, ...opts });
@@ -30,6 +31,7 @@ export async function buildApp(opts: FastifyServerOptions = {}) {
       await api.register(slotsAdminRoutes);
       await api.register(bookingRoutes);
       await api.register(meRoutes);
+      await api.register(matchmakerRoutes);
     },
     { prefix: '/api' },
   );

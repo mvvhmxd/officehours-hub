@@ -221,6 +221,13 @@ Student only (staff get 403 `FORBIDDEN`). Newest entry first.
 {"balance":10,"suspendedUntil":null,"history":[{"id":"cmxq62y8k0007y4excjvb42os","reason":"attended","requestedDelta":1,"appliedDelta":0,"balanceAfter":10,"bookingId":"cmxq62vxg0017y4de24cf9bo5","createdAt":"2026-12-16T13:29:23.157Z"},{"id":"cmxq62vxk001vy4dezpb6ve2n","reason":"semester_start","requestedDelta":10,"appliedDelta":10,"balanceAfter":10,"bookingId":null,"createdAt":"2026-11-16T13:29:20.151Z"}]}
 ```
 
+### Project matchmaker (student only)
+Staff get 403 `FORBIDDEN`; a course the student is not enrolled in (any group) gets 404 `NOT_FOUND`. Skills come from a fixed list: `frontend, backend, database, ui_design, testing, security, devops, documentation`.
+
+- `GET /api/matchmaker/:courseCode/profile` returns the caller's profile or `null`.
+- `PUT /api/matchmaker/:courseCode/profile` with `{skills, note?, lookingForTeam}` upserts and returns the profile (200). `skills` has 1 to 5 unique entries, `note` is at most 30 words with no line breaks, extra keys are rejected. Bad input gives 400 `VALIDATION_ERROR` with `fields` (`skills`, `note`, `lookingForTeam`) and stores nothing.
+- `GET /api/matchmaker/:courseCode/suggestions` returns `{items:[{student:{id,name}, skills, note, score, breakdown}]}`: other students of the same course with a profile and `lookingForTeam=true`, best match first. Score is +2 per skill they have that you lack, +1 per shared skill (at most 2 counted); ties by name. No email or points are returned. 409 `PROFILE_REQUIRED` if the caller has no profile yet.
+
 ## Differences from the contract
 
 - `POST /api/slots`, `PATCH`, `POST /cancel` return a slot detail with `status` (`open` or `cancelled`), `appointmentMinutes` and `meetingLink` (null for in-person), and **without** `owner.id`, `group.id` and `requested`. The contract lists a full `SlotDetail`. The `GET` routes return the full summary (with ids and `requested`) and no `status` or `appointmentMinutes`. The client needs to take this into account.

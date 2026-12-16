@@ -37,3 +37,7 @@ Short ADR-style records. Source of truth for behaviour is `docs/CONTRACTS.md`.
 ## D9. Unique (slotId, startsAt) constraint plus a row lock against double booking
 
 **Status:** accepted. Allocation locks the slot row with `SELECT ... FOR UPDATE` inside one transaction, so two concurrent allocations serialise. The database also enforces `@@unique([slotId, startsAt])` on `Booking`, so even if application logic had a fault, two bookings in the same appointment time cannot be stored. The lock prevents the race; the constraint is the last line of defence. A concurrency test checks the result (see report section 10.2).
+
+## D10. Project matchmaker: small scope, pure ranking, same scope rules
+
+**Status:** accepted. Students can publish a small project profile (1 to 5 skills from a fixed list, a short note, a "looking for a team" switch) per course and see ranked teammate suggestions. We kept it small on purpose: one table (`ProjectProfile`), three endpoints, one page. The ranking is a pure function (`rankTeammates` in `domain/matchmaker.ts`: +2 per complementary skill, +1 per shared skill with at most 2 counted, ties by name), so it is a plain unit test with no database or clock, like D4. It reuses the scope rule of D6: a student reaches only courses they are enrolled in (any group), anything else is 404, staff get 403, and suggestions never contain email or points. We did not add chat, invitations or team formation, because they need notifications, which are out of scope.

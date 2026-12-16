@@ -8,6 +8,7 @@ import FindSlots from './pages/FindSlots';
 import SlotDetail from './pages/SlotDetail';
 import MyRequests from './pages/MyRequests';
 import StaffSlots from './pages/StaffSlots';
+import Matchmaker from './pages/Matchmaker';
 import SlotBookings from './pages/SlotBookings';
 
 function Fallback() {
@@ -25,6 +26,7 @@ export function App() {
           <Route path="/find" element={<FindSlots />} />
           <Route path="/slots/:id" element={<SlotDetail />} />
           <Route path="/my-requests" element={<MyRequests />} />
+          <Route path="/matchmaker" element={<Matchmaker />} />
         </Route>
         <Route element={<RequireAuth roles={['ta', 'professor']} />}>
           <Route path="/staff/slots" element={<StaffSlots />} />

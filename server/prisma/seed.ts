@@ -17,6 +17,7 @@ function futureAt(days: number, hour: number, minute = 0) {
 
 /** Wipes every table and inserts the synthetic demo data (times relative to now). */
 export async function seed(prisma: PrismaClient) {
+  await prisma.projectProfile.deleteMany();
   await prisma.pointsEntry.deleteMany();
   await prisma.booking.deleteMany();
   await prisma.request.deleteMany();
@@ -59,6 +60,15 @@ export async function seed(prisma: PrismaClient) {
 
   await prisma.enrollment.createMany({
     data: [ali, mona, omar, sara, youssef].map((u) => ({ userId: u.id, groupId: gA.id })).concat([{ userId: layla.id, groupId: gL.id }]),
+  });
+  const profile = (u: { id: string }, skills: string[], lookingForTeam = true) => ({ userId: u.id, courseId: c362.id, skills, lookingForTeam });
+  await prisma.projectProfile.createMany({
+    data: [
+      profile(ali, ['backend', 'database']),
+      profile(mona, ['frontend', 'ui_design']),
+      profile(sara, ['testing', 'documentation']),
+      profile(omar, ['frontend', 'backend'], false),
+    ],
   });
   await prisma.staffAssignment.createMany({
     data: [

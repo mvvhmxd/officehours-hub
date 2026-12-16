@@ -12,6 +12,7 @@ export const PAGES: PageDef[] = [
   { name: 'find', user: 's.ali', path: async () => '/find' },
   { name: 'slot-detail', user: 's.ali', path: async (p) => `/slots/${(await firstCourseSlot(p)).id}` },
   { name: 'my-requests', user: 's.ali', path: async () => '/my-requests' },
+  { name: 'matchmaker', user: 's.ali', path: async () => '/matchmaker' },
   { name: 'staff-slots', user: 'ta.hana', path: async () => '/staff/slots' },
   { name: 'staff-bookings', user: 'ta.hana', path: async (p) => `/staff/slots/${(await pastSlot(p)).id}/bookings` },
 ];
