@@ -28,6 +28,11 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   background: #fff; color: var(--ink); border: 1px solid var(--hairline); border-radius: var(--r-lg); box-shadow: var(--shadow-2); padding: var(--s-4);
 }
 .user-who { margin: 0 0 var(--s-3); font-size: var(--fs-sm); overflow-wrap: anywhere; }
+/* The panel is a white sheet hanging off a black bar, so it is inside `.topbar` and was
+   inheriting `.topbar a { color: var(--on-inverse) }` — white type on white. Links in
+   here belong to the panel, not to the bar. */
+.user-panel a { color: var(--ink); }
+.user-panel a.btn-secondary:hover { color: var(--ink); }
 
 @media (min-width: 48rem) {
   .user-name { display: inline; }
