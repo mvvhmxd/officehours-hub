@@ -1,6 +1,0 @@
-        email        | priority | status  | score |                   reason                   
----------------------+----------+---------+-------+--------------------------------------------
- s.ali@demo.msa.test | RED      | PENDING |    90 | I am stuck on responsive layout decisions.
- s.ali@demo.msa.test | RED      | PENDING |    60 | Need help with layout
-(2 rows)
-

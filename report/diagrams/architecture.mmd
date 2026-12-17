@@ -1,9 +1,0 @@
-flowchart TB
-  B["Browser<br/>React + TypeScript SPA<br/>feature reducers"] -->|"JSON, cookie ohh_session<br/>+ x-csrf-token"| API["Fastify API<br/>routes/*.ts"]
-  subgraph Server["Node.js server"]
-    API --> V["Zod .strict() validation"]
-    V --> P["permissions.ts<br/>404 out of scope / 403 not owner"]
-    P --> D["domain/<br/>allocation.ts · attendance.ts"]
-    D --> PR["Prisma client<br/>transactions, FOR UPDATE"]
-  end
-  PR --> DB[("PostgreSQL 16<br/>data + sessions")]

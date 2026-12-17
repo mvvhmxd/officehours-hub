@@ -1,6 +1,0 @@
-        email         | points | status  | ledger 
-----------------------+--------+---------+--------
- s.mona@demo.msa.test |     10 | BOOKED  |      0
- s.omar@demo.msa.test |      7 | NO_SHOW |      1
-(2 rows)
-
