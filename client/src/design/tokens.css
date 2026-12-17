@@ -39,6 +39,10 @@
   --st-noshow-bg: #8f1d1d;    --st-noshow-fg: #fcfcfd;
   --pr-red-bg: #fbe0dc;       --pr-red-fg: #8a1c12;
   --pr-green-bg: #dcefdc;     --pr-green-fg: #1d5a2a;
+  /* portfolio claims: countersigned, the student's own word, or turned down */
+  --st-verified-bg: #dcefdc;  --st-verified-fg: #17502a;
+  --st-claimed-bg: #f2f1ec;   --st-claimed-fg: #4a4944;
+  --st-rejected-bg: #fbe9e6;  --st-rejected-fg: #8a1c12;
 
   /* type */
   --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
@@ -74,6 +78,12 @@
   /* motion */
   --ease: cubic-bezier(.2,.7,.2,1);
   --dur-1: 120ms; --dur-2: 200ms;
+
+  /* authored icon shapes, for the few places a pseudo-element must draw one.
+     Same pen as components/Icon.tsx: 24 box, 1.75 stroke, round caps. */
+  --icon-warning: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.9 21.4 20H2.7Z'/%3E%3Cpath d='M12 9.6v4.6'/%3E%3Cpath d='M12 17.1h.01'/%3E%3C/svg%3E");
+  --icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.6 12.6 9.2 17.3 19.5 6.7'/%3E%3C/svg%3E");
+  --icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316151a' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6.1 9.2 6 6.1 5.9-6.1'/%3E%3C/svg%3E");
 
   /* notebook line height (ruled motif; used on the page title and empty state only) */
   --rule-step: 1.75rem;
@@ -190,12 +200,15 @@ hr { border: 0; border-top: 1px solid var(--hairline); margin: var(--s-5) 0; }
   transition: border-color var(--dur-1) var(--ease);
 }
 .textarea { min-height: 7rem; resize: vertical; line-height: var(--lh-body); }
-.select { appearance: none; padding-right: 2.5rem; background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%); background-position: calc(100% - 1.25rem) 50%, calc(100% - 0.9rem) 50%; background-size: 0.35rem 0.35rem; background-repeat: no-repeat; }
+.select { appearance: none; padding-right: 2.75rem; background-image: var(--icon-chevron); background-position: right 0.75rem center; background-size: 1.15rem 1.15rem; background-repeat: no-repeat; }
 .input:hover, .select:hover, .textarea:hover { border-color: var(--ink); }
 .input:focus-visible, .select:focus-visible, .textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; border-color: var(--focus); box-shadow: none; }
 .hint { font-size: var(--fs-sm); color: var(--ink-muted); }
 .error { font-size: var(--fs-sm); color: var(--danger); font-weight: 600; display: flex; gap: var(--s-2); align-items: flex-start; }
-.error::before { content: "\26A0"; flex: none; } /* warning sign: error never colour-only */
+.error::before {
+  content: ""; flex: none; width: 1.15em; height: 1.15em; margin-top: 0.12em; background: currentColor;
+  -webkit-mask: var(--icon-warning) center / contain no-repeat; mask: var(--icon-warning) center / contain no-repeat;
+} /* authored warning icon, not a font glyph: error is never colour-only */
 .field.is-invalid .input, .field.is-invalid .select, .field.is-invalid .textarea, .input[aria-invalid="true"], .textarea[aria-invalid="true"], .select[aria-invalid="true"] { border-color: var(--danger); background: var(--danger-wash); }
 .counter { font-size: var(--fs-sm); color: var(--ink-muted); font-variant-numeric: tabular-nums; margin-left: auto; }
 .counter.is-over { color: var(--danger); font-weight: 700; }
@@ -210,6 +223,18 @@ hr { border: 0; border-top: 1px solid var(--hairline); margin: var(--s-5) 0; }
 .choice:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
 .choice-body { display: flex; flex-direction: column; gap: 2px; }
 .choice-title { font-weight: 600; display: flex; gap: var(--s-2); align-items: center; }
+
+/* ---------- icons (components/Icon.tsx) ---------- */
+.icon { display: inline-block; flex: none; vertical-align: -0.18em; }
+/* Optical weight holds across sizes: a 16px icon at 1.75 reads heavier than a 24px one. */
+.icon[width="16"] { stroke-width: 1.9; }
+.icon[width="28"], .icon[width="32"] { stroke-width: 1.6; }
+.icon[width="40"], .icon[width="48"] { stroke-width: 1.4; }
+.badge .icon { margin-left: -0.1em; }
+
+/* ---------- avatar (components/Avatar.tsx) ---------- */
+.avatar { display: inline-block; flex: none; line-height: 0; }
+.avatar svg { display: block; overflow: visible; }
 
 /* ---------- card ---------- */
 .card { background: #fff; border: 1px solid var(--hairline); border-radius: var(--r-lg); padding: var(--s-4); box-shadow: var(--shadow-1); }
@@ -238,15 +263,17 @@ a.card.slot-card, .slot-card { display: grid; grid-template-columns: auto 1fr; g
   font-size: var(--fs-xs); font-weight: 700; letter-spacing: .02em; line-height: 1.2; white-space: nowrap;
   background: var(--_bg); color: var(--_fg); border: 1.5px solid var(--_fg); border-radius: var(--r-pill);
 }
-.badge::before { content: var(--_icon, ""); font-size: 0.95em; }
-.badge-pending   { --_bg: var(--st-pending-bg);    --_fg: var(--st-pending-fg);    --_icon: "\25D4"; border-style: dotted; }
-.badge-allocated { --_bg: var(--st-allocated-bg);  --_fg: var(--st-allocated-fg);  --_icon: "\2713"; }
-.badge-waitlisted{ --_bg: var(--st-waitlisted-bg); --_fg: var(--st-waitlisted-fg); --_icon: "\29D7"; border-style: dashed; }
-.badge-booked    { --_bg: var(--st-booked-bg);     --_fg: var(--st-booked-fg);     --_icon: "\25A3"; border-radius: var(--r-sm); }
-.badge-attended  { --_bg: var(--st-attended-bg);   --_fg: var(--st-attended-fg);   --_icon: "\2713\2713"; border-color: var(--st-attended-bg); }
-.badge-no-show   { --_bg: var(--st-noshow-bg);     --_fg: var(--st-noshow-fg);     --_icon: "\2715"; border-color: var(--st-noshow-bg); border-radius: var(--r-sm); }
-.badge-red       { --_bg: var(--pr-red-bg);        --_fg: var(--pr-red-fg);        --_icon: "\25B2"; }   /* triangle */
-.badge-green     { --_bg: var(--pr-green-bg);      --_fg: var(--pr-green-fg);      --_icon: "\25CF"; }   /* circle */
+.badge-pending   { --_bg: var(--st-pending-bg);    --_fg: var(--st-pending-fg); border-style: dotted; }
+.badge-allocated { --_bg: var(--st-allocated-bg);  --_fg: var(--st-allocated-fg); }
+.badge-waitlisted{ --_bg: var(--st-waitlisted-bg); --_fg: var(--st-waitlisted-fg); border-style: dashed; }
+.badge-booked    { --_bg: var(--st-booked-bg);     --_fg: var(--st-booked-fg); border-radius: var(--r-sm); }
+.badge-attended  { --_bg: var(--st-attended-bg);   --_fg: var(--st-attended-fg); border-color: var(--st-attended-bg); }
+.badge-no-show   { --_bg: var(--st-noshow-bg);     --_fg: var(--st-noshow-fg); border-color: var(--st-noshow-bg); border-radius: var(--r-sm); }
+.badge-red       { --_bg: var(--pr-red-bg);        --_fg: var(--pr-red-fg); }   /* triangle */
+.badge-green     { --_bg: var(--pr-green-bg);      --_fg: var(--pr-green-fg); }
+.badge-verified  { --_bg: var(--st-verified-bg);   --_fg: var(--st-verified-fg); }
+.badge-claimed   { --_bg: var(--st-claimed-bg);    --_fg: var(--st-claimed-fg);   border-style: dotted; }
+.badge-rejected  { --_bg: var(--st-rejected-bg);   --_fg: var(--st-rejected-fg);  border-radius: var(--r-sm); }
 
 /* ---------- chips (filter toggles) ---------- */
 .chip {
@@ -257,7 +284,10 @@ a.card.slot-card, .slot-card { display: grid; grid-template-columns: auto 1fr; g
 }
 .chip:hover { background: var(--paper-2); border-color: var(--ink); }
 .chip[aria-pressed="true"], .chip.is-active { background: var(--accent); border-color: var(--accent); color: var(--on-inverse); }
-.chip[aria-pressed="true"]::before, .chip.is-active::before { content: "\2713"; }
+.chip[aria-pressed="true"]::before, .chip.is-active::before {
+  content: ""; width: 1.05em; height: 1.05em; background: currentColor;
+  -webkit-mask: var(--icon-check) center / contain no-repeat; mask: var(--icon-check) center / contain no-repeat;
+}
 .chip-row { display: flex; gap: var(--s-2); flex-wrap: nowrap; overflow-x: auto; padding: 2px 2px var(--s-2); scroll-snap-type: x proximity; }
 .chip-row > * { flex: none; scroll-snap-align: start; }
 @media (min-width: 48rem) { .chip-row { flex-wrap: wrap; overflow: visible; } }

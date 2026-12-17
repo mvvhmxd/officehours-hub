@@ -2,7 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth, useUser } from '../features/auth/AuthProvider';
 import { firstName, isStaff, navLinks } from '../features/auth/selectors';
+import { useProfile } from '../features/local/store';
 import { roleLabel } from '../lib/format';
+import { Avatar } from './Avatar';
+import { Icon } from './Icon';
+import { Tour } from '../features/tour/Tour';
 
 export function AppShell() {
   const user = useUser();
@@ -13,6 +17,7 @@ export function AppShell() {
   const menuRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const first = useRef(true);
+  const profile = useProfile(user.id);
 
   // Focus management: after a route change move focus to the new page's h1 (skipped on first load so the skip link stays first).
   useEffect(() => {
@@ -42,22 +47,45 @@ export function AppShell() {
       <header className="topbar">
         <NavLink className="brand" to={isStaff(user) ? '/staff/slots' : '/find'}><span className="brand-mark" aria-hidden="true" />OfficeHours Hub</NavLink>
         <nav className="topbar-nav" aria-label="Main">
-          {navLinks(user).map((l) => (<NavLink key={l.to} to={l.to}>{l.label}</NavLink>))}
+          {navLinks(user).map((l) => (
+            <NavLink key={l.to} to={l.to}>
+              <Icon name={l.icon} size={18} />
+              <span className="nav-label">{l.label}</span>
+            </NavLink>
+          ))}
         </nav>
         <div className="topbar-end">
           {user.role === 'student' && (
-            <span className="points-pill" title="Reliability points"><span aria-hidden="true">&#9733;</span> <span className="num">{user.points}</span> pts<span className="sr-only"> reliability points</span></span>
+            <span className="points-pill" title="Reliability points">
+              <Icon name="star" size={14} />
+              <span className="num">{user.points}</span> pts<span className="sr-only"> reliability points</span>
+            </span>
           )}
           <div className="user-menu" ref={menuRef}>
             <button ref={toggleRef} type="button" className="user-toggle" aria-expanded={menuOpen} aria-controls="user-panel" onClick={() => setMenuOpen((o) => !o)}>
-              <span className="user-initial" aria-hidden="true">{firstName(user).charAt(0)}</span>
+              <Avatar name={user.name} src={profile.identity.avatarDataUrl} size={28} staff={isStaff(user)} />
               <span className="user-name">{firstName(user)}</span>
               <span className="sr-only"> account menu</span>
             </button>
             {menuOpen && (
               <div id="user-panel" className="user-panel">
-                <p className="user-who"><strong>{user.name}</strong><br /><span className="text-muted">{roleLabel(user.role)} · {user.email}</span></p>
-                <button type="button" className="btn btn-secondary btn-block" onClick={onLogout}>Log out</button>
+                <div className="user-who">
+                  <Avatar name={user.name} src={profile.identity.avatarDataUrl} size={44} staff={isStaff(user)} />
+                  <p>
+                    <strong>{user.name}</strong><br />
+                    <span className="text-muted">{roleLabel(user.role)} · {user.email}</span>
+                  </p>
+                </div>
+                <div className="stack stack-sm">
+                  <NavLink className="btn btn-secondary btn-block" to="/profile">
+                    <Icon name="user" size={18} />
+                    My profile
+                  </NavLink>
+                  <button type="button" className="btn btn-ghost btn-block" onClick={onLogout}>
+                    <Icon name="logout" size={18} />
+                    Log out
+                  </button>
+                </div>
               </div>
             )}
           </div>
@@ -66,6 +94,7 @@ export function AppShell() {
       <main id="main" className="app-main" tabIndex={-1}>
         <Outlet />
       </main>
+      <Tour />
     </div>
   );
 }

@@ -112,3 +112,354 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 .mm-score .num { font-family: var(--font-display); font-size: var(--fs-xl); font-weight: 600; }
 .mm-list .card-title { overflow-wrap: anywhere; }
 .check:has(input:focus-visible), .check input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* ============================================================================
+   Identity, portfolio, teams and sign-up.
+   Everything below is built from the same stationery as the rest of the product:
+   paper grounds, one ballpoint accent, hand-ruled separators, no new hues.
+   ============================================================================ */
+
+/* ---------- top bar: icons joined the nav ---------- */
+.topbar-nav a { gap: var(--s-2); }
+.user-who { display: flex; align-items: center; gap: var(--s-3); }
+.user-who p { margin: 0; }
+.user-panel .btn { justify-content: flex-start; }
+@media (max-width: 47.99rem) {
+  .topbar-nav a { flex-direction: column; gap: 2px; min-height: 3.75rem; padding: var(--s-1) var(--s-1); font-size: var(--fs-xs); font-weight: 600; }
+  .topbar-nav a .nav-label { line-height: 1.1; }
+  .app-main { padding-bottom: calc(var(--s-8) + 3.75rem); }
+}
+
+/* ---------- the note that says "this lives in your browser" ---------- */
+.local-note {
+  display: flex; gap: var(--s-3); align-items: flex-start;
+  padding: var(--s-3) var(--s-4);
+  background: var(--paper-2); border: 1px solid var(--hairline); border-radius: var(--r-md);
+  color: var(--ink-2); font-size: var(--fs-sm);
+}
+.local-note .icon { margin-top: 0.15em; color: var(--ink-muted); }
+.local-note p { margin: 0; }
+
+/* A heading that leads with an icon: the icon is part of the line, not jammed against it. */
+h2:has(> .icon:first-child), h3:has(> .icon:first-child) { display: flex; align-items: center; gap: var(--s-2); }
+h2 > .icon:first-child, h3 > .icon:first-child { color: var(--ink-muted); }
+
+/* ---------- profile card ---------- */
+.profile-card { padding: 0; overflow: hidden; }
+
+/* The customised band. Six authored paper patterns; the avatar sits half on it. */
+.profile-band {
+  position: relative; height: 7.5rem;
+  border-bottom: 1px solid var(--hairline);
+  display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+}
+.profile-edit { margin-left: auto; }
+.bg-ruled  { background: var(--paper-2) repeating-linear-gradient(transparent 0 1.6rem, var(--rule-blue) 1.6rem calc(1.6rem + 1px)); }
+.bg-graph  {
+  /* background-color separately: in the shorthand the colour is only allowed in the
+     last layer, and two image layers follow it here. */
+  background-color: var(--paper-2);
+  background-image:
+    repeating-linear-gradient(transparent 0 1.1rem, var(--rule-blue) 1.1rem calc(1.1rem + 1px)),
+    repeating-linear-gradient(90deg, transparent 0 1.1rem, var(--rule-blue) 1.1rem calc(1.1rem + 1px));
+}
+.bg-dotted { background: var(--paper-2); background-image: radial-gradient(var(--rule-blue) 1.2px, transparent 1.3px); background-size: 0.9rem 0.9rem; }
+.bg-margin { background: var(--paper-2) repeating-linear-gradient(transparent 0 1.6rem, var(--rule-blue) 1.6rem calc(1.6rem + 1px)); box-shadow: inset 0 0 0 0 transparent; }
+.bg-margin::after { content: ""; position: absolute; inset: 0 auto 0 2.5rem; width: 2px; background: var(--margin-red); }
+.bg-ledger { background: var(--paper-2) repeating-linear-gradient(90deg, transparent 0 4.5rem, var(--rule-blue) 4.5rem calc(4.5rem + 1px)); }
+.bg-plain  { background: var(--paper-3); }
+
+.profile-head {
+  /* The band is positioned (for its margin rule), so the head needs its own stacking
+     context or the band paints over the avatar and clips the name. */
+  position: relative; z-index: 1;
+  display: flex; align-items: flex-end; gap: var(--s-4); flex-wrap: wrap;
+  padding: 0 var(--s-5);
+  margin-top: -3rem;
+}
+.profile-head .avatar { background: var(--paper); border-radius: 50%; padding: 3px; }
+.profile-id { padding-bottom: var(--s-2); min-width: 0; }
+.profile-name { font-family: var(--font-display); font-size: var(--fs-2xl); line-height: var(--lh-tight); margin: 0; overflow-wrap: anywhere; }
+.profile-sub { margin: var(--s-1) 0 0; font-size: var(--fs-sm); color: var(--ink-muted); overflow-wrap: anywhere; }
+.profile-email { overflow-wrap: anywhere; }
+
+.profile-stats { display: flex; flex-wrap: wrap; gap: var(--s-5); margin: var(--s-5) 0 0; padding: 0 var(--s-5); }
+.profile-stats .stat { min-width: 5rem; }
+.profile-stats dt { display: flex; align-items: center; gap: var(--s-1); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .06em; font-weight: 700; color: var(--ink-2); }
+.profile-stats dd { margin: var(--s-1) 0 0; font-family: var(--font-display); font-size: var(--fs-xl); font-weight: 600; border-bottom: 2px solid var(--rule-blue); display: inline-block; padding-bottom: 2px; }
+.profile-stats .stat-empty { font-family: var(--font-ui); font-size: var(--fs-sm); font-weight: 400; color: var(--ink-muted); }
+
+.profile-motivation {
+  margin: var(--s-5) var(--s-5) 0; padding-left: var(--s-4);
+  font-family: var(--font-display); font-size: var(--fs-lg); font-style: italic; color: var(--ink-2);
+  border-left: 2px solid var(--rule-blue);
+}
+
+.profile-top3, .profile-section { padding: 0 var(--s-5); margin-top: var(--s-6); }
+.profile-card > :last-child { padding-bottom: var(--s-5); }
+.profile-top3 h3, .profile-section h3 {
+  display: flex; align-items: center; gap: var(--s-2);
+  font-size: var(--fs-md); text-transform: uppercase; letter-spacing: .06em; font-weight: 700;
+  font-family: var(--font-ui); color: var(--ink-2);
+  padding-bottom: var(--s-2); margin-bottom: var(--s-3); border-bottom: 2px solid var(--rule-blue);
+}
+
+/* "Top 3 Achievement — 1 2 3", as the sketch numbers them. */
+.top3 { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.top3-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--s-3); align-items: center; padding: var(--s-3) 0; border-bottom: 1px dashed var(--hairline); }
+.top3-row:last-child { border-bottom: 0; }
+.top3-rank {
+  width: 1.75rem; height: 1.75rem; flex: none; display: grid; place-items: center;
+  font-family: var(--font-display); font-weight: 600; font-size: var(--fs-sm);
+  border: 2px solid var(--ink); border-radius: 50%;
+}
+.top3-row.is-claimed .top3-rank { border-style: dotted; color: var(--ink-muted); border-color: var(--border-control); }
+.top3-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.top3-title { display: flex; align-items: center; gap: var(--s-2); font-weight: 600; overflow-wrap: anywhere; }
+.top3-title .icon { color: var(--ink-muted); }
+
+/* faculty and department marks on the staff card */
+.profile-marks { display: flex; gap: var(--s-4); flex-wrap: wrap; }
+.monogram { display: flex; align-items: center; gap: var(--s-2); min-width: 0; }
+.monogram-mark {
+  width: 2.5rem; height: 2.5rem; flex: none; display: grid; place-items: center;
+  font-family: var(--font-display); font-weight: 600; font-size: var(--fs-sm); letter-spacing: .02em;
+  background: var(--paper); color: var(--ink); border: 2px solid var(--ink); border-radius: var(--r-sm);
+}
+.monogram-text { display: flex; flex-direction: column; min-width: 0; }
+.monogram-caption { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .06em; font-weight: 700; color: var(--ink-muted); }
+.monogram-value { font-size: var(--fs-sm); font-weight: 600; overflow-wrap: anywhere; }
+
+.course-strip { display: flex; flex-wrap: wrap; gap: var(--s-2); list-style: none; margin: 0; padding: 0; }
+.course-chip { border: 2px solid var(--ink); border-radius: var(--r-sm); padding: 0.1rem var(--s-3); font-weight: 600; font-size: var(--fs-sm); background: var(--paper); font-variant-numeric: tabular-nums; }
+.oh-count { display: flex; align-items: center; gap: var(--s-3); flex-wrap: wrap; margin: 0; }
+.oh-count strong { font-family: var(--font-display); font-size: var(--fs-xl); }
+/* Hours are tallied, not charted: four upright strokes and a fifth struck across them,
+   the way anyone counts on paper. Each group of five is its own box so the fifth stroke
+   can lie across exactly the four it belongs to. */
+.oh-bar { display: inline-flex; align-items: center; gap: 0.6rem; }
+.oh-tally { position: relative; display: inline-flex; align-items: center; gap: 4px; height: 1.3rem; }
+.oh-tally i { width: 2.5px; height: 1.15rem; display: block; background: var(--accent); border-radius: 1px; }
+.oh-tally i.struck {
+  position: absolute; left: -2px; right: -2px; top: 50%;
+  width: auto; height: 2.5px; transform: rotate(-16deg);
+}
+
+/* ---------- achievements, listed ---------- */
+.ach-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-3); }
+.ach-row {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-3);
+  background: #fff; border: 1px solid var(--hairline); border-radius: var(--r-lg); padding: var(--s-4);
+  box-shadow: var(--shadow-1);
+}
+.ach-row.is-claimed { background: var(--paper-2); border-style: dashed; border-color: var(--border-control); box-shadow: none; }
+.ach-row.is-rejected { background: var(--danger-wash); border-color: var(--danger); }
+.ach-kind { color: var(--ink-muted); padding-top: 2px; }
+.ach-body { min-width: 0; }
+.ach-title { margin: 0; font-weight: 600; display: flex; align-items: center; gap: var(--s-2); overflow-wrap: anywhere; }
+.ach-title .ach-pin { color: var(--accent); }
+.ach-meta { margin: var(--s-1) 0 0; }
+.ach-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2); margin-top: var(--s-2); padding-top: var(--s-3); border-top: 1px dashed var(--hairline); }
+.btn.is-pinned { --_bg: var(--accent-wash); --_fg: var(--accent); }
+@media (min-width: 48rem) {
+  .ach-row { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .ach-actions { grid-column: auto; margin-top: 0; padding-top: 0; border-top: 0; flex-direction: column; align-items: flex-end; }
+}
+
+/* ---------- trusted devices ---------- */
+.device-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-2); }
+.device-row { display: flex; align-items: center; gap: var(--s-3); flex-wrap: wrap; padding: var(--s-3) var(--s-4); background: #fff; border: 1px solid var(--hairline); border-radius: var(--r-lg); }
+.device-row > div { flex: 1 1 12rem; min-width: 0; }
+.device-mark { color: var(--ink-muted); }
+.device-name { margin: 0; font-weight: 600; display: flex; align-items: center; gap: var(--s-2); flex-wrap: wrap; }
+.device-row p + p { margin: 2px 0 0; }
+
+/* ---------- tag input ---------- */
+.tag-field { max-width: 14rem; }
+.tag-list { display: flex; flex-wrap: wrap; gap: var(--s-2); list-style: none; margin: var(--s-2) 0 0; padding: 0; }
+.tag { display: inline-flex; align-items: center; gap: var(--s-1); padding: 0.15rem var(--s-2) 0.15rem var(--s-3); font-size: var(--fs-sm); font-weight: 600; background: var(--paper-2); border: 1.5px solid var(--ink); border-radius: var(--r-sm); font-variant-numeric: tabular-nums; }
+/* 28px: a standalone control, so it meets WCAG 2.2 SC 2.5.8 on its own rather than
+   leaning on a parent label the way the checkbox rows do. */
+.tag-remove { display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; padding: 0; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--ink-2); cursor: pointer; }
+.tag-remove:hover { background: var(--danger-wash); color: var(--danger); }
+
+/* ---------- picture pickers ---------- */
+.avatar-picker, .pic-picker { display: flex; gap: var(--s-4); align-items: flex-start; flex-wrap: wrap; }
+.avatar-picker .avatar { flex: none; }
+.pic-preview { width: 12rem; aspect-ratio: 16 / 9; object-fit: cover; border: 2px solid var(--ink); border-radius: var(--r-md); background: var(--paper-2); flex: none; }
+.pic-preview.is-blank { display: grid; place-items: center; border-style: dashed; border-color: var(--border-control); color: var(--ink-muted); }
+
+/* ---------- background chooser ---------- */
+.bg-choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); gap: var(--s-2); }
+.bg-choice { position: relative; display: block; height: 4rem; border: 2px solid var(--border-control); border-radius: var(--r-md); cursor: pointer; overflow: hidden; }
+.bg-choice.is-chosen { border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+.bg-choice:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.bg-choice-label { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; gap: var(--s-1); padding: 2px; font-size: var(--fs-xs); font-weight: 700; background: var(--paper); border-top: 1px solid var(--hairline); }
+
+/* ---------- profile editor layout ---------- */
+.edit-layout { display: grid; gap: var(--s-6); align-items: start; }
+@media (min-width: 72rem) {
+  .edit-layout { grid-template-columns: minmax(0, 1fr) 22rem; }
+  .edit-preview { position: sticky; top: 5rem; }
+}
+.preview-caption { display: flex; align-items: center; gap: var(--s-2); margin: 0 0 var(--s-2); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .06em; font-weight: 700; color: var(--ink-muted); }
+.edit-preview .profile-card { transform: scale(0.94); transform-origin: top center; }
+
+/* ---------- the team board ---------- */
+.board { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-3); }
+.notice-link {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-4); align-items: center;
+  padding: var(--s-3); text-decoration: none; color: inherit;
+  background: #fff; border: 1px solid var(--hairline); border-radius: var(--r-lg); box-shadow: var(--shadow-1);
+  transition: box-shadow var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease);
+}
+.notice-link:hover { border-color: var(--accent); box-shadow: var(--shadow-2); }
+.notice-pic { width: 5.5rem; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-sm); border: 1px solid var(--hairline); flex: none; }
+.notice-pic.is-blank { display: grid; place-items: center; background: var(--paper-2); color: var(--ink-muted); border-style: dashed; border-color: var(--border-control); }
+.notice-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.notice-kind { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .06em; font-weight: 700; color: var(--ink-muted); }
+.notice-title { font-family: var(--font-display); font-size: var(--fs-lg); font-weight: 600; overflow-wrap: anywhere; }
+.notice-end { grid-column: 2; }
+@media (min-width: 48rem) {
+  .notice-link { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .notice-end { grid-column: auto; }
+}
+
+/* ---------- team detail ---------- */
+.team-layout { display: grid; gap: var(--s-6); align-items: start; }
+@media (min-width: 64rem) { .team-layout { grid-template-columns: minmax(0, 1fr) 20rem; } }
+.team-pic { width: 100%; max-height: 18rem; object-fit: cover; border: 1px solid var(--hairline); border-radius: var(--r-lg); }
+.prose { max-width: 68ch; white-space: pre-wrap; overflow-wrap: anywhere; }
+.member-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-2); }
+.member { display: flex; align-items: center; gap: var(--s-2); }
+.member .icon { color: var(--ink-muted); }
+.rule-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-2); font-size: var(--fs-sm); }
+.rule { display: flex; gap: var(--s-2); align-items: flex-start; }
+.rule .icon { margin-top: 0.15em; flex: none; }
+.rule.is-met .icon { color: var(--st-verified-fg); }
+.rule.is-unmet { color: var(--danger); }
+.rule.is-unknown { color: var(--ink-muted); }
+.application.is-declined { opacity: .7; background: var(--paper-2); }
+.team-side .card h3 { display: flex; align-items: center; gap: var(--s-2); font-size: var(--fs-md); font-family: var(--font-ui); }
+
+/* ---------- sign-up ---------- */
+.signup-box { max-width: 44rem; width: 100%; }
+.stepper { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); list-style: none; margin: 0; padding: 0 0 var(--s-4); border-bottom: 2px solid var(--rule-blue); }
+.stepper li { display: flex; align-items: center; gap: var(--s-2); font-size: var(--fs-sm); color: var(--ink-muted); }
+.stepper-mark { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; flex: none; border: 2px solid var(--border-control); border-radius: 50%; font-size: var(--fs-xs); font-weight: 700; font-variant-numeric: tabular-nums; }
+.stepper li.is-current { color: var(--ink); font-weight: 700; }
+.stepper li.is-current .stepper-mark { border-color: var(--accent); color: var(--accent); }
+.stepper li.is-done { color: var(--ink-2); }
+.stepper li.is-done .stepper-mark { background: var(--accent); border-color: var(--accent); color: var(--on-inverse); }
+@media (max-width: 40rem) { .stepper-label { display: none; } .stepper { gap: var(--s-2); } }
+
+.pw-checks { list-style: none; margin: var(--s-2) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: var(--s-1) var(--s-3); font-size: var(--fs-sm); color: var(--ink-muted); }
+.pw-checks li { display: flex; align-items: center; gap: var(--s-2); }
+.pw-checks li.is-met { color: var(--st-verified-fg); font-weight: 600; }
+
+.code-panel { border: 2px dashed var(--border-control); border-radius: var(--r-md); padding: var(--s-3) var(--s-4); background: var(--paper-2); }
+.code-panel-title { display: flex; align-items: center; gap: var(--s-2); margin: 0 0 var(--s-1); font-weight: 700; font-size: var(--fs-sm); }
+.code-panel p { margin: 0; }
+.code-value { font-family: var(--font-display); font-size: var(--fs-2xl); font-weight: 600; letter-spacing: .18em; margin-top: var(--s-2) !important; }
+.code-input { font-size: var(--fs-xl); letter-spacing: .3em; text-align: center; max-width: 11rem; }
+
+/* ---------- first-run tour ---------- */
+.tour { max-width: min(34rem, calc(100vw - 2rem)); padding: 0; background: var(--paper); }
+.tour-art { background: var(--paper-2); border-bottom: 1px solid var(--hairline); padding: var(--s-4) var(--s-4) 0; }
+.plate { display: block; width: 100%; height: auto; max-height: 13rem; }
+.tour-body { padding: var(--s-5) var(--s-5) var(--s-3); }
+.tour-step { margin: 0 0 var(--s-1); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .08em; font-weight: 700; color: var(--ink-muted); }
+.tour-body h2 { margin-bottom: var(--s-2); }
+.tour-rule { display: flex; gap: var(--s-2); align-items: flex-start; margin: var(--s-4) 0 0; padding: var(--s-3); background: var(--accent-wash); border-radius: var(--r-md); font-size: var(--fs-sm); color: #14296e; }
+.tour-rule .icon { margin-top: 0.1em; flex: none; }
+.tour-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3); padding: var(--s-4) var(--s-5) var(--s-5); border-top: 1px solid var(--hairline); }
+.tour-dots { display: flex; gap: var(--s-2); list-style: none; margin: 0; padding: 0; }
+.tour-dots li { width: 0.6rem; height: 0.6rem; border: 1.5px solid var(--border-control); border-radius: 50%; }
+.tour-dots li.is-done { background: var(--border-control); }
+.tour-dots li.is-current { background: var(--accent); border-color: var(--accent); transform: scale(1.25); }
+
+/* ============================================================================
+   Motion.
+
+   Thesis: one authored moment — the countersignature. When a claim is verified,
+   the seal is drawn rather than switched on, because the difference between "your
+   claim" and "countersigned" is the idea this whole product rests on. Everything
+   else is feedback and continuity: short, fast, and out of the way of people who
+   came here to get something done.
+
+   Material: stroke-dashoffset (ink going down), transform and opacity. Nothing
+   animates layout. Nothing loops. Nothing runs offscreen.
+   ============================================================================ */
+
+:root {
+  /* confident arrival, no bounce */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-sign: 620ms;
+}
+
+/* ---------- the focal moment: ink going down ---------- */
+@keyframes ink-sign {
+  from { stroke-dasharray: 120; stroke-dashoffset: 120; }
+  to   { stroke-dasharray: 120; stroke-dashoffset: 0; }
+}
+/* The dash properties live only inside the keyframes, so an icon whose animation
+   never runs is drawn complete rather than invisible. */
+.icon.is-drawn path { animation: ink-sign var(--dur-sign) var(--ease-out) both; }
+.icon.is-drawn path:nth-child(2) { animation-delay: 210ms; }
+
+/* ---------- lists arrive as lists ---------- */
+@keyframes row-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+.board > li, .ach-list > li, .top3-row, .device-row {
+  animation: row-in 240ms var(--ease-out) both;
+}
+/* Capped at six: past that the last rows would wait on choreography. */
+.board > li:nth-child(2), .ach-list > li:nth-child(2), .top3-row:nth-child(2) { animation-delay: 40ms; }
+.board > li:nth-child(3), .ach-list > li:nth-child(3), .top3-row:nth-child(3) { animation-delay: 80ms; }
+.board > li:nth-child(4), .ach-list > li:nth-child(4) { animation-delay: 120ms; }
+.board > li:nth-child(5), .ach-list > li:nth-child(5) { animation-delay: 160ms; }
+.board > li:nth-child(n+6), .ach-list > li:nth-child(n+6) { animation-delay: 200ms; }
+
+/* ---------- feedback ---------- */
+/* The chip's tick marks in rather than appearing. */
+@keyframes tick-in { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+.chip[aria-pressed="true"]::before, .chip.is-active::before { animation: tick-in 140ms var(--ease-out) both; }
+
+/* A tag you just added lands. */
+@keyframes tag-in { from { opacity: 0; transform: translateY(-3px) scale(0.96); } to { opacity: 1; transform: none; } }
+.tag { animation: tag-in 160ms var(--ease-out) both; }
+
+/* Pinning is a small, certain thing: the mark settles, it does not celebrate. */
+.btn.is-pinned .icon { animation: tick-in 180ms var(--ease-out) both; }
+
+/* Saving is routine, so the confirmation is simply certain. */
+@keyframes alert-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.alert { animation: alert-in 180ms var(--ease-out) both; }
+
+/* ---------- continuity ---------- */
+/* The tour is one dialog whose contents change; the plate carries the change. */
+@keyframes dialog-in { from { opacity: 0; transform: translateY(8px) scale(0.985); } to { opacity: 1; transform: none; } }
+.dialog[open] { animation: dialog-in 260ms var(--ease-out) both; }
+@keyframes plate-in { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: none; } }
+.tour-art .plate { animation: plate-in 320ms var(--ease-out) both; }
+.tour-dots li { transition: background var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out); }
+
+/* The live preview follows the form rather than snapping between states. */
+.edit-preview .profile-card { transition: transform var(--dur-2) var(--ease-out); }
+
+/* Hover never moves the thing the pointer is on: the notice stays put and its
+   shadow and border carry the response. */
+.notice-link, a.card { transition: box-shadow var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out); }
+
+/* ---------- reduced motion ----------
+   The global block in tokens.css already collapses durations. What matters here is
+   that collapsing them leaves every end state correct and legible: the seal is drawn
+   complete, rows are in place, the badge still reads "Verified". Movement goes;
+   meaning stays. */
+@media (prefers-reduced-motion: reduce) {
+  .board > li, .ach-list > li, .top3-row, .device-row, .tag, .alert,
+  .dialog[open], .tour-art .plate, .icon.is-drawn path { animation: none !important; }
+}

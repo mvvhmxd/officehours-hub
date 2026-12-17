@@ -1,5 +1,5 @@
 import { useEffect, useReducer, type FormEvent } from 'react';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { ApiError } from '../api/client';
 import { useAuth } from '../features/auth/AuthProvider';
 import { homePath } from '../features/auth/selectors';
@@ -66,6 +66,9 @@ export default function Login() {
               {form.error && <p className="alert" role="alert" id="login-error" style={{ margin: 0 }}>{form.error}</p>}
             </div>
             <button type="submit" className="btn btn-primary btn-block" disabled={form.busy}>{form.busy ? 'Signing in…' : 'Sign in'}</button>
+            <p className="text-sm" style={{ margin: 0 }}>
+              First time here? <Link to="/signup">Create your account</Link> with your university email.
+            </p>
           </form>
         </div>
         <section className="card card-inset stack-sm" aria-labelledby="demo-h">
