@@ -1,27 +1,38 @@
-# OfficeHours Hub — frontend only
+# OfficeHours Hub — frontend branch, with the backend to match
 
-This branch (`frontend`) holds **only the client** of
-[officehours-hub](https://github.com/mvvhmxd/officehours-hub): `client/` plus the root
-configs it needs. The backend (`server/`, `api/`), e2e suite, docs, evidence, report and
-presentation live on `main` and are untouched here.
+This branch started as the client alone. It now carries **the backend that the new client
+needs**: `server/` and `api/` are back from `main`, and the five surfaces the frontend built
+against `localStorage` — identity, portfolio with verification, trusted devices, teams and
+sign-up — have real endpoints, tables, rules and tests behind them.
+
+Still only on `main`: the Playwright e2e suite, the evidence tree, the report and the
+presentation. Everything else needed to run the whole app is here.
 
 ## Run
 
 ```bash
+cp .env.example .env    # set DATABASE_URL and TEST_DATABASE_URL
 npm install
-npm run dev        # Vite dev server on http://localhost:5173
+npm run db:migrate      # apply migrations
+npm run db:seed         # synthetic demo data
+npm run dev             # server on :3001 and Vite on :5173
 ```
 
 ```bash
-npm run build      # typecheck + production build into client/dist
-npm run preview    # serve the build
-npm run typecheck
+npm run dev:client   # the client alone, against whatever is on :3001
+npm run dev:server   # the API alone
+npm run build        # typecheck + production build into client/dist
+npm run preview      # serve the build
+npm run typecheck    # server and client
+npm test             # server test suite (needs TEST_DATABASE_URL)
 ```
 
 ## What changed on this branch
 
 Everything below is new or rebuilt since the frontend was split off `main` at
 `84a1771`. `main` itself is untouched.
+
+### The client
 
 ### Replaced
 
@@ -71,47 +82,66 @@ Measured on every build, at 390 / 768 / 1280:
 
 ---
 
-## To be done in the backend
+## The backend behind it
 
-The frozen contract (`docs/CONTRACTS.md` on `main`) covers slots, requests, bookings,
-points and the matchmaker — and those screens talk to it unchanged.
+`server/` and `api/` are back from `main` unchanged, and the frozen contract
+(`docs/CONTRACTS.md`) still covers slots, requests, bookings, points and the matchmaker —
+those screens talk to it exactly as before.
 
-**Six features on this branch have no server behind them.** They read
-`client/src/features/local/store.ts`, a single module that keeps them in one
-`localStorage` key, and every screen using them says so on its face. That module is the
-only seam: replace its exported functions with `fetch` calls and no page, component or
-type above it changes.
+**The six features that had no server behind them now have one.**
+`docs/API-ADDITIONS.md` is the full specification — every endpoint, payload, status code and
+rule, and what is still open. In summary:
 
-`docs/API-ADDITIONS.md` is the full specification — every endpoint, payload, status code
-and rule. In summary:
-
-| Area | Endpoints needed | New storage |
+| Area | Endpoints | Storage |
 |---|---|---|
-| Identity | `GET/PUT /api/me/profile`, `GET /api/users/:id/profile`, `POST/DELETE /api/me/avatar` | `Profile` table; avatar file storage (the client holds a data URL) |
-| Portfolio | `POST/PATCH/DELETE /api/me/achievements`, `GET /api/verification/queue`, `POST /api/achievements/:id/verify` | `Achievement` table with `state`, `verifiedBy`, `verifiedAt` |
-| Trusted devices | `GET/POST /api/me/devices`, `DELETE /api/me/devices/:id` | `TrustedDevice` table; 90-day expiry; **409 at 2 devices** |
-| Teams | `GET/POST/PATCH/DELETE /api/teams`, `POST /api/teams/:id/approve`, `POST /api/teams/:id/applications`, `POST /api/applications/:id/decision`, `GET /api/teams/:id/export` | `TeamCall`, `TeamMember`, `TeamApplication` |
-| Sign-up | `POST /api/auth/signup/start`, `/verify`, `/complete` | Pending-signup records with a short-lived code and an attempt limit |
-| Deadline mail | scheduled job + mailer | — |
+| Identity | `GET/PUT /api/me/profile`, `GET /api/users/:id/profile`, `POST/DELETE /api/me/avatar` | `Profile` |
+| Portfolio | `POST/PATCH/DELETE /api/me/achievements`, `GET /api/verification/queue`, `POST /api/achievements/:id/verify` | `Achievement` with `state`, `verifiedById`, `verifiedAt` |
+| Trusted devices | `GET/POST /api/me/devices`, `DELETE /api/me/devices/:id` | `TrustedDevice`, 90-day expiry, **409 at 2** |
+| Teams | `GET/POST/PATCH/DELETE /api/teams`, `POST /api/teams/:id/approve`, `POST /api/teams/:id/applications`, `POST /api/applications/:id/decision`, `POST /api/teams/:id/picture`, `GET /api/teams/:id/export` | `TeamCall`, `TeamMember`, `TeamApplication` |
+| Sign-up | `POST /api/auth/signup/start`, `/verify`, `/complete` | `PendingSignup` (hashed code, 10 minutes, 5 attempts) + `User.universityId` |
+| Deadline mail | hourly job in `server/src/jobs/deadlineDigest.ts` | `TeamCall.digestSentAt` |
 
-**Four rules the server has to own, because a client cannot be trusted with them:**
+**The four rules a client cannot be trusted with are decided on the server:**
 
-1. **Editing a `verified` achievement resets it to `claimed`.** The client already does
-   this; it must not be the only thing that does.
-2. **Team eligibility is re-checked on apply.** The client reports eligibility to help
-   the student decide — it is not a gate.
-3. **Approving an application must refuse past `maxSize`.**
-4. **`signup/start` always returns 202**, so the endpoint cannot be used to discover who
-   has an account.
+1. **Editing a `verified` achievement resets it to `claimed`** — and clears who signed it.
+   Pinning alone is not an edit, so it does not.
+2. **Team eligibility is re-checked on apply.** The client's panel is advice to the student;
+   this is the gate. A rule the data cannot decide stays *unknown* and does not block.
+3. **Approving an application past `maxSize` is refused**, inside a transaction, so two
+   approvals racing for one place cannot both land.
+4. **`signup/start` always returns 202**, so the endpoint cannot be used to discover who has
+   an account. A malformed or personal address is still a 400: that is the sender's own
+   mistake to fix.
 
-**One rule cannot be built as specified.** `minPreviousProjectMark` has no course marks
-anywhere in the data model. The UI reports that rule as *unknown* rather than *failed*.
-Either add marks to the model or drop the rule.
+Two more things the server took over because the client should not own them: the device
+label is derived from the user agent, and which browser is *current* is decided by an
+`HttpOnly` cookie the server set — not by anything the browser claims about itself.
 
-**Also still open:** the notebook asks that, after a team deadline passes, the owning
-professor or TA is emailed a spreadsheet of teams, names, IDs, groups and titles. The
-client ships those exact rows as a CSV download today and says plainly that the mail is
-server work.
+### What is still open
+
+- **The client still reads `localStorage`.** `features/local/store.ts` is untouched and is
+  still the only seam: replacing its exported functions with `fetch`, dropping the
+  `localStorage` layer and removing `components/LocalNote.tsx` with its five usages is the
+  remaining client work. Nothing above that line changes. Two field names differ and are
+  listed in `docs/API-ADDITIONS.md`; `PUT /api/me/profile` already accepts the client's
+  `avatarDataUrl` spelling.
+- **The mailer has no transport.** `server/src/mail.ts` writes the message to the log and
+  keeps the last fifty in `outbox`. Sign-up codes and the deadline spreadsheet run end to
+  end against it; what is missing is a transport, not a feature.
+- **`minPreviousProjectMark` still cannot be evaluated** — there are no course marks in the
+  data model. The rule reports *unknown* and never blocks. Add marks or drop the rule.
+- **Avatars and team pictures are data URLs on the row**, capped at 1 MB, because the
+  deployed server is serverless and has no writable filesystem. Both handlers return a URL,
+  so object storage is a change to two handlers.
+
+### Tested
+
+New in `server/tests/`: `eligibility`, `credentials`, `teamsCsv`, `identityRules` (pure
+rules), and `profile`, `portfolio`, `devices`, `teams`, `signup` (the endpoints, each of the
+four rules above, and the deadline mail). The 22 pure tests pass. **The database-backed
+tests have not been run on this branch**: no `TEST_DATABASE_URL` was reachable on the
+machine it was assembled on. `npm test` with a Postgres URL runs all of them, old and new.
+`npm run typecheck` is clean across server and client.
 
 ## Talking to an API
 
@@ -124,9 +154,9 @@ API_PORT=3001 npm run dev     # proxy target
 WEB_PORT=5173 npm run dev     # dev server port
 ```
 
-To point at a deployed backend instead, change the `proxy` target in
-`client/vite.config.ts`. With no API reachable, requests fail with the
-`NETWORK` ApiError ("Could not reach the server").
+`npm run dev` starts both, so the default already lines up. To point at a deployed backend
+instead, change the `proxy` target in `client/vite.config.ts`. With no API reachable,
+requests fail with the `NETWORK` ApiError ("Could not reach the server").
 
 ## Layout
 
@@ -146,6 +176,27 @@ client/
                          StaffSlots, MyRequests, Matchmaker
     lib/                 format, hooks
     styles/app.css
+
+server/
+  prisma/
+    schema.prisma        slots, requests, bookings, points, matchmaker
+                         + Profile, Achievement, TrustedDevice,
+                           TeamCall, TeamMember, TeamApplication, PendingSignup
+    migrations/          init, project_matchmaker,
+                         identity_portfolio_devices_teams_signup
+    seed.ts              synthetic demo data, now with profiles, claims and calls
+  src/
+    app.ts index.ts      Fastify app and its entry point
+    auth/                session, login, signup
+    domain/              pure rules: allocation, attendance, requestRules, slotView,
+                         matchmaker, identity, eligibility, credentials, teamsCsv, teams
+    jobs/                deadlineDigest — the spreadsheet mail
+    routes/              slots, slotsAdmin, requests, allocate, bookings, courses, me,
+                         matchmaker, profile, achievements, devices, teams
+    mail.ts              the mailer seam (no transport yet)
+  tests/                 the suite, one file per surface
+
+api/index.ts             the same app as one serverless function (Vercel)
 ```
 
 ## Keeping in sync with `main`
@@ -153,6 +204,12 @@ client/
 File paths match `main` exactly, so the branch still diffs and merges against it:
 
 ```bash
-git diff main..frontend -- client     # should be empty unless you changed the client
-git merge main                        # pull client changes from main (re-deletes come back as conflicts you resolve by keeping the deletion)
+git diff main..frontend -- client     # the new client work
+git diff main..frontend -- server     # the new endpoints, tables and tests
+git merge main                        # pull changes from main
 ```
+
+`server/`, `api/`, `vercel.json`, `.env.example`, the CI workflow and the backend docs came
+back from `main` and are extended here, not forked: the restored files are byte-identical to
+`main` apart from the additions described above. The e2e suite, evidence tree, report and
+presentation are still only on `main`.

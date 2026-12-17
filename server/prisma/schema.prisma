@@ -1,0 +1,417 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  STUDENT
+  TA
+  PROFESSOR
+}
+
+enum SlotMode {
+  IN_PERSON
+  ONLINE
+}
+
+enum SlotStatus {
+  OPEN
+  CANCELLED
+}
+
+enum Priority {
+  RED
+  GREEN
+}
+
+enum RequestStatus {
+  PENDING
+  ALLOCATED
+  WAITLISTED
+  WITHDRAWN
+}
+
+enum BookingStatus {
+  BOOKED
+  ATTENDED
+  NO_SHOW
+}
+
+enum PointsReason {
+  ATTENDED
+  NO_SHOW
+  SEMESTER_START
+}
+
+model User {
+  id             String   @id @default(cuid())
+  email          String   @unique
+  universityId   String?  @unique
+  passwordHash   String
+  name           String
+  role           Role
+  points         Int      @default(10)
+  suspendedUntil DateTime?
+  failedLogins   Int      @default(0)
+  lockedUntil    DateTime?
+  createdAt      DateTime @default(now())
+
+  representing  CourseGroup?    @relation("GroupRepresentative")
+  enrollments   Enrollment[]
+  assignments   StaffAssignment[]
+  slots         Slot[]
+  requests      Request[]
+  bookings      Booking[]       @relation("BookingStudent")
+  pointsEntries PointsEntry[]
+  sessions      Session[]
+  projectProfiles ProjectProfile[]
+
+  profile            Profile?
+  achievements       Achievement[]     @relation("AchievementOwner")
+  verifiedClaims     Achievement[]     @relation("AchievementVerifier")
+  trustedDevices     TrustedDevice[]
+  ownedTeams         TeamCall[]        @relation("TeamOwner")
+  approvedTeams      TeamCall[]        @relation("TeamApprover")
+  teamMemberships    TeamMember[]
+  teamApplications   TeamApplication[]
+}
+
+model Department {
+  id      String   @id @default(cuid())
+  code    String   @unique
+  name    String
+  courses Course[]
+}
+
+model Course {
+  id           String   @id @default(cuid())
+  code         String   @unique
+  name         String
+  departmentId String
+  department   Department @relation(fields: [departmentId], references: [id])
+  groups       CourseGroup[]
+  assignments  StaffAssignment[]
+  slots        Slot[]
+  projectProfiles ProjectProfile[]
+  teamCalls    TeamCall[]
+}
+
+model CourseGroup {
+  id               String  @id @default(cuid())
+  name             String
+  courseId         String
+  representativeId String? @unique
+  course           Course  @relation(fields: [courseId], references: [id])
+  representative   User?   @relation("GroupRepresentative", fields: [representativeId], references: [id])
+  enrollments      Enrollment[]
+  slots            Slot[]
+
+  @@unique([courseId, name])
+}
+
+model Enrollment {
+  userId  String
+  groupId String
+  user    User        @relation(fields: [userId], references: [id])
+  group   CourseGroup @relation(fields: [groupId], references: [id])
+
+  @@id([userId, groupId])
+}
+
+model StaffAssignment {
+  userId   String
+  courseId String
+  user     User   @relation(fields: [userId], references: [id])
+  course   Course @relation(fields: [courseId], references: [id])
+
+  @@id([userId, courseId])
+}
+
+model Slot {
+  id                 String     @id @default(cuid())
+  ownerId            String
+  courseId           String
+  groupId            String
+  mode               SlotMode
+  room               String?
+  meetingLink        String?
+  startsAt           DateTime
+  endsAt             DateTime
+  appointmentMinutes Int        @default(15)
+  whatToBring        String?
+  status             SlotStatus @default(OPEN)
+  allocatedAt        DateTime?
+  createdAt          DateTime   @default(now())
+  updatedAt          DateTime   @updatedAt
+
+  owner    User        @relation(fields: [ownerId], references: [id])
+  course   Course      @relation(fields: [courseId], references: [id])
+  group    CourseGroup @relation(fields: [groupId], references: [id])
+  requests Request[]
+  bookings Booking[]
+
+  @@index([courseId, startsAt])
+  @@index([ownerId])
+}
+
+model Request {
+  id               String        @id @default(cuid())
+  slotId           String
+  studentId        String
+  priority         Priority
+  reason           String
+  isGroup          Boolean       @default(false)
+  groupQuestions   String?
+  status           RequestStatus @default(PENDING)
+  score            Int
+  scoreBreakdown   Json
+  waitlistPosition Int?
+  createdAt        DateTime      @default(now())
+
+  slot    Slot     @relation(fields: [slotId], references: [id])
+  student User     @relation(fields: [studentId], references: [id])
+  booking Booking?
+
+  @@unique([slotId, studentId])
+  @@index([studentId])
+}
+
+model Booking {
+  id         String        @id @default(cuid())
+  requestId  String        @unique
+  slotId     String
+  studentId  String
+  startsAt   DateTime
+  endsAt     DateTime
+  status     BookingStatus @default(BOOKED)
+  note       String?
+  markedById String?
+  markedAt   DateTime?
+
+  request Request @relation(fields: [requestId], references: [id])
+  slot    Slot    @relation(fields: [slotId], references: [id])
+  student User    @relation("BookingStudent", fields: [studentId], references: [id])
+  points  PointsEntry[]
+
+  @@unique([slotId, startsAt])
+}
+
+model PointsEntry {
+  id             String       @id @default(cuid())
+  studentId      String
+  bookingId      String?
+  requestedDelta Int
+  appliedDelta   Int
+  reason         PointsReason
+  balanceAfter   Int
+  createdAt      DateTime     @default(now())
+
+  student User     @relation(fields: [studentId], references: [id])
+  booking Booking? @relation(fields: [bookingId], references: [id])
+
+  @@index([studentId])
+}
+
+model Session {
+  id         String   @id
+  userId     String
+  csrfToken  String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model ProjectProfile {
+  id             String   @id @default(cuid())
+  userId         String
+  courseId       String
+  skills         String[]
+  note           String?
+  lookingForTeam Boolean  @default(true)
+  updatedAt      DateTime @updatedAt
+  user           User     @relation(fields: [userId], references: [id])
+  course         Course   @relation(fields: [courseId], references: [id])
+
+  @@unique([userId, courseId])
+}
+
+// ---------------------------------------------------------------------------
+// Identity, portfolio, trusted devices, teams and sign-up.
+//
+// docs/API-ADDITIONS.md is the specification these tables serve, and
+// client/src/features/local/types.ts is the shape the client already reads.
+// ---------------------------------------------------------------------------
+
+enum Background {
+  RULED
+  GRAPH
+  DOTTED
+  MARGIN
+  LEDGER
+  PLAIN
+}
+
+enum AchievementKind {
+  COURSE
+  HACKATHON
+  PROJECT
+  RESEARCH
+}
+
+enum VerificationState {
+  CLAIMED
+  VERIFIED
+  REJECTED
+}
+
+enum TeamKind {
+  COURSE_PROJECT
+  HACKATHON
+  INDEPENDENT
+  STUDENT_SEARCH
+}
+
+enum ApplicationState {
+  PENDING
+  APPROVED
+  DECLINED
+}
+
+/// One per user. `enrolledCourseCodes` and staff `courseCodes` are NOT stored here:
+/// enrollments and staff assignments are already the truth, so the API derives them.
+model Profile {
+  userId             String     @id
+  displayName        String     @default("")
+  avatarUrl          String?
+  age                Int?
+  faculty            String     @default("")
+  department         String     @default("")
+  motivation         String     @default("")
+  background         Background @default(RULED)
+  cgpa               Float?
+  level              Int?
+  officeHoursPerWeek Int?
+  updatedAt          DateTime   @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Achievement {
+  id           String            @id @default(cuid())
+  studentId    String
+  kind         AchievementKind
+  title        String
+  detail       String            @default("")
+  year         String            @default("")
+  evidenceUrl  String            @default("")
+  state        VerificationState @default(CLAIMED)
+  verifiedById String?
+  verifiedAt   DateTime?
+  pinned       Boolean           @default(false)
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+
+  student    User  @relation("AchievementOwner", fields: [studentId], references: [id], onDelete: Cascade)
+  verifier   User? @relation("AchievementVerifier", fields: [verifiedById], references: [id])
+
+  @@index([studentId])
+  @@index([state])
+}
+
+/// "each account can have 2 Devices logged" / "asm this Device to be logged in 3 months".
+/// `tokenHash` is the hash of the cookie handed to the browser, so the server (not the
+/// client) decides which trusted device is the current one.
+model TrustedDevice {
+  id        String   @id @default(cuid())
+  userId    String
+  label     String
+  tokenHash String   @unique
+  trustedAt DateTime @default(now())
+  expiresAt DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model TeamCall {
+  id                     String   @id @default(cuid())
+  kind                   TeamKind
+  title                  String
+  description            String   @default("")
+  pictureUrl             String?
+  sourceUrl              String   @default("")
+  teamSpec               String   @default("")
+  minSize                Int      @default(2)
+  maxSize                Int      @default(5)
+  minCgpa                Float?
+  minYearLevel           Int?
+  minPreviousProjectMark Int?
+  courseId               String?
+  ownerId                String
+  needsStaffApproval     Boolean  @default(false)
+  approvedById           String?
+  approvedAt             DateTime?
+  deadline               DateTime
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+  digestSentAt           DateTime?
+
+  course       Course?           @relation(fields: [courseId], references: [id])
+  owner        User              @relation("TeamOwner", fields: [ownerId], references: [id])
+  approvedBy   User?             @relation("TeamApprover", fields: [approvedById], references: [id])
+  members      TeamMember[]
+  applications TeamApplication[]
+
+  @@index([kind, deadline])
+  @@index([ownerId])
+}
+
+model TeamMember {
+  id       String   @id @default(cuid())
+  teamId   String
+  userId   String
+  role     String   @default("member")
+  joinedAt DateTime @default(now())
+
+  team TeamCall @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  user User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([teamId, userId])
+}
+
+model TeamApplication {
+  id          String           @id @default(cuid())
+  teamId      String
+  applicantId String
+  pitch       String           @default("")
+  state       ApplicationState @default(PENDING)
+  createdAt   DateTime         @default(now())
+  decidedAt   DateTime?
+
+  team      TeamCall @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  applicant User     @relation(fields: [applicantId], references: [id], onDelete: Cascade)
+
+  @@unique([teamId, applicantId])
+  @@index([applicantId])
+}
+
+/// A sign-up in flight. `POST /api/auth/signup/start` always answers 202, so this table is
+/// the only place that knows whether an address is already taken.
+model PendingSignup {
+  id         String   @id @default(cuid())
+  email      String   @unique
+  role       Role
+  codeHash   String
+  expiresAt  DateTime
+  attempts   Int      @default(0)
+  verifiedAt DateTime?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
