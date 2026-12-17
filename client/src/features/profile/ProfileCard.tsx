@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Avatar } from '../../components/Avatar';
+import { Monogram } from '../../components/Monogram';
 import { Icon, type IconName } from '../../components/Icon';
 import { VerificationBadge } from '../../components/Badges';
 import type { Achievement, AchievementKind, Profile } from '../local/types';
@@ -31,19 +32,6 @@ export const KIND_LABEL: Record<AchievementKind, string> = {
  * ship a grey box captioned "logo", draw the initials as a stamped monogram — honest about
  * being generated, and still a mark you recognise at a glance.
  */
-function Monogram({ text, caption }: { text: string; caption: string }) {
-  const initials = text.split(/\s+/).filter(Boolean).slice(0, 3).map((w) => w[0]!.toUpperCase()).join('');
-  return (
-    <span className="monogram" title={`${caption}: ${text}`}>
-      <span className="monogram-mark" aria-hidden="true">{initials || '—'}</span>
-      <span className="monogram-text">
-        <span className="monogram-caption">{caption}</span>
-        <span className="monogram-value">{text}</span>
-      </span>
-    </span>
-  );
-}
-
 function Band({ profile, children }: { profile: Profile; children?: React.ReactNode }) {
   return (
     <div className={`profile-band bg-${profile.identity.background}`}>
@@ -70,6 +58,10 @@ export function StudentProfileCard({ profile, name, email, points, editHref }: P
   return (
     <article className="card profile-card">
       <Band profile={profile}>
+        <div className="profile-marks">
+          {identity.faculty && <Monogram text={identity.faculty} caption="Faculty" />}
+          {identity.department && <Monogram text={identity.department} caption="Department" />}
+        </div>
         {editHref && (
           <Link className="btn btn-secondary btn-sm profile-edit" to={editHref}>
             <Icon name="pencil" size={16} />Edit profile
@@ -83,7 +75,6 @@ export function StudentProfileCard({ profile, name, email, points, editHref }: P
           <h2 className="profile-name">{display}</h2>
           <p className="profile-sub">
             Student
-            {identity.department && <> · {identity.department}</>}
             {email && <> · <span className="profile-email">{email}</span></>}
           </p>
         </div>

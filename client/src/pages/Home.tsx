@@ -6,6 +6,7 @@ import { isStaff } from '../features/auth/selectors';
 import { useProfile, useTeams } from '../features/local/store';
 import { KIND_LABEL } from '../features/teams/eligibility';
 import { Avatar } from '../components/Avatar';
+import { Monogram } from '../components/Monogram';
 import { Band } from '../components/Band';
 import { Icon } from '../components/Icon';
 import { LocalNote } from '../components/LocalNote';
@@ -66,9 +67,15 @@ export default function Home() {
         <h1 className="home-name">{profile.identity.displayName || user.name}</h1>
         <p className="home-sub">
           {staff ? (user.role === 'ta' ? 'Teaching assistant' : 'Professor') : level ? `Year ${level}` : 'Student'}
-          {profile.identity.department ? <> · {profile.identity.department}</> : null}
           {courses.length ? <> · <span className="num">{courses.slice(0, 3).join(' ')}</span></> : null}
         </p>
+        {/* The institution gets its own mark here instead of a clause in the line above. */}
+        {(profile.identity.faculty || profile.identity.department) && (
+          <div className="home-marks">
+            {profile.identity.faculty && <Monogram size="sm" text={profile.identity.faculty} caption="Faculty" />}
+            {profile.identity.department && <Monogram size="sm" text={profile.identity.department} caption="Department" />}
+          </div>
+        )}
         <Link className="btn btn-ghost btn-sm" to="/profile"><Icon name="user" size={16} />View profile</Link>
       </section>
 

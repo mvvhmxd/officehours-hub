@@ -53,6 +53,19 @@ Detail is earned by size, not spent at every size: below 32px the ruled lines ar
 and the signature thickens, because at 24px all four marks collapse into one grey smudge.
 `src/components/BrandMark.tsx`.
 
+## The institution's mark
+
+A department stamp, pressed onto the page: a double-ruled frame with uneven corners,
+set slightly off square because a stamp is applied by hand. It replaces a CSS box with a
+2px border, and keeps the same footprint, so nothing around it moves.
+
+It carries information rather than decorating — the initials are the faculty's or
+department's own, so no two marks are alike. A mark that repeated identically beside
+every row would be ornament, which this world refuses. It appears wherever faculty and
+department are actually known: both profile cards, the editor's live preview, and the
+home identity block, where it replaces a clause in a dot-separated line rather than
+adding to it. `src/components/Monogram.tsx`.
+
 ## Icons
 
 `src/components/Icon.tsx`. One pen draws all 48: a 24px box, **1.75 stroke**, round caps
