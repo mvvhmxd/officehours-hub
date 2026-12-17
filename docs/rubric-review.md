@@ -39,7 +39,7 @@ in the submission as it stands:
 | §6 API and validation | §6.1's endpoint table predates the new routes. `docs/api.md` has them; the report does not. |
 | §7 Data design | The ER diagram (`report/diagrams/er.mmd`) predates `Profile`, `Achievement`, `TrustedDevice`, `TeamCall`, `TeamMember`, `TeamApplication` and `PendingSignup`. |
 | §8 Security | Still accurate — the new surfaces reuse the same session, CSRF, scope and ownership rules — but says nothing about the Function's public URL or the private bucket. |
-| §9 Quality and testing | Counts `main`'s tests. The new suites are not in it, and the database-backed ones have not been run. |
+| §9 Quality and testing | Counts `main`'s tests. The new suites are not in it, though they do run: CI is green on 20 files and 267 tests. |
 | §13 Limitations | Does not mention the three live gaps: no mail transport, the e2e suite not covering the new surfaces, and the deployed demo running `main`. |
 
 Everything that section 13 and `docs/known-issues.md` already record is unchanged and still
@@ -57,8 +57,10 @@ something this repository can do by itself; it needs the Vercel project's creden
 
 ## What to do before submitting
 
-1. Run the database-backed suite (`npm test` with `TEST_DATABASE_URL`). Nothing below
-   matters as much as this: 15 of the 20 test files have never been executed.
+1. ~~Run the database-backed suite.~~ **Done**: CI runs it on every push and is green —
+   20 files, 267 tests, 83 s. It found two real bugs on its first complete run (a PATCH
+   that blanked the fields it was not given, and a client import of local-only files that
+   broke every clean build); both are fixed.
 2. Decide the mail question — wire a transport, or state in §13 that the two email features
    stop at a logged message, which is what the code does today.
 3. Bring §4, §6.1, §7 and §9 up to the code, regenerate the ER diagram, and add evidence

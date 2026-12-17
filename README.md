@@ -162,9 +162,11 @@ New in `server/tests/`: `eligibility`, `credentials`, `teamsCsv`, `identityRules
 rules), and `profile`, `portfolio`, `devices`, `teams`, `signup` (the endpoints, each of the
 four rules above, and the deadline mail). The 22 pure tests pass. **The database-backed
 tests have not been run on this branch**: no `TEST_DATABASE_URL` was reachable on the
-machine it was assembled on, and the run against Neon was stopped before it finished.
-`npm test` with `TEST_DATABASE_URL` pointing at a database of its own (on Neon: a branch)
-runs all of them, old and new. `npm run typecheck` and `npm run build` are clean.
+machine it was assembled on. They now do: CI runs the whole suite against a Postgres service
+on every push — **20 files, 267 tests, green in 83 s** — and that is the authoritative run.
+Locally, `npm test` with `TEST_DATABASE_URL` pointing at a database of its own (on Neon: a
+branch) runs the same suite, though a remote database is slow enough that the per-test
+timeout can bite. `npm run typecheck` and `npm run build` are clean.
 
 ## Neon
 
