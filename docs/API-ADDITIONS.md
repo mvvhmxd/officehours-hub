@@ -149,10 +149,19 @@ With no `displayName`, the account is named from the local part of the address.
 ## Pictures
 
 `POST /api/me/avatar` and `POST /api/teams/:id/picture` take either `multipart/form-data`
-(one file, 1 MB) or `{ dataUrl }`, and store the image as a data URL on the row. That is a
-deliberate, documented limit, not an oversight: the deployed server is serverless
-(`api/index.ts` on Vercel) and has no writable filesystem between requests. Both handlers
-return a URL, so moving to object storage changes those two handlers and nothing above them.
+(one file, 1 MB) or `{ dataUrl }`.
+
+With **Neon Object Storage** configured — the four `AWS_*` variables, which `neon env pull`
+writes and a Neon Function gets injected — the bytes go into the `pictures` bucket and the
+row keeps the **object key**. The API signs a one-hour GET URL on every read, so what the
+client receives in `identity.avatarUrl` and `TeamCall.pictureUrl` is a URL either way. The
+bucket is private: without the signature the object answers `403 AccessDenied`. Replacing a
+picture writes a new key and deletes the old object only once the row points elsewhere;
+`DELETE /api/me/avatar` and withdrawing a team call delete the object too.
+
+With no credentials in the environment — a clean clone, CI, a developer who has not run
+`neon env pull` — the row keeps the data URL, exactly as before. `server/src/storage.ts` is
+the only module that knows the difference.
 
 ## Still open
 
@@ -163,7 +172,8 @@ return a URL, so moving to object storage changes those two handlers and nothing
    line has to change.
 2. **The mailer has no transport.** `server/src/mail.ts` logs the message and keeps the last
    fifty in `outbox`; nothing reaches an inbox. Sign-up and the deadline digest run end to
-   end against it, so what is missing is a transport, not a feature.
+   end against it — the digest's log line on Neon carries the whole spreadsheet — so what is
+   missing is a transport, not a feature.
 3. **`minPreviousProjectMark` still cannot be evaluated.** No course marks exist in the data
    model, so the rule reports `unknown` and never blocks. Either add marks to the model or
    drop the rule — that decision is still the owner's.

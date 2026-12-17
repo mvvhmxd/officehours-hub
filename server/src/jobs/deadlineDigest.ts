@@ -1,64 +1,114 @@
-import { prisma } from '../db.js';
-import { sendMail } from '../mail.js';
+import { sendMail, type Mail } from '../mail.js';
 import { teamsToCsv, withBom, type CsvTeam } from '../domain/teamsCsv.js';
 import { teamKindId } from '../domain/teams.js';
+import type { TeamKind } from '@prisma/client';
 
 /**
  * "After the Deadline Doctore get Email With Excel sheet with Teams, names, ID, Groups,
  * Title selected or created."
  *
- * One pass: every call whose deadline has passed and whose owner has not been written to
- * yet. `digestSentAt` is the record that it went, so a restart or a second pass does not
- * mail the same professor twice.
+ * One SQL statement, two callers: the API process runs it through Prisma, and the Neon
+ * Function that the hourly trigger POSTs to runs it through `pg`. They share this file, so
+ * the job cannot drift between them — a driver is passed in, nothing else differs.
+ *
+ * `digestSentAt` is the record that the mail went, so a restart, a second pass, or both
+ * runners firing at once cannot mail the same professor twice.
  */
-export async function runDeadlineDigest(now = new Date()): Promise<number> {
-  const due = await prisma.teamCall.findMany({
-    where: { deadline: { lte: now }, digestSentAt: null },
-    include: {
-      course: { select: { code: true } },
-      owner: { select: { name: true, email: true, role: true } },
-      members: { include: { user: { select: { name: true, universityId: true } } } },
-    },
-    orderBy: { deadline: 'asc' },
-  });
-  if (due.length === 0) return 0;
 
-  const byOwner = new Map<string, typeof due>();
-  for (const team of due) {
-    const list = byOwner.get(team.ownerId) ?? [];
-    list.push(team);
-    byOwner.set(team.ownerId, list);
+export type Exec = (sql: string, params: unknown[]) => Promise<Record<string, unknown>[]>;
+
+interface DueRow {
+  id: string;
+  title: string;
+  kind: string;
+  deadline: Date | string;
+  course_code: string | null;
+  owner_name: string;
+  owner_email: string;
+  owner_role: string;
+  members: { name: string; studentId: string; role: string }[];
+}
+
+const DUE_SQL = `
+  SELECT t.id,
+         t.title,
+         t.kind::text                         AS kind,
+         t.deadline,
+         c.code                               AS course_code,
+         u.name                               AS owner_name,
+         u.email                              AS owner_email,
+         u.role::text                         AS owner_role,
+         COALESCE(
+           JSON_AGG(
+             JSON_BUILD_OBJECT(
+               'name', mu.name,
+               'studentId', COALESCE(mu."universityId", ''),
+               'role', m.role
+             ) ORDER BY m."joinedAt"
+           ) FILTER (WHERE m.id IS NOT NULL),
+           '[]'
+         )                                    AS members
+    FROM "TeamCall" t
+    JOIN "User" u            ON u.id = t."ownerId"
+    LEFT JOIN "Course" c     ON c.id = t."courseId"
+    LEFT JOIN "TeamMember" m ON m."teamId" = t.id
+    LEFT JOIN "User" mu      ON mu.id = m."userId"
+   WHERE t.deadline <= $1
+     AND t."digestSentAt" IS NULL
+   GROUP BY t.id, c.code, u.name, u.email, u.role
+   ORDER BY t.deadline ASC
+`;
+
+const MARK_SQL = `UPDATE "TeamCall" SET "digestSentAt" = $1 WHERE id = ANY($2::text[])`;
+
+const asMembers = (value: unknown): DueRow['members'] =>
+  (typeof value === 'string' ? JSON.parse(value) : (value ?? [])) as DueRow['members'];
+
+/** Mails every owning TA or professor whose call has closed. Returns how many were mailed. */
+export async function runDeadlineDigest(
+  exec: Exec,
+  send: (mail: Mail) => Promise<void> = sendMail,
+  now = new Date(),
+): Promise<number> {
+  const rows = (await exec(DUE_SQL, [now])) as unknown as DueRow[];
+  if (rows.length === 0) return 0;
+
+  const byOwner = new Map<string, DueRow[]>();
+  for (const row of rows) {
+    const list = byOwner.get(row.owner_email) ?? [];
+    list.push(row);
+    byOwner.set(row.owner_email, list);
   }
 
   let sent = 0;
   for (const [, teams] of byOwner) {
-    const owner = teams[0]!.owner;
+    const owner = teams[0]!;
     const ids = teams.map((t) => t.id);
     // Students raise calls too; the brief asks for the mail to reach the owning staff member.
-    if (owner.role === 'STUDENT') {
-      await prisma.teamCall.updateMany({ where: { id: { in: ids } }, data: { digestSentAt: now } });
+    if (owner.owner_role === 'STUDENT') {
+      await exec(MARK_SQL, [now, ids]);
       continue;
     }
-    const rows: CsvTeam[] = teams.map((t) => ({
+    const csvTeams: CsvTeam[] = teams.map((t) => ({
       title: t.title,
-      kind: teamKindId(t.kind),
-      courseCode: t.course?.code ?? null,
-      ownerName: t.owner.name,
-      deadline: t.deadline.toISOString(),
-      members: t.members.map((m) => ({ name: m.user.name, studentId: m.user.universityId ?? '', role: m.role })),
+      kind: teamKindId(t.kind as TeamKind),
+      courseCode: t.course_code,
+      ownerName: t.owner_name,
+      deadline: new Date(t.deadline).toISOString(),
+      members: asMembers(t.members),
     }));
-    await sendMail({
-      to: owner.email,
-      subject: `Teams closed: ${teams.length === 1 ? teams[0]!.title : `${teams.length} calls`}`,
+    await send({
+      to: owner.owner_email,
+      subject: `Teams closed: ${teams.length === 1 ? owner.title : `${teams.length} calls`}`,
       text: [
         `${teams.length === 1 ? 'A team call' : `${teams.length} team calls`} you own passed its deadline.`,
         'The attached sheet lists the teams, member names, university IDs, group roles and titles.',
         '',
-        ...teams.map((t) => `- ${t.title} — ${t.members.length} member(s)`),
+        ...csvTeams.map((t) => `- ${t.title} — ${t.members.length} member(s)`),
       ].join('\n'),
-      attachments: [{ filename: 'teams.csv', contentType: 'text/csv;charset=utf-8', content: withBom(teamsToCsv(rows)) }],
+      attachments: [{ filename: 'teams.csv', contentType: 'text/csv;charset=utf-8', content: withBom(teamsToCsv(csvTeams)) }],
     });
-    await prisma.teamCall.updateMany({ where: { id: { in: ids } }, data: { digestSentAt: now } });
+    await exec(MARK_SQL, [now, ids]);
     sent += 1;
   }
   return sent;
@@ -66,10 +116,14 @@ export async function runDeadlineDigest(now = new Date()): Promise<number> {
 
 const HOUR_MS = 60 * 60 * 1000;
 
-/** Started by `src/index.ts` only: serverless (`api/index.ts`) has no long-lived process. */
-export function startDeadlineDigest(intervalMs = HOUR_MS) {
+/**
+ * The in-process runner, for `npm run dev` and any host that keeps a process alive. On Neon
+ * the hourly Function Trigger owns this job instead; both are safe to have, because
+ * `digestSentAt` makes a second run a no-op.
+ */
+export function startDeadlineDigest(exec: Exec, intervalMs = HOUR_MS) {
   const tick = () => {
-    runDeadlineDigest().catch((err) => console.error('[deadline-digest]', err));
+    runDeadlineDigest(exec).catch((err) => console.error('[deadline-digest]', err));
   };
   tick();
   const timer = setInterval(tick, intervalMs);

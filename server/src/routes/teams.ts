@@ -9,6 +9,7 @@ import {
 } from '../domain/teams.js';
 import { blocksApplication, checkEligibility } from '../domain/eligibility.js';
 import { teamsToCsv, withBom, type CsvTeam } from '../domain/teamsCsv.js';
+import * as storage from '../storage.js';
 
 /**
  * Team formation — docs/API-ADDITIONS.md §4.
@@ -74,13 +75,13 @@ function visibleApplications(team: TeamRow, viewer: User) {
   return team.applications.filter((a) => mine || a.applicantId === viewer.id);
 }
 
-function teamView(team: TeamRow, viewer: User) {
+async function teamView(team: TeamRow, viewer: User) {
   return {
     id: team.id,
     kind: teamKindId(team.kind),
     title: team.title,
     description: team.description,
-    pictureUrl: team.pictureUrl,
+    pictureUrl: await storage.pictureUrl(team.pictureUrl),
     sourceUrl: team.sourceUrl,
     teamSpec: team.teamSpec,
     minSize: team.minSize,
@@ -166,7 +167,7 @@ export const teamRoutes: FastifyPluginAsync = async (app) => {
       include,
       orderBy: [{ createdAt: 'desc' }],
     });
-    return { items: teams.map((t) => teamView(t, me)) };
+    return { items: await Promise.all(teams.map((t) => teamView(t, me))) };
   });
 
   app.post('/teams', authed, async (req, reply) => {
@@ -199,7 +200,7 @@ export const teamRoutes: FastifyPluginAsync = async (app) => {
       },
       include,
     });
-    return reply.status(201).send(teamView(created, me));
+    return reply.status(201).send(await teamView(created, me));
   });
 
   app.get<{ Params: { id: string } }>('/teams/:id', authed, async (req) => {
@@ -256,6 +257,7 @@ export const teamRoutes: FastifyPluginAsync = async (app) => {
       throw new AppError(403, 'FORBIDDEN', 'Only the owner can withdraw this call.');
     }
     await prisma.teamCall.delete({ where: { id: team.id } });
+    await storage.deleteImage(team.pictureUrl);
     return reply.status(204).send();
   });
 
@@ -305,7 +307,7 @@ export const teamRoutes: FastifyPluginAsync = async (app) => {
       create: { teamId: team.id, applicantId: me.id, pitch, state: 'PENDING' },
       update: { pitch, state: 'PENDING', decidedAt: null },
     });
-    return reply.status(201).send(teamView(await loadVisible(me, team.id), me));
+    return reply.status(201).send(await teamView(await loadVisible(me, team.id), me));
   });
 
   app.post<{ Params: { id: string } }>('/applications/:id/decision', authed, async (req) => {
@@ -344,7 +346,7 @@ export const teamRoutes: FastifyPluginAsync = async (app) => {
     return teamView(await loadVisible(me, application.teamId), me);
   });
 
-  /** As the avatar upload: a data URL on the row until there is object storage. */
+  /** As the avatar upload: the bucket when it is configured, a data URL when it is not. */
   app.post<{ Params: { id: string } }>('/teams/:id/picture', authed, async (req) => {
     const me = req.auth!.user;
     const team = await loadVisible(me, req.params.id);
@@ -360,16 +362,23 @@ export const teamRoutes: FastifyPluginAsync = async (app) => {
         throw new AppError(413, 'TOO_LARGE', 'That image is over 1 MB. Pick a smaller one.');
       });
       if (buf.byteLength > MAX_PICTURE_BYTES) throw new AppError(413, 'TOO_LARGE', 'That image is over 1 MB. Pick a smaller one.');
-      pictureUrl = `data:${file.mimetype};base64,${buf.toString('base64')}`;
+      pictureUrl = storage.enabled()
+        ? await storage.putImage(storage.newKey('teams', team.id, file.mimetype), new Uint8Array(buf), file.mimetype)
+        : `data:${file.mimetype};base64,${buf.toString('base64')}`;
     } else {
       const body = z.object({ dataUrl: z.string().min(1).max(MAX_PICTURE_BYTES * 2) }).strip().safeParse(req.body);
       if (!body.success || !/^data:image\/[a-zA-Z0-9.+-]+;base64,/.test(body.data.dataUrl)) {
         throw new AppError(400, 'VALIDATION_ERROR', 'Attach an image file, or send { dataUrl } with an image data URL.');
       }
       pictureUrl = body.data.dataUrl;
+      const decoded = storage.enabled() ? storage.decodeDataUrl(pictureUrl) : null;
+      if (decoded) {
+        pictureUrl = await storage.putImage(storage.newKey('teams', team.id, decoded.contentType), decoded.bytes, decoded.contentType);
+      }
     }
     await prisma.teamCall.update({ where: { id: team.id }, data: { pictureUrl } });
-    return { pictureUrl };
+    await storage.deleteImage(team.pictureUrl);
+    return { pictureUrl: await storage.pictureUrl(pictureUrl) };
   });
 
   /**

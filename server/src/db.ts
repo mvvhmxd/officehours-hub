@@ -1,3 +1,4 @@
+import './config.js'; // must run before the client reads DATABASE_URL
 import { PrismaClient } from '@prisma/client';
 
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };

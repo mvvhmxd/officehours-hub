@@ -5,7 +5,11 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
+  // Pooled (PgBouncer) for application traffic...
+  url       = env("DATABASE_URL")
+  // ...and direct for migrations, which need session state PgBouncer does not carry.
+  // Neon's `env pull` writes both; locally they can point at the same server.
+  directUrl = env("DATABASE_URL_UNPOOLED")
 }
 
 enum Role {

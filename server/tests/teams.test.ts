@@ -3,6 +3,7 @@ import type { FastifyInstance } from 'fastify';
 import { prisma } from '../src/db.js';
 import { api, login, makeApp, resetDb } from './helpers.js';
 import { runDeadlineDigest } from '../src/jobs/deadlineDigest.js';
+import { prismaExec } from '../src/jobs/prismaExec.js';
 import { clearOutbox, outbox } from '../src/mail.js';
 
 let app: FastifyInstance;
@@ -211,7 +212,7 @@ describe('the spreadsheet', () => {
     const team = await prisma.teamCall.findFirstOrThrow({ where: { kind: 'COURSE_PROJECT' } });
     await prisma.teamCall.update({ where: { id: team.id }, data: { deadline: new Date(Date.now() - 1000) } });
 
-    expect(await runDeadlineDigest()).toBe(1);
+    expect(await runDeadlineDigest(prismaExec)).toBe(1);
     const mail = outbox.at(-1)!;
     expect(mail.to).toBe('prof.nadia@demo.msa.test');
     expect(mail.attachments![0]!.filename).toBe('teams.csv');
@@ -219,7 +220,7 @@ describe('the spreadsheet', () => {
 
     // A second pass does not mail the same professor again.
     clearOutbox();
-    expect(await runDeadlineDigest()).toBe(0);
+    expect(await runDeadlineDigest(prismaExec)).toBe(0);
     expect(outbox).toHaveLength(0);
   });
 
@@ -229,7 +230,7 @@ describe('the spreadsheet', () => {
       where: { owner: { role: 'STUDENT' } },
       data: { deadline: new Date(Date.now() - 1000) },
     });
-    expect(await runDeadlineDigest()).toBe(0);
+    expect(await runDeadlineDigest(prismaExec)).toBe(0);
     expect(outbox).toHaveLength(0);
   });
 });

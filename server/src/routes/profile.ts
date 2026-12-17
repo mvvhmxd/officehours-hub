@@ -8,6 +8,7 @@ import {
   BACKGROUNDS, MAX_AGE, MAX_LEVEL, MAX_MOTIVATION_WORDS, MIN_AGE,
   countWords, fromBackground, fromKind, fromState, toBackground,
 } from '../domain/identity.js';
+import * as storage from '../storage.js';
 
 /**
  * Identity and portfolio — docs/API-ADDITIONS.md §1 and §2.
@@ -77,13 +78,13 @@ interface ProfileParts {
   achievements: (Achievement & { verifier?: { name: string } | null })[];
 }
 
-export function profileView(parts: ProfileParts, opts: { includeAge: boolean }) {
+export async function profileView(parts: ProfileParts, opts: { includeAge: boolean }) {
   const p = parts.profile;
   return {
     userId: parts.userId,
     identity: {
       displayName: p?.displayName ?? '',
-      avatarUrl: p?.avatarUrl ?? null,
+      avatarUrl: await storage.pictureUrl(p?.avatarUrl ?? null),
       ...(opts.includeAge ? { age: p?.age ?? null } : {}),
       faculty: p?.faculty ?? '',
       department: p?.department ?? '',
@@ -134,6 +135,18 @@ export async function loadProfile(userId: string, role: Role) {
   return { userId, profile, achievements, ...codes };
 }
 
+/**
+ * `PUT /me/profile` may carry a picture inline, because the client's form does. Upload it
+ * and keep the key; with storage off, keep what was sent.
+ */
+async function storeAvatar(userId: string, sent: string | null): Promise<string | null> {
+  if (!sent) return null;
+  if (!storage.enabled() || storage.isKey(sent)) return sent;
+  const decoded = storage.decodeDataUrl(sent);
+  if (!decoded) return sent;
+  return storage.putImage(storage.newKey('avatars', userId, decoded.contentType), decoded.bytes, decoded.contentType);
+}
+
 export const profileRoutes: FastifyPluginAsync = async (app) => {
   const authed = { preHandler: requireUser };
 
@@ -151,7 +164,8 @@ export const profileRoutes: FastifyPluginAsync = async (app) => {
       throw new AppError(400, 'VALIDATION_ERROR', 'Please check the highlighted fields.', fields);
     }
     const { identity, student, staff } = parsed.data;
-    const avatarUrl = identity.avatarDataUrl !== undefined ? identity.avatarDataUrl : identity.avatarUrl;
+    const sent = identity.avatarDataUrl !== undefined ? identity.avatarDataUrl : identity.avatarUrl;
+    const avatarUrl = await storeAvatar(me.id, sent);
     const data = {
       displayName: identity.displayName,
       avatarUrl,
@@ -176,14 +190,14 @@ export const profileRoutes: FastifyPluginAsync = async (app) => {
   });
 
   /**
-   * The picture. The client sends a 320px square JPEG; it is kept as a data URL on the
-   * profile row rather than on disk, because the deployed server is serverless and has no
-   * writable filesystem between requests. Swapping in object storage changes this handler
-   * and nothing else: the response is a URL either way.
+   * The picture. The client sends a 320px square JPEG. With Neon Object Storage configured
+   * the bytes go into the bucket and the row keeps the key; without it, the row keeps the
+   * data URL, as it did before. Either way the response is a URL.
    */
   app.post('/me/avatar', authed, async (req) => {
     const me = req.auth!.user;
     let dataUrl: string | null = null;
+    let uploaded: string | null = null;
 
     if (req.isMultipart?.()) {
       const file = await req.file({ limits: { fileSize: MAX_AVATAR_BYTES } });
@@ -197,7 +211,11 @@ export const profileRoutes: FastifyPluginAsync = async (app) => {
       if (buf.byteLength > MAX_AVATAR_BYTES) {
         throw new AppError(413, 'TOO_LARGE', 'That image is over 1 MB after cropping. Pick a smaller one.');
       }
-      dataUrl = `data:${file.mimetype};base64,${buf.toString('base64')}`;
+      if (storage.enabled()) {
+        uploaded = await storage.putImage(storage.newKey('avatars', me.id, file.mimetype), new Uint8Array(buf), file.mimetype);
+      } else {
+        dataUrl = `data:${file.mimetype};base64,${buf.toString('base64')}`;
+      }
     } else {
       const body = z.object({ dataUrl: z.string().min(1).max(MAX_AVATAR_BYTES * 2) }).strip().safeParse(req.body);
       if (!body.success) throw new AppError(400, 'VALIDATION_ERROR', 'Attach an image file, or send { dataUrl }.');
@@ -205,18 +223,30 @@ export const profileRoutes: FastifyPluginAsync = async (app) => {
         throw new AppError(400, 'VALIDATION_ERROR', 'That is not an image data URL.');
       }
       dataUrl = body.data.dataUrl;
+      const decoded = storage.enabled() ? storage.decodeDataUrl(dataUrl) : null;
+      if (decoded) {
+        uploaded = await storage.putImage(storage.newKey('avatars', me.id, decoded.contentType), decoded.bytes, decoded.contentType);
+        dataUrl = null;
+      }
     }
 
+    const previous = await prisma.profile.findUnique({ where: { userId: me.id }, select: { avatarUrl: true } });
+    const stored = uploaded ?? dataUrl;
     await prisma.profile.upsert({
       where: { userId: me.id },
-      create: { userId: me.id, avatarUrl: dataUrl },
-      update: { avatarUrl: dataUrl },
+      create: { userId: me.id, avatarUrl: stored },
+      update: { avatarUrl: stored },
     });
-    return { avatarUrl: dataUrl };
+    // The old object is only dropped once the row points somewhere else.
+    await storage.deleteImage(previous?.avatarUrl ?? null);
+    return { avatarUrl: await storage.pictureUrl(stored) };
   });
 
   app.delete('/me/avatar', authed, async (req, reply) => {
-    await prisma.profile.updateMany({ where: { userId: req.auth!.user.id }, data: { avatarUrl: null } });
+    const me = req.auth!.user;
+    const previous = await prisma.profile.findUnique({ where: { userId: me.id }, select: { avatarUrl: true } });
+    await prisma.profile.updateMany({ where: { userId: me.id }, data: { avatarUrl: null } });
+    await storage.deleteImage(previous?.avatarUrl ?? null);
     return reply.status(204).send();
   });
 };

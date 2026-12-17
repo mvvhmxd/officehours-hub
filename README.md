@@ -10,12 +10,24 @@ presentation. Everything else needed to run the whole app is here.
 
 ## Run
 
+Against your own Postgres:
+
 ```bash
-cp .env.example .env    # set DATABASE_URL and TEST_DATABASE_URL
+cp .env.example .env    # set DATABASE_URL, DATABASE_URL_UNPOOLED and TEST_DATABASE_URL
 npm install
 npm run db:migrate      # apply migrations
 npm run db:seed         # synthetic demo data
 npm run dev             # server on :3001 and Vite on :5173
+```
+
+Against Neon, where this backend is deployed (see [Neon](#neon)):
+
+```bash
+npm install
+neon link               # links the project and pulls the branch's env into .env.local
+npm run db:migrate:deploy
+npm run db:seed
+npm run dev
 ```
 
 ```bash
@@ -130,18 +142,75 @@ label is derived from the user agent, and which browser is *current* is decided 
   end against it; what is missing is a transport, not a feature.
 - **`minPreviousProjectMark` still cannot be evaluated** — there are no course marks in the
   data model. The rule reports *unknown* and never blocks. Add marks or drop the rule.
-- **Avatars and team pictures are data URLs on the row**, capped at 1 MB, because the
-  deployed server is serverless and has no writable filesystem. Both handlers return a URL,
-  so object storage is a change to two handlers.
+- ~~Avatars and team pictures are data URLs on the row~~ — **done**: they go to a private
+  Neon Object Storage bucket, the row keeps the key, and the API signs a one-hour URL on
+  read. Without storage credentials the data-URL fallback still applies, so a clean clone
+  and CI keep working.
 
 ### Tested
+
+Proven against the deployed Neon project: all three migrations applied, the seed loaded, and
+— through the running API — sign-in, the profile with its derived course codes, the
+verification queue, the team CSV export, and the picture lifecycle (upload to the bucket,
+signed read, anonymous read refused with 403, delete removing the object). The Function was
+invoked for real: it mailed one closed call and then reported `mailed: 0` on a second run.
 
 New in `server/tests/`: `eligibility`, `credentials`, `teamsCsv`, `identityRules` (pure
 rules), and `profile`, `portfolio`, `devices`, `teams`, `signup` (the endpoints, each of the
 four rules above, and the deadline mail). The 22 pure tests pass. **The database-backed
 tests have not been run on this branch**: no `TEST_DATABASE_URL` was reachable on the
-machine it was assembled on. `npm test` with a Postgres URL runs all of them, old and new.
-`npm run typecheck` is clean across server and client.
+machine it was assembled on, and the run against Neon was stopped before it finished.
+`npm test` with `TEST_DATABASE_URL` pointing at a database of its own (on Neon: a branch)
+runs all of them, old and new. `npm run typecheck` and `npm run build` are clean.
+
+## Neon
+
+The backend runs on [Neon](https://neon.com): Lakebase Postgres, Object Storage for
+pictures, and one Function for the deadline spreadsheet. `neon.ts` is the declaration of
+all of it and `neon deploy` applies it. Nothing in the app is Neon-specific beyond
+`server/src/storage.ts` and `server/functions/`; the same code runs against any Postgres.
+
+| Service | Used for | Where |
+|---|---|---|
+| **Postgres** | every row the hub has | `server/prisma/`, pooled `DATABASE_URL` for queries, `DATABASE_URL_UNPOOLED` for `prisma migrate` |
+| **Object Storage** | profile and team pictures, in a private `pictures` bucket | `server/src/storage.ts` — the row keeps the object key, the API signs a one-hour URL on read |
+| **Functions + a trigger** | the deadline spreadsheet, hourly | `server/functions/digest.ts`, declared with its cron in `neon.ts` |
+
+```bash
+neon link                      # pull the branch's env into .env.local
+npm run db:migrate:deploy      # prisma migrate deploy, over the direct URL
+npm run db:seed
+npm run neon:deploy            # apply neon.ts: the function, its trigger and the bucket
+neon logs query --branch production --source function --since 1h
+```
+
+**The deadline job runs in two places and that is deliberate.** `npm run dev` keeps the
+hourly in-process runner (`startDeadlineDigest`), which no serverless host can offer; on
+Neon the Function Trigger POSTs to `digest` every hour instead. `TeamCall.digestSentAt` is
+written in the same pass as the mail, so whichever runs first, a professor is mailed once.
+Both call the same `src/jobs/deadlineDigest.ts` — one SQL statement, one CSV builder, two
+drivers (Prisma in the API, `pg` in the Function).
+
+The Function's URL is public, so it authenticates every caller: Neon's own trigger delivery
+(verified with `parseTriggerDelivery`, which the Functions proxy makes forgery-proof by
+stripping client `x-neon-*` headers), or a human holding `DIGEST_SECRET`. Anything else gets
+401 or 403.
+
+### Declared but not wired
+
+`neon.ts` also enables **Auth**, the **AI Gateway** and **Realtime**, because the setup asked
+for them. None is wired into the app, and each for a reason rather than for lack of time:
+
+- **Auth** (Managed Better Auth) would replace sessions this hub already owns — cookie,
+  CSRF, bcrypt, lockout, trusted devices, and a sign-up flow with its own rules and tests.
+  Swapping identity providers is a product decision with a migration behind it.
+- **AI Gateway** — the hub has nothing to ask a model. Allocation, eligibility and the
+  matchmaker are all deterministic rules, and that is the point of them.
+- **Realtime** — nothing on screen has to change without a reload. The staff bookings table
+  is the only candidate, and it is read once per visit.
+
+Each is reachable (the JWKS endpoint answers, the gateway lists models), so wiring any of
+them later is application work, not setup.
 
 ## Talking to an API
 
@@ -194,9 +263,13 @@ server/
     routes/              slots, slotsAdmin, requests, allocate, bookings, courses, me,
                          matchmaker, profile, achievements, devices, teams
     mail.ts              the mailer seam (no transport yet)
+    storage.ts           Neon Object Storage: keys in, signed URLs out
+  functions/
+    digest.ts            the deadline spreadsheet, as a Neon Function
   tests/                 the suite, one file per surface
 
 api/index.ts             the same app as one serverless function (Vercel)
+neon.ts                  Neon services as code: Postgres, bucket, function, trigger
 ```
 
 ## Keeping in sync with `main`

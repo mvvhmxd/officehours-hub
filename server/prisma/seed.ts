@@ -1,4 +1,4 @@
-import 'dotenv/config';
+import '../src/config.js'; // loads the repo-root .env / .env.local
 import { pathToFileURL } from 'node:url';
 import { PrismaClient, type Prisma, type Priority, type Role } from '@prisma/client';
 import bcrypt from 'bcryptjs';
