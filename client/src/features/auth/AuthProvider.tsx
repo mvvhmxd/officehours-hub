@@ -2,6 +2,8 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useReducer,
 import { setCsrfToken } from '../../api/client';
 import { fetchSession, loginRequest, logoutRequest } from './api';
 import { authReducer, initialAuthState, type AuthAction, type AuthState } from './state';
+import { previewUser } from './devPreview';
+import { installPreviewApi } from './devPreviewApi';
 
 export type { User } from './state';
 
@@ -18,6 +20,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(authReducer, initialAuthState);
 
   useEffect(() => {
+    // DEV-ONLY: ?preview=student|ta|professor shows the design without a backend.
+    const preview = previewUser();
+    if (preview) {
+      installPreviewApi();
+      setCsrfToken('preview');
+      dispatch({ type: 'session/restored', user: preview });
+      return;
+    }
+
     fetchSession()
       .then((r) => { setCsrfToken(r.csrfToken); dispatch({ type: 'session/restored', user: r.user }); })
       .catch(() => dispatch({ type: 'session/ended' }));

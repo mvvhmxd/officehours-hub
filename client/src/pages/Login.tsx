@@ -1,16 +1,24 @@
-import { useEffect, useReducer, type FormEvent } from 'react';
+import { useEffect, useReducer, useRef, type FormEvent } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { ApiError } from '../api/client';
+import { BrandMark } from '../components/BrandMark';
 import { useAuth } from '../features/auth/AuthProvider';
 import { homePath } from '../features/auth/selectors';
 import { initialLoginState, loginClientErrors, loginReducer, type LoginField } from '../features/auth/loginState';
 
-const DEMO = ['s.ali@demo.msa.test (student, group rep.)', 's.mona@demo.msa.test (student)', 'ta.hana@demo.msa.test (TA)', 'prof.nadia@demo.msa.test (professor)'];
+const DEMO_PASSWORD = 'Demo!2026';
+const DEMO = [
+  { email: 's.ali@demo.msa.test', role: 'Student, group rep.' },
+  { email: 's.mona@demo.msa.test', role: 'Student' },
+  { email: 'ta.hana@demo.msa.test', role: 'TA' },
+  { email: 'prof.nadia@demo.msa.test', role: 'Professor' },
+];
 
 export default function Login() {
   const { state, login } = useAuth();
   const navigate = useNavigate();
   const [form, dispatch] = useReducer(loginReducer, initialLoginState);
+  const submitRef = useRef<HTMLButtonElement>(null);
   const { fieldErrors } = form;
 
   useEffect(() => { document.title = 'Sign in · OfficeHours Hub'; }, []);
@@ -21,6 +29,14 @@ export default function Login() {
   }, [form.error, fieldErrors.email, fieldErrors.password]);
 
   if (state.status === 'authenticated') return <Navigate to={homePath(state.user)} replace />;
+
+  /** Fill both fields from a demo account and put the cursor on the button, so the
+   *  next thing to do is the only thing left to do. */
+  function useDemo(email: string) {
+    dispatch({ type: 'emailChanged', value: email });
+    dispatch({ type: 'passwordChanged', value: DEMO_PASSWORD });
+    submitRef.current?.focus();
+  }
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -42,7 +58,10 @@ export default function Login() {
     <div className="login-page">
       <a className="skip-link" href="#main">Skip to main content</a>
       <main id="main" className="container login-box">
-        <div className="login-brand"><span className="brand-mark brand-mark-dark" aria-hidden="true" /> <span className="login-brand-name">OfficeHours Hub</span></div>
+        <div className="login-brand">
+          <BrandMark size={44} signing />
+          <span className="login-brand-name">OfficeHours Hub</span>
+        </div>
         <div className="card stack">
           <h1>Sign in</h1>
           <form onSubmit={onSubmit} noValidate className="stack">
@@ -65,7 +84,7 @@ export default function Login() {
             <div aria-live="assertive">
               {form.error && <p className="alert" role="alert" id="login-error" style={{ margin: 0 }}>{form.error}</p>}
             </div>
-            <button type="submit" className="btn btn-primary btn-block" disabled={form.busy}>{form.busy ? 'Signing in…' : 'Sign in'}</button>
+            <button ref={submitRef} type="submit" className="btn btn-primary btn-block" disabled={form.busy}>{form.busy ? 'Signing in…' : 'Sign in'}</button>
             <p className="text-sm" style={{ margin: 0 }}>
               First time here? <Link to="/signup">Create your account</Link> with your university email.
             </p>
@@ -73,8 +92,19 @@ export default function Login() {
         </div>
         <section className="card card-inset stack-sm" aria-labelledby="demo-h">
           <h2 id="demo-h" className="card-title">Demo accounts</h2>
-          <p className="text-sm text-muted" style={{ margin: 0 }}>Course demo data only. Password for all: <code className="num">Demo!2026</code></p>
-          <ul className="demo-list">{DEMO.map((d) => <li key={d}>{d}</li>)}</ul>
+          <p className="text-sm text-muted" style={{ margin: 0 }}>
+            Course demo data only. Pick one to fill the form. Password for all: <code className="num">{DEMO_PASSWORD}</code>
+          </p>
+          <ul className="demo-list">
+            {DEMO.map((d) => (
+              <li key={d.email}>
+                <button type="button" className="demo-pick" onClick={() => useDemo(d.email)}>
+                  <span className="demo-email num">{d.email}</span>
+                  <span className="demo-role">{d.role}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
         </section>
       </main>
     </div>

@@ -42,6 +42,17 @@ alone to carry meaning.
 - `.num` sets tabular figures; every figure that is compared down a column uses it.
 - Prose measure is capped at 68ch (`.prose`).
 
+## The mark
+
+An exercise-book page, its margin rule, and a name signed across it — the product in one
+shape: the book is the authority, and you are in it because you signed. Drawn with the
+same pen as the icons, but it carries four tones rather than one `currentColor`, so the
+page recedes and the signature is the ballpoint.
+
+Detail is earned by size, not spent at every size: below 32px the ruled lines are dropped
+and the signature thickens, because at 24px all four marks collapse into one grey smudge.
+`src/components/BrandMark.tsx`.
+
 ## Icons
 
 `src/components/Icon.tsx`. One pen draws all 48: a 24px box, **1.75 stroke**, round caps
@@ -70,8 +81,8 @@ More space above a heading than below it. One light source, top-left: `--shadow-
 
 ## Motion
 
-One authored moment: **the countersignature.** A verified seal is drawn in ink
-(`@keyframes ink-sign`, 620ms, `cubic-bezier(.16,1,.3,1)`), not switched on. Everything else
+One authored moment: **the countersignature.** It is spent twice, both times on arrival: the mark signs itself on the sign-in page, and a verified seal is drawn when a claim is countersigned.
+`@keyframes ink-sign`, 620ms, `cubic-bezier(.16,1,.3,1)`), not switched on. Everything else
 is feedback (140–180ms) or continuity (240–320ms). Nothing animates layout, nothing loops,
 nothing runs offscreen.
 

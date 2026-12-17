@@ -48,11 +48,53 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 }
 
 /* ---------- login ---------- */
-.login-page { min-height: 100vh; display: grid; align-items: start; padding: var(--s-6) 0; }
+/* The sign-in screen IS a page of the book: ruled, with a margin nobody writes in.
+   Centred, because a form hard against the top of an empty field reads as fallen. */
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  align-items: center;
+  padding: var(--s-7) 0;
+  background-image:
+    linear-gradient(var(--margin-red), var(--margin-red)),
+    repeating-linear-gradient(transparent 0 1.75rem, var(--rule-blue) 1.75rem calc(1.75rem + 1px));
+  background-size: 1px 100%, 100% 100%;
+  background-position: calc(50% - 15.25rem) 0, 0 0;
+  background-repeat: no-repeat, repeat;
+}
+@media (max-width: 34rem) {
+  /* Narrow: the margin rule would run through the card, so the page keeps only its rules. */
+  .login-page {
+    background-image: repeating-linear-gradient(transparent 0 1.75rem, var(--rule-blue) 1.75rem calc(1.75rem + 1px));
+    background-size: 100% 100%;
+    background-position: 0 0;
+  }
+}
 .login-box { max-width: 28rem; display: flex; flex-direction: column; gap: var(--s-4); }
 .login-brand { display: flex; align-items: center; gap: var(--s-2); font-family: var(--font-display); font-weight: 600; font-size: var(--fs-xl); }
-.brand-mark-dark { border-color: var(--ink-inverse); background: repeating-linear-gradient(transparent 0 4px, var(--accent) 4px 5px); }
-.demo-list { margin: 0; padding-left: 1.1rem; font-size: var(--fs-sm); overflow-wrap: anywhere; }
+.demo-list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-1); }
+/* The page rules run behind everything; a rule through the wordmark reads as a deletion.
+   The lockup carries the paper with it, so the rule stops at the name and resumes after. */
+.login-brand { align-items: center; align-self: start; background: var(--paper); padding-inline: var(--s-2); margin-inline: calc(var(--s-2) * -1); width: fit-content; }
+.demo-pick {
+  display: flex; align-items: baseline; justify-content: space-between;
+  flex-wrap: wrap; gap: 0 var(--s-3);
+  width: 100%; min-height: var(--touch);
+  padding: var(--s-2) var(--s-3);
+  text-align: left; cursor: pointer;
+  background: var(--paper); color: var(--ink);
+  border: 1px solid var(--border-control); border-radius: var(--r-sm);
+  font: inherit; font-size: var(--fs-sm);
+  transition: background 150ms ease, border-color 150ms ease;
+}
+.demo-pick:hover { background: #fff; border-color: var(--accent); }
+.demo-pick:active { background: var(--accent-wash); }
+.demo-email { white-space: nowrap; }
+.demo-role { color: var(--ink-muted); white-space: nowrap; font-size: var(--fs-sm); }
+
+/* The mark signs itself once, on arrival. The page and its rules are already drawn;
+   only the name is written, because that is the part you are here to add. */
+.brand-svg.is-signing .brand-sign { animation: ink-sign var(--dur-sign) var(--ease-out) 160ms both; }
 
 /* ---------- find ---------- */
 .results-layout { display: grid; gap: var(--s-4); }
@@ -461,5 +503,6 @@ h2 > .icon:first-child, h3 > .icon:first-child { color: var(--ink-muted); }
    meaning stays. */
 @media (prefers-reduced-motion: reduce) {
   .board > li, .ach-list > li, .top3-row, .device-row, .tag, .alert,
-  .dialog[open], .tour-art .plate, .icon.is-drawn path { animation: none !important; }
+  .dialog[open], .tour-art .plate, .icon.is-drawn path,
+  .brand-svg.is-signing .brand-sign { animation: none !important; }
 }

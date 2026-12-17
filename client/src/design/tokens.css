@@ -142,7 +142,6 @@ hr { border: 0; border-top: 1px solid var(--hairline); margin: var(--s-5) 0; }
 }
 .topbar a { color: var(--on-inverse); }
 .brand { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-lg); text-decoration: none; display: inline-flex; align-items: center; gap: var(--s-2); min-height: var(--touch); }
-.brand-mark { width: 1.5rem; height: 1.5rem; border: 2px solid var(--on-inverse); border-radius: var(--r-sm); background: repeating-linear-gradient(transparent 0 4px, rgba(252,252,253,.55) 4px 5px); }
 .topbar-nav { display: flex; gap: var(--s-1); margin-left: auto; overflow-x: auto; }
 .topbar-nav a, .sidebar a {
   display: inline-flex; align-items: center; min-height: var(--touch); padding: 0 var(--s-3);

@@ -6,6 +6,7 @@ import { useProfile } from '../features/local/store';
 import { roleLabel } from '../lib/format';
 import { Avatar } from './Avatar';
 import { Icon } from './Icon';
+import { BrandMark } from './BrandMark';
 import { Tour } from '../features/tour/Tour';
 
 export function AppShell() {
@@ -45,7 +46,7 @@ export function AppShell() {
     <div className="app-shell">
       <a className="skip-link" href="#main" onClick={(e) => { e.preventDefault(); const m = document.getElementById('main'); m?.focus(); m?.scrollIntoView(); }}>Skip to main content</a>
       <header className="topbar">
-        <NavLink className="brand" to={isStaff(user) ? '/staff/slots' : '/find'}><span className="brand-mark" aria-hidden="true" />OfficeHours Hub</NavLink>
+        <NavLink className="brand" to={isStaff(user) ? '/staff/slots' : '/find'}><BrandMark size={24} dark />OfficeHours Hub</NavLink>
         <nav className="topbar-nav" aria-label="Main">
           {navLinks(user).map((l) => (
             <NavLink key={l.to} to={l.to}>

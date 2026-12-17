@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Icon } from '../components/Icon';
+import { BrandMark } from '../components/BrandMark';
 import { LocalNote } from '../components/LocalNote';
 import { IdentityForm, identityIsValid } from '../features/profile/IdentityForm';
 import { StaffPortfolioForm, StudentPortfolioForm, staffPortfolioIsValid, studentPortfolioIsValid } from '../features/profile/PortfolioForm';
@@ -100,7 +101,7 @@ export default function Signup() {
       {/* .login-page zeroes its inline padding, so the gutter has to come from a
           nested .container — the same nesting the sign-in page uses. */}
       <main id="main" className="container signup-box stack stack-lg">
-        <p className="login-brand"><span className="brand-mark brand-mark-dark" aria-hidden="true" />OfficeHours Hub</p>
+        <p className="login-brand"><BrandMark size={28} />OfficeHours Hub</p>
 
         {step !== 'done' && (
           <ol className="stepper" aria-label={`Step ${stepIndex + 1} of ${STEPS.length}`}>
