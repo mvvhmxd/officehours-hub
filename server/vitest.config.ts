@@ -12,7 +12,9 @@ export default defineConfig({
     include: ['tests/**/*.test.ts'],
     fileParallelism: false,
     globalSetup: ['tests/globalSetup.ts'],
-    env: { DATABASE_URL: url, NODE_ENV: 'test', MAIL_TRANSPORT: 'silent' },
+    // DATABASE_URL_UNPOOLED too: anything the tests run through Prisma's migrate engine
+    // reads it, and it must never be the deployed database.
+    env: { DATABASE_URL: url, DATABASE_URL_UNPOOLED: url, NODE_ENV: 'test', MAIL_TRANSPORT: 'silent' },
     testTimeout: 20000,
     hookTimeout: 30000,
   },

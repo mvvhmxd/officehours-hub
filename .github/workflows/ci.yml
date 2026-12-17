@@ -15,6 +15,10 @@ jobs:
           --health-cmd "pg_isready -U ohh" --health-interval 5s --health-timeout 5s --health-retries 10
     env:
       DATABASE_URL: postgresql://ohh:ohh@localhost:5432/officehours_test
+      # `directUrl` in schema.prisma requires this. On Neon it is the unpooled endpoint,
+      # because migrations cannot run through PgBouncer; here there is no pooler, so it is
+      # the same server.
+      DATABASE_URL_UNPOOLED: postgresql://ohh:ohh@localhost:5432/officehours_test
       TEST_DATABASE_URL: postgresql://ohh:ohh@localhost:5432/officehours_test
       SESSION_SECRET: ci-secret
       NODE_ENV: test
