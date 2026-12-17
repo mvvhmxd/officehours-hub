@@ -63,3 +63,50 @@ structure", "add for each a profile". seed: none (pinned)
   endpoint exists for backgrounds.
 - Spreadsheet export after the team deadline is server work; the client offers CSV of what
   it holds locally and says so.
+
+---
+
+# Surfaces: Landing (`/`, signed out) and Home (`/`, signed in)
+
+Scope: two new surfaces inside the established world. No new colours, faces or radii.
+Modes: Landing is **Persuade**; Home is **Operate**.
+Audience: students and staff first, then an examiner assessing the project.
+Constraints: no backend for teams; `/api/requests/mine` supplies assigned slots.
+
+## Direction contract
+
+**THESIS** — The landing is the inside cover of the book: it shows the mechanism working
+instead of claiming the product is good. It refuses the SaaS hero — gradient wash, three
+same-size feature cards, logo wall — because this product's whole argument is that a
+written reason and a shown calculation beat a first-come scramble, and that argument can
+only be made by showing the calculation.
+
+**OWN-WORLD** — Inherited whole: paper `#fbfaf4` under grain, ballpoint `#1e40af` as the
+strong hue, rule-blue and margin-red, Fraunces for anything named and Host Grotesk for
+anything operated, one-pen icons, pen-and-ink plates where tone is hatching and colour is
+a translucent wash.
+
+**STORY** — A student understands that a slot is won by writing a real reason, believes
+the allocation is fair because the arithmetic is printed on the page rather than asserted,
+and creates an account. Staff see that publishing hours costs them one form. An examiner
+reads the rules the system enforces and the contract it is built against.
+
+**FIRST VIEWPORT (Landing)** — Left: the claim in Fraunces at 3.4rem, one sentence of what
+this is, then the two actions, Create your account solid and Sign in ghost. Right: a live
+score plate — a real request, its written reason, and the three lines of arithmetic that
+allocated it, totalled. The mechanism is on screen before any scrolling.
+
+**FIRST VIEWPORT (Home)** — Centred: the avatar at 104px, the name in Fraunces under it,
+course and level beneath that, on the ruled band. Then two stacked bands, each full width:
+**Assigned slots** above, **Projects and hackathons** below. Each band scrolls horizontally
+and advances itself when its items overrun the box, with a pause control in the band
+header — stopped by hover, by focus, by that button, and by `prefers-reduced-motion`.
+
+**FORM** — Home: `seed: none (pinned)` by the author's words — "the home page after log in
+must have the student name and pic in middel then dashbord divided horizontally up is the
+current assinged slots and down is enrolled project/hacathon with small detailes the
+dashdord must be moving to show all items if it exeed the box size". Landing:
+`seed: none (unavailable)` — concept-seed is not in this install, so the structure is
+derived rather than dealt.
+
+**FINISH** — "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"

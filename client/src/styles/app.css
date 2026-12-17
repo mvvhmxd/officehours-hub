@@ -506,3 +506,154 @@ h2 > .icon:first-child, h3 > .icon:first-child { color: var(--ink-muted); }
   .dialog[open], .tour-art .plate, .icon.is-drawn path,
   .brand-svg.is-signing .brand-sign { animation: none !important; }
 }
+
+/* =========================================================================
+   Home — who you are, then what is waiting
+   ========================================================================= */
+.home { padding-top: var(--s-5); }
+
+/* The identity block is centred because the brief puts it in the middle, and because
+   a dashboard that opens with your own name reads as yours rather than as a report. */
+.home-id { position: relative; display: grid; justify-items: center; text-align: center; gap: var(--s-2); padding: 0 var(--s-4) var(--s-5); }
+.home-id-band {
+  position: absolute; inset: 0 0 auto; height: 6.5rem; z-index: 0;
+  border-bottom: 1px solid var(--hairline); border-radius: var(--r-lg) var(--r-lg) 0 0;
+}
+.home-id > :not(.home-id-band) { position: relative; z-index: 1; }
+/* The halo has to be round, or the paper gap renders as a square patch behind a
+   circular mark. */
+.home-id .avatar { border-radius: 50%; box-shadow: 0 0 0 6px var(--paper); margin-top: 2.25rem; }
+.home-name { font-family: var(--font-display); font-size: var(--fs-3xl); line-height: 1.1; margin: var(--s-2) 0 0; }
+.home-sub { margin: 0; color: var(--ink-2); font-size: var(--fs-sm); }
+
+/* ---- the bands ---- */
+/* contain: paint stops the rail's scrollable area propagating to the document. Without
+   it the whole page scrolled 383px sideways on a phone into empty space — nothing was
+   out there to see, which is exactly what made it hard to find. An ancestor `overflow`
+   does not fix this: the rail's box already fits, so there is nothing for it to clip. */
+.band { display: grid; gap: var(--s-3); min-width: 0; contain: paint; }
+.band-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); flex-wrap: wrap; }
+.band-title { display: flex; align-items: center; gap: var(--s-2); margin: 0; font-size: var(--fs-lg); }
+.band-count {
+  display: inline-grid; place-items: center; min-width: 1.6rem; height: 1.6rem; padding: 0 var(--s-1);
+  background: var(--paper-3); color: var(--ink-2); border-radius: var(--r-pill); font-size: var(--fs-sm); font-weight: 600;
+}
+.band-controls { display: flex; align-items: center; gap: var(--s-1); }
+.band-btn {
+  display: inline-flex; align-items: center; gap: var(--s-1);
+  min-height: 2.25rem; min-width: 2.25rem; justify-content: center; padding: 0 var(--s-2);
+  background: transparent; color: var(--ink-2); font: inherit; font-size: var(--fs-sm);
+  border: 1px solid var(--border-control); border-radius: var(--r-sm); cursor: pointer;
+  transition: background 150ms ease, color 150ms ease;
+}
+.band-btn:hover:not(:disabled) { background: var(--paper-2); color: var(--ink); }
+.band-btn:disabled { opacity: .45; cursor: default; }
+.band-step { padding: 0; }
+
+/* The rail scrolls; the fades say so without adding a widget to the page. */
+.band-rail {
+  /* A scroll container must be told it may be narrower than what it scrolls: without
+     both of these a column grid reports its content width to the page and the whole
+     document scrolls sideways on a phone. */
+  min-width: 0; max-width: 100%;
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(14rem, 14rem);
+  gap: var(--s-4); overflow-x: auto; scroll-snap-type: x mandatory;
+  padding: var(--s-1) var(--s-1) var(--s-3);
+  scrollbar-width: thin; scrollbar-color: var(--paper-3) transparent;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 2.5rem, #000 calc(100% - 3rem), transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 2.5rem, #000 calc(100% - 3rem), transparent 100%);
+}
+.band-rail.at-start { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 3rem), transparent 100%); mask-image: linear-gradient(90deg, #000 calc(100% - 3rem), transparent 100%); }
+.band-rail.at-end { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 2rem); mask-image: linear-gradient(90deg, transparent 0, #000 2rem); }
+.band-rail.at-start.at-end { -webkit-mask-image: none; mask-image: none; }
+
+.band-card {
+  scroll-snap-align: start; min-width: 0;
+  display: grid; align-content: start; gap: var(--s-2);
+  padding: var(--s-4); min-height: 11rem;
+  background: #fff; border: 1px solid var(--hairline); border-radius: var(--r-md); box-shadow: var(--shadow-1);
+}
+.band-card-when { margin: 0; font-size: var(--fs-sm); color: var(--ink-muted); }
+.band-card-title { margin: 0; font-family: var(--font-display); font-size: var(--fs-lg); line-height: 1.15; }
+.band-card-meta { margin: 0; font-size: var(--fs-sm); color: var(--ink-2); }
+.band-card-marks { display: flex; flex-wrap: wrap; gap: var(--s-1); }
+.band-card-link { margin-top: auto; display: inline-flex; align-items: center; min-height: 1.75rem; gap: var(--s-1); align-self: start; font-size: var(--fs-sm); }
+.band-empty {
+  padding: var(--s-5); border: 1px dashed var(--border-control); border-radius: var(--r-md);
+  color: var(--ink-2); background: var(--paper-2);
+}
+.band-empty p { margin: 0; }
+
+/* =========================================================================
+   Landing — the inside cover: show the mechanism, do not claim it
+   ========================================================================= */
+.landing { min-height: 100vh; display: flex; flex-direction: column; }
+
+.landing-head { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--hairline); }
+.landing-head-in { max-width: var(--container); margin-inline: auto; padding: var(--s-3) var(--gutter); display: flex; align-items: center; gap: var(--s-5); }
+.landing-brand { display: inline-flex; align-items: center; gap: var(--s-2); font-family: var(--font-display); font-weight: 600; font-size: var(--fs-lg); color: var(--ink); text-decoration: none; }
+.landing-nav { display: none; gap: var(--s-4); margin-right: auto; }
+.landing-nav a { color: var(--ink-2); text-decoration: none; font-size: var(--fs-sm); padding: var(--s-1) 0; border-bottom: 2px solid transparent; }
+.landing-nav a:hover { color: var(--ink); border-bottom-color: var(--accent); }
+.landing-head-actions { display: flex; align-items: center; gap: var(--s-2); margin-left: auto; }
+@media (min-width: 56rem) { .landing-nav { display: flex; } .landing-head-actions { margin-left: 0; } }
+
+.landing main > section { max-width: var(--container); margin-inline: auto; padding: var(--s-7) var(--gutter); }
+.landing-h2 { font-family: var(--font-display); font-size: var(--fs-2xl); margin: 0 0 var(--s-2); }
+.landing-sub { margin: 0 0 var(--s-5); color: var(--ink-2); }
+
+/* First viewport: the claim on the left, the arithmetic on the right. */
+.landing-hero { display: grid; gap: var(--s-6); align-items: center; }
+@media (min-width: 60rem) { .landing-hero { grid-template-columns: 1.05fr 0.95fr; gap: var(--s-8); padding-block: var(--s-8); } }
+.landing-hero h1 { font-family: var(--font-display); font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.04; letter-spacing: -0.02em; margin: 0 0 var(--s-4); text-wrap: balance; }
+.landing-lede { font-size: var(--fs-lg); line-height: 1.55; color: var(--ink-2); margin: 0 0 var(--s-5); max-width: 36ch; }
+.landing-actions { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.landing-note { margin: var(--s-3) 0 0; font-size: var(--fs-sm); color: var(--ink-muted); }
+.landing-hero-show, .landing-figure { margin: 0; }
+.landing-hero-show .plate, .landing-figure .plate { width: 100%; height: auto; display: block; filter: drop-shadow(0 10px 22px rgb(20 19 20 / 0.07)); }
+.landing-hero-show figcaption, .landing-figure figcaption { margin-top: var(--s-2); font-size: var(--fs-sm); color: var(--ink-muted); text-align: center; }
+
+/* Three steps, numbered because the sequence is the information. */
+.landing-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-5); counter-reset: step; }
+@media (min-width: 52rem) { .landing-steps { grid-template-columns: repeat(3, 1fr); gap: var(--s-6); } }
+.landing-steps li { display: grid; gap: var(--s-2); align-content: start; padding-top: var(--s-4); border-top: 2px solid var(--ink); }
+.landing-steps .step-n { font-family: var(--font-display); font-size: var(--fs-sm); color: var(--accent); font-weight: 600; }
+.landing-steps h3 { display: flex; align-items: center; gap: var(--s-2); margin: 0; font-family: var(--font-display); font-size: var(--fs-xl); }
+.landing-steps p { margin: 0; color: var(--ink-2); }
+
+.landing-split { display: grid; gap: var(--s-6); align-items: center; }
+@media (min-width: 56rem) { .landing-split { grid-template-columns: 1fr 1fr; gap: var(--s-8); } .landing-split-flip .landing-figure { order: 2; } }
+.landing-split p { color: var(--ink-2); max-width: 60ch; }
+
+.landing-rules { margin: 0; display: grid; gap: 0; border-top: 1px solid var(--hairline); }
+.landing-rules > div { display: grid; gap: var(--s-1); padding: var(--s-4) 0; border-bottom: 1px solid var(--hairline); }
+@media (min-width: 52rem) { .landing-rules > div { grid-template-columns: 18rem minmax(0, 1fr); gap: var(--s-5); align-items: baseline; } }
+.landing-rules dt { display: flex; align-items: center; gap: var(--s-2); font-weight: 600; }
+.landing-rules dt .icon { color: var(--st-allocated-fg); flex: none; }
+.landing-rules dd { margin: 0; color: var(--ink-2); }
+
+.landing-cols { display: grid; gap: var(--s-5); }
+@media (min-width: 52rem) { .landing-cols { grid-template-columns: repeat(3, 1fr); gap: var(--s-6); } }
+.landing-cols h3 { display: flex; align-items: center; gap: var(--s-2); margin: 0 0 var(--s-2); font-family: var(--font-display); font-size: var(--fs-lg); }
+.landing-cols p { margin: 0; color: var(--ink-2); }
+.landing-staff { background: var(--paper-2); max-width: none !important; border-block: 1px solid var(--hairline); }
+.landing-staff > * { max-width: var(--container); margin-inline: auto; }
+.landing-project code { font-size: 0.9em; }
+
+.landing-close { text-align: center; display: grid; justify-items: center; gap: var(--s-3); }
+.landing-close h2 { font-family: var(--font-display); font-size: var(--fs-2xl); margin: 0; }
+.landing-close p { margin: 0; color: var(--ink-2); max-width: 46ch; }
+.btn-lg { min-height: 3.25rem; padding-inline: var(--s-6); font-size: var(--fs-lg); }
+
+.landing-foot { margin-top: auto; background: var(--ink-inverse); color: var(--on-inverse); }
+.landing-foot-in { max-width: var(--container); margin-inline: auto; padding: var(--s-7) var(--gutter) var(--s-5); display: grid; gap: var(--s-5); }
+@media (min-width: 52rem) { .landing-foot-in { grid-template-columns: 2fr 1fr 1fr 1fr; gap: var(--s-6); } }
+.landing-foot-brand { display: grid; gap: var(--s-2); align-content: start; font-family: var(--font-display); font-size: var(--fs-lg); }
+.landing-foot-lockup { display: inline-flex; align-items: center; gap: var(--s-2); }
+.landing-foot-brand p { margin: 0; font-family: var(--font-ui); font-size: var(--fs-sm); color: rgba(252,252,253,.72); max-width: 28ch; }
+.landing-foot nav { display: grid; gap: var(--s-2); align-content: start; }
+.landing-foot nav h2 { margin: 0 0 var(--s-1); font-family: var(--font-ui); font-size: var(--fs-sm); letter-spacing: 0.08em; text-transform: uppercase; color: rgba(252,252,253,.66); }
+.landing-foot nav a { color: var(--on-inverse); text-decoration: none; font-size: var(--fs-sm); display: inline-flex; align-items: center; gap: var(--s-1); min-height: 1.75rem; }
+.landing-foot nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.landing-foot-fine { max-width: var(--container); margin: 0 auto; padding: var(--s-4) var(--gutter) var(--s-6); border-top: 1px solid rgba(252,252,253,.16); font-size: var(--fs-sm); color: rgba(252,252,253,.66); }
+.landing-foot :focus-visible { outline-color: var(--focus-on-dark); box-shadow: 0 0 0 2px var(--ink-inverse); }

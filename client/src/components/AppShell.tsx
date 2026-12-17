@@ -49,7 +49,7 @@ export function AppShell() {
         <NavLink className="brand" to={isStaff(user) ? '/staff/slots' : '/find'}><BrandMark size={24} dark />OfficeHours Hub</NavLink>
         <nav className="topbar-nav" aria-label="Main">
           {navLinks(user).map((l) => (
-            <NavLink key={l.to} to={l.to}>
+            <NavLink key={l.to} to={l.to} end={l.to === '/'}>
               <Icon name={l.icon} size={18} />
               <span className="nav-label">{l.label}</span>
             </NavLink>

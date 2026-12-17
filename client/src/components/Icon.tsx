@@ -28,6 +28,7 @@ export type IconName =
   | 'user' | 'users' | 'teacher'
   // navigation
   | 'search' | 'filter' | 'chevron-down' | 'chevron-left' | 'chevron-right' | 'arrow-right'
+  | 'pause' | 'play'
   | 'logout' | 'menu'
   // identity + portfolio
   | 'camera' | 'upload' | 'pencil' | 'trash' | 'plus' | 'link' | 'mail' | 'lock'
@@ -153,6 +154,11 @@ const PATHS: Record<IconName, JSX.Element> = {
   'chevron-down': (<path d="m6.1 9.2 6 6.1 5.9-6.1" />),
   'chevron-left': (<path d="M15 5.9 8.9 12l6.1 6.1" />),
   'chevron-right': (<path d="m9 5.9 6.1 6.1L9 18.1" />),
+  pause: (<>
+    <path d="M9.6 5.4v13.3" />
+    <path d="M14.5 5.3v13.4" />
+  </>),
+  play: (<path d="M8.4 5.3 18.6 12 8.4 18.8Z" />),
   'arrow-right': (<>
     <path d="M3.8 12h16.4" />
     <path d="m14.1 5.7 6.1 6.3-6.1 6.2" />

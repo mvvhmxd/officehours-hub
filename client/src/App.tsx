@@ -3,6 +3,8 @@ import { AppShell } from './components/AppShell';
 import { useAuth } from './features/auth/AuthProvider';
 import { homePath } from './features/auth/selectors';
 import { RequireAuth } from './features/auth/RequireAuth';
+import Landing from './pages/Landing';
+import Home from './pages/Home';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
 import FindSlots from './pages/FindSlots';
@@ -20,7 +22,15 @@ import TeamDetail from './pages/TeamDetail';
 function Fallback() {
   const { state } = useAuth();
   if (state.status === 'unknown') return <p role="status" className="boot">Loading…</p>;
-  return <Navigate to={state.status === 'authenticated' ? homePath(state.user) : '/login'} replace />;
+  return <Navigate to={state.status === 'authenticated' ? homePath(state.user) : '/'} replace />;
+}
+
+/** One address, two doors: the landing explains the hub, the home runs it. */
+function FrontDoor() {
+  const { state } = useAuth();
+  if (state.status === 'unknown') return <p role="status" className="boot">Loading…</p>;
+  if (state.status !== 'authenticated') return <Landing />;
+  return <AppShell />;
 }
 
 export function App() {
@@ -28,6 +38,9 @@ export function App() {
     <Routes>
       <Route path="/login" element={<Login />} />
       <Route path="/signup" element={<Signup />} />
+      <Route path="/" element={<FrontDoor />}>
+        <Route index element={<Home />} />
+      </Route>
       <Route element={<RequireAuth><AppShell /></RequireAuth>}>
         {/* Every signed-in person has a profile and can see the team board. */}
         <Route path="/profile" element={<Profile />} />
