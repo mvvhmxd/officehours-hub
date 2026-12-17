@@ -1,0 +1,11 @@
+{
+  "user": {
+    "id": "cmxq5w6ur0008y46gzrg7eu7s",
+    "name": "Hana Mostafa",
+    "email": "ta.hana@demo.msa.test",
+    "role": "ta",
+    "points": 10,
+    "suspendedUntil": null
+  },
+  "csrfToken": "<redacted>"
+}

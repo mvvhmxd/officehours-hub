@@ -1,0 +1,20 @@
+erDiagram
+  Course ||--o{ CourseGroup : has
+  User ||--o{ Enrollment : "student in"
+  CourseGroup ||--o{ Enrollment : has
+  User ||--o{ StaffAssignment : "staff on"
+  Course ||--o{ StaffAssignment : has
+  User ||--o{ Slot : owns
+  CourseGroup ||--o{ Slot : for
+  Slot ||--o{ Request : receives
+  User ||--o{ Request : makes
+  Request ||--o| Booking : becomes
+  Slot ||--o{ Booking : holds
+  User ||--o{ PointsEntry : earns
+  Booking ||--o{ PointsEntry : causes
+  User ||--o{ Session : has
+  User { string id PK string email UK string role int points datetime suspendedUntil }
+  Slot { string id PK string mode datetime startsAt datetime endsAt int appointmentMinutes string status datetime allocatedAt }
+  Request { string id PK string priority string reason string status int score json scoreBreakdown int waitlistPosition }
+  Booking { string id PK string requestId UK string status datetime startsAt }
+  PointsEntry { string id PK int requestedDelta int appliedDelta int balanceAfter }

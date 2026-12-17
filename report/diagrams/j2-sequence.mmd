@@ -1,0 +1,17 @@
+sequenceDiagram
+  actor S as Student
+  participant UI as RequestForm (reducer)
+  participant C as api/client.ts
+  participant R as POST /api/requests
+  participant DB as PostgreSQL
+  S->>UI: types reason, picks priority (event)
+  UI->>UI: state → derived word count, canSubmit → render
+  S->>UI: Submit
+  UI->>C: postRequest(body)
+  C->>R: JSON + cookie + x-csrf-token
+  R->>R: csrfHook, requireRole(STUDENT), Zod schema
+  R->>DB: scope, window, weekly/red limits, suspension
+  R->>DB: INSERT Request with score + breakdown
+  R-->>C: 201 RequestView (or 400/403/404/409 {error})
+  C-->>UI: dispatch success / fieldErrors
+  UI-->>S: confirmation with score breakdown

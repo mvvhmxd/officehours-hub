@@ -1,0 +1,6 @@
+        email         | points | status 
+----------------------+--------+--------
+ s.mona@demo.msa.test |     10 | BOOKED
+ s.omar@demo.msa.test |     10 | BOOKED
+(2 rows)
+

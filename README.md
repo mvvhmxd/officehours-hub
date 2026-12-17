@@ -5,8 +5,11 @@ needs**: `server/` and `api/` are back from `main`, and the five surfaces the fr
 against `localStorage` — identity, portfolio with verification, trusted devices, teams and
 sign-up — have real endpoints, tables, rules and tests behind them.
 
-Still only on `main`: the Playwright e2e suite, the evidence tree, the report and the
-presentation. Everything else needed to run the whole app is here.
+It is also a **superset of `main`**: the Playwright e2e suite, the evidence tree, the report
+and the presentation are all present, restored unchanged, so merging this branch into the
+submission branch adds work and removes none. `git diff --name-status main..frontend` lists
+no deletions — a property worth re-checking before any merge, because `main` is an ancestor
+of this branch and a merge therefore fast-forwards, taking whatever this branch removed.
 
 ## Run
 
@@ -284,5 +287,14 @@ git merge main                        # pull changes from main
 
 `server/`, `api/`, `vercel.json`, `.env.example`, the CI workflow and the backend docs came
 back from `main` and are extended here, not forked: the restored files are byte-identical to
-`main` apart from the additions described above. The e2e suite, evidence tree, report and
-presentation are still only on `main`.
+`main` apart from the additions described above. The e2e suite, `evidence/`, `report/`,
+`presentation/` and the evidence scripts are byte-identical to `main`, so the submission
+material is intact; the e2e suite still exercises `main`'s journeys, not the new surfaces.
+
+### Before merging into the submission branch
+
+```bash
+git diff --name-status main..frontend | awk '$1=="D"'   # must print nothing
+npm ci && npm run typecheck && npm run build            # lockfile, types, bundle
+npm test                                                # needs TEST_DATABASE_URL
+```

@@ -22,9 +22,12 @@
     "db:reset": "npm run db:reset -w server",
     "db:seed": "npm run db:seed -w server",
     "db:migrate:deploy": "npm run db:migrate:deploy -w server",
-    "neon:deploy": "neon deploy --env .env.local"
+    "neon:deploy": "neon deploy --env .env.local",
+    "e2e": "playwright test -c e2e/playwright.config.ts"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "^1.49.0",
     "@types/node": "^22.20.8",
     "concurrently": "^9.1.0",
     "deepmerge-ts": "^8.0.2",

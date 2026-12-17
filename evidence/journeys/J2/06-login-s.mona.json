@@ -1,0 +1,11 @@
+{
+  "user": {
+    "id": "cmxq5w6uv000dy46ggj19o8fc",
+    "name": "Mona Ezzat",
+    "email": "s.mona@demo.msa.test",
+    "role": "student",
+    "points": 10,
+    "suspendedUntil": null
+  },
+  "csrfToken": "<redacted>"
+}
