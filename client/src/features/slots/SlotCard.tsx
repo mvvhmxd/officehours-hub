@@ -23,7 +23,10 @@ export function SlotCard({ slot, now }: { slot: SlotSummary; now: number }) {
         </span>
         <span className="text-sm text-muted num">{deadlineText(slot, now)}</span>
       </div>
-      <span className={`btn ${isFull(slot) ? 'btn-secondary' : 'btn-primary'}`} aria-hidden="true">Request</span>
+      {/* A full slot does not take requests; it takes you onto the waitlist. Say so. */}
+      <span className={`btn ${isFull(slot) ? 'btn-secondary' : 'btn-primary'}`} aria-hidden="true">
+        {isFull(slot) ? 'Join the waitlist' : 'Request'}
+      </span>
     </Link>
   );
 }

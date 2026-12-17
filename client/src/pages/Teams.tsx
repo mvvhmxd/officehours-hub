@@ -101,11 +101,9 @@ function BoardNotice({ team, now }: { team: TeamCall; now: number }) {
   return (
     <li className="notice">
       <Link className="notice-link" to={`/teams/${team.id}`}>
-        {team.pictureDataUrl ? (
-          <img className="notice-pic" src={team.pictureDataUrl} alt="" />
-        ) : (
-          <span className="notice-pic is-blank" aria-hidden="true"><Icon name="megaphone" size={28} /></span>
-        )}
+        {/* The slip's fixing, not an icon standing in for meaning. */}
+        <span className="notice-pin" aria-hidden="true"><Icon name="thumbtack" size={15} /></span>
+        {team.pictureDataUrl && <img className="notice-pic" src={team.pictureDataUrl} alt="" />}
 
         <span className="notice-body">
           <span className="notice-kind">{KIND_LABEL[team.kind]}{team.courseCode && ` · ${team.courseCode}`}</span>
@@ -120,7 +118,7 @@ function BoardNotice({ team, now }: { team: TeamCall; now: number }) {
           {pendingApproval ? (
             <span className="badge badge-pending"><Icon name="pending" size={13} />Awaiting approval</span>
           ) : open ? (
-            <span className="badge badge-green"><Icon name="priority-green" size={13} />{plural(spotsLeft, 'place')} left</span>
+            <span className="badge badge-seats"><Icon name="users" size={13} />{plural(spotsLeft, 'place')} left</span>
           ) : (
             <span className="badge badge-claimed"><Icon name="deadline" size={13} />Closed</span>
           )}

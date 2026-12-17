@@ -5,24 +5,34 @@ import { useId } from 'react';
  *
  * With a picture: the photo sits inside a hand-inked ring, clipped by the same wobbling
  * circle the ring is drawn from, so a square snapshot never reads as a sticker.
- * Without one: initials in the display face on ruled paper, inked in one of five biro
- * colours chosen from the name — so the same person is the same colour on every screen and
- * in every session, and two people in a list are told apart before either name is read.
+ * Without one: initials in the display face, written on a page torn from one of three
+ * pads in one of two hands — so the same person looks the same on every screen and in
+ * every session, and two people in a list are told apart before either name is read.
+ *
+ * It used to run on five biro colours. Two of them, a purple and a red, were the exact
+ * values this product uses to mean *waitlisted* and *red priority*, so a person's
+ * avatar could state a status they were not in. Identity is not a status, and this
+ * world spends strong colour on one thing at a time. Two hands and three papers give
+ * six identities without borrowing a single meaning.
  */
 
-/** Five pens, all of them things you would actually find in a pencil case. */
-const PENS = [
-  { ink: '#1e40af', wash: '#e6ecfb' }, // ballpoint blue
-  { ink: '#1f3b2e', wash: '#e2eee4' }, // green biro
-  { ink: '#8a1c12', wash: '#fbe0dc' }, // red biro
-  { ink: '#46327a', wash: '#e8e4f2' }, // purple biro
-  { ink: '#2b2a28', wash: '#e9e8e1' }, // pencil graphite
+/** The two things actually in the pencil case: the pen, and the pencil. */
+const HANDS = [
+  { ink: '#1e40af', wash: '#e9eefb' }, // ballpoint
+  { ink: '#2b2a28', wash: '#eceadf' }, // graphite
 ] as const;
 
-function penFor(seed: string) {
+/** Rule spacing in the 100-unit box: close-ruled, wide-ruled, squared. */
+const PAPERS = [
+  { gap: 11, grid: false },
+  { gap: 18, grid: false },
+  { gap: 14, grid: true },
+] as const;
+
+function handFor(seed: string) {
   let h = 0;
   for (let i = 0; i < seed.length; i += 1) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
-  return PENS[h % PENS.length]!;
+  return { pen: HANDS[h % HANDS.length]!, paper: PAPERS[(h >>> 3) % PAPERS.length]! };
 }
 
 export function initialsOf(name: string): string {
@@ -50,7 +60,7 @@ export interface AvatarProps {
 }
 
 export function Avatar({ name, src, size = 40, staff = false, className }: AvatarProps) {
-  const pen = penFor(name || 'unknown');
+  const { pen, paper } = handFor(name || 'unknown');
   const id = useId().replace(/[:]/g, '');
   const clipId = `av-clip-${id}`;
   const ruleId = `av-rule-${id}`;
@@ -61,8 +71,9 @@ export function Avatar({ name, src, size = 40, staff = false, className }: Avata
       <svg viewBox="0 0 100 100" width={size} height={size} aria-hidden="true" focusable="false">
         <defs>
           <clipPath id={clipId}><path d={RING} /></clipPath>
-          <pattern id={ruleId} width="100" height="15" patternUnits="userSpaceOnUse">
-            <line x1="0" y1="14.4" x2="100" y2="14.4" stroke="#cfd8f0" strokeWidth="1.4" />
+          <pattern id={ruleId} width={paper.gap} height={paper.gap} patternUnits="userSpaceOnUse">
+            <line x1="0" y1={paper.gap - 0.6} x2={paper.gap} y2={paper.gap - 0.6} stroke="#cfd8f0" strokeWidth="1.3" />
+            {paper.grid && <line x1={paper.gap - 0.6} y1="0" x2={paper.gap - 0.6} y2={paper.gap} stroke="#cfd8f0" strokeWidth="1.3" />}
           </pattern>
         </defs>
 

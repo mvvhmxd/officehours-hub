@@ -29,6 +29,14 @@ length, laptops on desks. There is no dark variant and none is implied.
 | Rule line | `--rule-blue` | `#cfd8f0` |
 | Margin rule | `--margin-red` | `#e4b5ae` — decoration only, never meaning |
 | Danger | `--danger` | `#9b1c1c` |
+| Seal green | `--st-verified-*` | `#d6ecdb` / `#0f4f2c` — **a countersignature and nothing else** |
+| Low priority | `--pr-green-*` | `#eceee0` / `#4a5327` — olive, deliberately not the seal |
+
+The seal green and the low-priority green were the same two hex values, so a capacity
+count, a met password rule and a verified achievement all wore one face. They are now
+different colours, and capacity and password rules have stopped borrowing the seal
+entirely: a count of places is ink on paper, and a met rule is accent. Only a staff
+countersignature may wear the seal.
 
 Strategy: **restrained.** Neutrals tinted from paper plus one accent. Status colours are
 paired `bg`/`fg` tokens (`--st-*`, `--pr-*`), each pair contrast-checked, and never used
@@ -81,10 +89,15 @@ chevron) it masks the same authored SVG through `--icon-warning`, `--icon-check`
 
 ## Avatars
 
-`src/components/Avatar.tsx`. A photo, or initials in the display face on ruled paper, inked
-in one of five pens chosen deterministically from the name — the same person is the same
-colour on every screen, in every session. The ring is four uneven arcs, not a `<circle>`;
-it is the one shape in the product a machine did not draw. Staff carry a mortarboard nib.
+`src/components/Avatar.tsx`. A photo, or initials in the display face, written in one of
+two hands — ballpoint or graphite — on one of three papers: close-ruled, wide-ruled, or
+squared. Both are chosen deterministically from the name, so the same person looks the
+same on every screen and in every session, and six identities exist without a second
+strong hue. It ran on five biro colours until two of them, a purple and a red, turned out
+to be the exact values this product uses for *waitlisted* and *red priority* — an avatar
+could state a status its owner was not in. Identity is not a status. The ring is four
+uneven arcs, not a `<circle>`; it is the one shape in the product a machine did not draw.
+Staff carry a mortarboard nib.
 
 ## Spacing and shape
 
@@ -120,6 +133,19 @@ Profiles, portfolio, teams, sign-up and the first-run tour are built in the syst
 and add no new colours, faces or radii. They read `src/features/local/store.ts`, which is
 the single module that knows this data is held in the browser rather than on the server;
 `docs/API-ADDITIONS.md` is the handover. Each such screen carries one `LocalNote` saying so.
+
+## Materials
+
+Components are stationery, and now actually look it rather than only claiming to:
+
+- **A slot is a ticket.** The date is the stub, separated by a perforation — a 2px dashed
+  rule running the full height of the card, because a tear line stops at nothing.
+- **A team call is a notice, pinned.** The slip is paper, fixed by a drawing pin at the
+  top. The pin is the slip's fixing, the way a border is a card's edge — not an icon
+  standing in for meaning. It replaced a 5.5rem dashed box holding a megaphone, which
+  repeated identically down the board and stood in for a picture that was never there.
+- Where a call has no picture, the grid counts its columns from what is there, so a
+  pictureless slip starts at the left edge instead of reserving a column for nothing.
 
 ## Known drift (pre-existing, not introduced here)
 

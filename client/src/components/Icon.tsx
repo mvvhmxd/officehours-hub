@@ -32,7 +32,10 @@ export type IconName =
   | 'logout' | 'menu'
   // identity + portfolio
   | 'camera' | 'upload' | 'pencil' | 'trash' | 'plus' | 'link' | 'mail' | 'lock'
-  | 'shield' | 'device' | 'book' | 'award' | 'research' | 'hackathon' | 'project'
+  | 'shield' | 'device'
+  | 'phone'
+  | 'thumbtack'
+  | 'lectern' | 'book' | 'award' | 'research' | 'hackathon' | 'project'
   | 'level' | 'faculty' | 'cgpa' | 'verified' | 'unverified'
   // teams
   | 'megaphone' | 'pin-board' | 'download' | 'sparkle';
@@ -208,6 +211,24 @@ const PATHS: Record<IconName, JSX.Element> = {
   device: (<>
     <path d="M3.3 5.2h17.4v10.3H3.3Z" />
     <path d="M1.9 18.8h20.2" />
+  </>),
+  // a handset: a phone is not a laptop, and the trusted-device list has both
+  phone: (<>
+    <path d="M6.8 2.9h10.4v18.2H6.8Z" />
+    <path d="M10.4 5.4h3.2" />
+    <path d="M10.6 18.4h2.8" />
+  </>),
+  // a drawing pin, head on: `pin` is a map marker and already means "Where"
+  thumbtack: (<>
+    <path d="M8.3 3.6h7.4" />
+    <path d="M9.9 3.9v4.3c0 1.7-2.5 2.3-2.5 4h9.2c0-1.7-2.5-2.3-2.5-4V3.9" />
+    <path d="M12 12.2v8.2" />
+  </>),
+  // a lectern: the professor stands at one, the TA does not
+  lectern: (<>
+    <path d="M4.6 6.1 12 4.3l7.4 1.8-7.4 2.1Z" />
+    <path d="M12 8.6v5.3" />
+    <path d="M7.9 20.6 12 13.9l4.1 6.7Z" />
   </>),
   book: (<>
     <path d="M4.1 4.1h5.4A2.9 2.9 0 0 1 12 6.9v12.9a2.2 2.2 0 0 0-2.2-2.1H4.1Z" />

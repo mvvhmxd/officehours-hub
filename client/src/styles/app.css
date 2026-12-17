@@ -196,7 +196,10 @@ h2 > .icon:first-child, h3 > .icon:first-child { color: var(--ink-muted); }
 
 /* The customised band. Six authored paper patterns; the avatar sits half on it. */
 .profile-band {
-  position: relative; height: 7.5rem;
+  /* min-height, not height: a long faculty and a long department wrap to two rows on a
+     phone, and a fixed 7.5rem let them spill over the avatar below. 7.5rem is still the
+     floor, so the band keeps its promised depth everywhere it fits. */
+  position: relative; min-height: 7.5rem;
   border-bottom: 1px solid var(--hairline);
   display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s-3);
   padding: var(--s-3) var(--s-4);
@@ -370,19 +373,24 @@ h2 > .icon:first-child, h3 > .icon:first-child { color: var(--ink-muted); }
 .notice-link {
   display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-4); align-items: center;
   padding: var(--s-3); text-decoration: none; color: inherit;
-  background: #fff; border: 1px solid var(--hairline); border-radius: var(--r-lg); box-shadow: var(--shadow-1);
+  border: 1px solid var(--hairline); border-radius: var(--r-lg); box-shadow: var(--shadow-1);
   transition: box-shadow var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease);
 }
 .notice-link:hover { border-color: var(--accent); box-shadow: var(--shadow-2); }
 .notice-pic { width: 5.5rem; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-sm); border: 1px solid var(--hairline); flex: none; }
-.notice-pic.is-blank { display: grid; place-items: center; background: var(--paper-2); color: var(--ink-muted); border-style: dashed; border-color: var(--border-control); }
 .notice-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .notice-kind { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .06em; font-weight: 700; color: var(--ink-muted); }
 .notice-title { font-family: var(--font-display); font-size: var(--fs-lg); font-weight: 600; overflow-wrap: anywhere; }
 .notice-end { grid-column: 2; }
+/* Most calls have no picture. The columns are counted from what is actually there, so a
+   pictureless slip starts at the left edge instead of leaving a column for nothing. */
+.notice-link:not(:has(.notice-pic)) { grid-template-columns: minmax(0, 1fr); }
+.notice-link:not(:has(.notice-pic)) .notice-end { grid-column: 1; }
 @media (min-width: 48rem) {
   .notice-link { grid-template-columns: auto minmax(0, 1fr) auto; }
   .notice-end { grid-column: auto; }
+  .notice-link:not(:has(.notice-pic)) { grid-template-columns: minmax(0, 1fr) auto; }
+  .notice-link:not(:has(.notice-pic)) .notice-end { grid-column: auto; }
 }
 
 /* ---------- team detail ---------- */
@@ -396,7 +404,7 @@ h2 > .icon:first-child, h3 > .icon:first-child { color: var(--ink-muted); }
 .rule-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-2); font-size: var(--fs-sm); }
 .rule { display: flex; gap: var(--s-2); align-items: flex-start; }
 .rule .icon { margin-top: 0.15em; flex: none; }
-.rule.is-met .icon { color: var(--st-verified-fg); }
+.rule.is-met .icon { color: var(--accent); }  /* a met rule is not a countersignature */
 .rule.is-unmet { color: var(--danger); }
 .rule.is-unknown { color: var(--ink-muted); }
 .application.is-declined { opacity: .7; background: var(--paper-2); }
@@ -415,7 +423,8 @@ h2 > .icon:first-child, h3 > .icon:first-child { color: var(--ink-muted); }
 
 .pw-checks { list-style: none; margin: var(--s-2) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: var(--s-1) var(--s-3); font-size: var(--fs-sm); color: var(--ink-muted); }
 .pw-checks li { display: flex; align-items: center; gap: var(--s-2); }
-.pw-checks li.is-met { color: var(--st-verified-fg); font-weight: 600; }
+.pw-checks li.is-met { color: var(--ink); font-weight: 600; }
+.pw-checks li.is-met .icon { color: var(--accent); }
 
 .code-panel { border: 2px dashed var(--border-control); border-radius: var(--r-md); padding: var(--s-3) var(--s-4); background: var(--paper-2); }
 .code-panel-title { display: flex; align-items: center; gap: var(--s-2); margin: 0 0 var(--s-1); font-weight: 700; font-size: var(--fs-sm); }
@@ -674,3 +683,48 @@ h2 > .icon:first-child, h3 > .icon:first-child { color: var(--ink-muted); }
 .landing-foot nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .landing-foot-fine { max-width: var(--container); margin: 0 auto; padding: var(--s-4) var(--gutter) var(--s-6); border-top: 1px solid rgba(252,252,253,.16); font-size: var(--fs-sm); color: rgba(252,252,253,.66); }
 .landing-foot :focus-visible { outline-color: var(--focus-on-dark); box-shadow: 0 0 0 2px var(--ink-inverse); }
+
+
+/* ---------------------------------------------------------------------------
+   Materials
+   DESIGN.md said slots were tear-off tickets and a team call was a notice pinned
+   to a board. They were flat cards with the same radius as everything else, so the
+   document was describing a build that did not exist. These two rules make the claim
+   true. Structure, order and copy are untouched: only the material changes.
+   --------------------------------------------------------------------------- */
+
+/* A ticket: the date is the stub, and it tears off along a perforation that runs the
+   full height of the card — a tear line stops at nothing. The stub keeps its own box
+   and its centred date; only the separation is new. */
+.slot-card { position: relative; }
+.slot-card .slot-date {
+  position: relative; align-self: stretch;
+  display: flex; flex-direction: column; justify-content: center;
+  margin-right: var(--s-3);
+}
+/* The perforation itself: a dashed rule in the gap the stub's margin opens. */
+.slot-card .slot-date::after {
+  content: ''; position: absolute; top: 0; bottom: 0;
+  right: calc(var(--s-3) * -1 - 1px);
+  border-left: 2px dashed var(--border-control);
+}
+
+/* A notice, pinned. The pin is the slip's fixing — the same on every slip, the way a
+   card's border is the same on every card. It replaces a 5.5rem dashed box holding a
+   megaphone, which repeated identically down the board and stood in for a picture that
+   was never there. */
+.notice-link { position: relative; padding-top: var(--s-5); background: var(--paper-2); }
+.notice-pin {
+  position: absolute; top: 0.35rem; left: 50%; transform: translateX(-50%);
+  color: var(--ink-muted); line-height: 0;
+}
+.notice-link:hover .notice-pin { color: var(--accent); }
+
+
+/* The evidence link stands alone in its own paragraph, so WCAG 2.2 SC 2.5.8 applies to
+   it and 20px is short. The prompts inside a sentence on the profile card ("… Add the
+   courses you teach.") are inline targets and exempt, so they are left as written. */
+.ach-body > .text-sm > a {
+  display: inline-flex; align-items: center; gap: var(--s-1);
+  min-height: 1.75rem;
+}

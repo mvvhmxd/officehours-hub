@@ -35,7 +35,9 @@ export function DevicesPanel({ userId }: { userId: string }) {
         <ul className="device-list">
           {live.map((d) => (
             <li key={d.id} className="device-row">
-              <span className="device-mark" aria-hidden="true"><Icon name="device" size={22} /></span>
+              <span className="device-mark" aria-hidden="true">
+                <Icon name={/iOS|Android/.test(d.label) ? 'phone' : 'device'} size={22} />
+              </span>
               <div>
                 <p className="device-name">
                   {d.label}

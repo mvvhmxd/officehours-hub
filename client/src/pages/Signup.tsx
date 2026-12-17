@@ -152,7 +152,7 @@ export default function Signup() {
               <label className="choice">
                 <input type="radio" name={`${id}-role`} checked={role === 'professor'} onChange={() => setRole('professor')} />
                 <span className="choice-body">
-                  <span className="choice-title"><Icon name="teacher" size={18} />Professor</span>
+                  <span className="choice-title"><Icon name="lectern" size={18} />Professor</span>
                   <span className="text-sm text-muted">Same as a TA, with authority over course-wide announcements.</span>
                 </span>
               </label>

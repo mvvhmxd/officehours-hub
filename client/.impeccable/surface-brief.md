@@ -46,7 +46,11 @@ turning up.
 
 **FIRST VIEWPORT:** Profile — a 7.5rem customised paper band bleeding to the card edges
 with the avatar sitting half on it and half below, 96px, in a hand-inked ring; name in
-Fraunces 30px directly under, level and CGPA on one baseline as tabular figures with the
+Fraunces 30px beside it on a wide screen and directly under it on a narrow one — amended
+from "directly under" once built: under the avatar on desktop pushed Top 3 below the fold
+for no gain, and the card is a record card, which reads across. The profile card and the
+home identity block differ on purpose: home is a centred portrait, the card is a record.
+Level and CGPA sit on one baseline as tabular figures with the
 CGPA struck through a ruled underline; then "Top 3 achievements" as three numbered index
 rows, each carrying a verification mark at its right edge. Primary action — "Edit profile"
 — sits top-right of the band, ghost on paper, never over the avatar.
