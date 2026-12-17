@@ -57,6 +57,28 @@ describe('PATCH /api/me/achievements/:id', () => {
     expect(res.json()).toMatchObject({ state: 'verified', pinned: false });
   });
 
+  it('a pin-only patch leaves every other field of the claim alone', async () => {
+    const a = api(app, await login(app, 's.ali'));
+    const made = (await a.post('/api/me/achievements', {
+      ...claim,
+      detail: 'Shipped to one faculty, 300 users.',
+      year: '2025',
+      evidenceUrl: 'https://example.test/seat-finder',
+    })).json();
+    const res = await a.patch(`/api/me/achievements/${made.id}`, { pinned: true });
+    expect(res.statusCode).toBe(200);
+    // `.partial()` keeping the schema's defaults used to blank all three here.
+    expect(res.json()).toMatchObject({
+      pinned: true,
+      detail: 'Shipped to one faculty, 300 users.',
+      year: '2025',
+      evidenceUrl: 'https://example.test/seat-finder',
+      title: claim.title,
+    });
+    const row = await prisma.achievement.findUniqueOrThrow({ where: { id: made.id } });
+    expect(row).toMatchObject({ detail: 'Shipped to one faculty, 300 users.', year: '2025' });
+  });
+
   it('is not someone else"s to edit or delete', async () => {
     const target = await verified();
     const mona = api(app, await login(app, 's.mona'));

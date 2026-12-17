@@ -14,20 +14,34 @@ import { achievementView } from './profile.js';
  * only countersign a student taking one of their own courses.
  */
 
+/**
+ * The fields, declared once and **without defaults**. POST applies the defaults below; PATCH
+ * must not, because `.partial()` keeps a field's default and would hand the handler
+ * `detail: ''`, `year: ''` and `evidenceUrl: ''` for fields the caller never sent. Unpinning
+ * a claim would then erase its detail, year and evidence link, and — since the claim looked
+ * edited — send a verified claim back for checking.
+ */
+const shape = {
+  kind: z.enum(ACHIEVEMENT_KINDS, { message: 'Pick a kind.' }),
+  title: z.string().trim().min(1, 'Give the claim a title.').max(120, 'Use 120 characters or fewer.'),
+  detail: z.string().trim().max(400, 'Use 400 characters or fewer.'),
+  year: z.string().trim().regex(/^(|\d{4})$/, 'Use a four-digit year, or leave it empty.'),
+  evidenceUrl: z.string().trim().max(500)
+    .refine((s) => s === '' || /^https?:\/\/\S+$/.test(s), 'Use a full http(s) link, or leave it empty.'),
+  pinned: z.boolean(),
+} as const;
+
 const body = z
   .object({
-    kind: z.enum(ACHIEVEMENT_KINDS, { message: 'Pick a kind.' }),
-    title: z.string().trim().min(1, 'Give the claim a title.').max(120, 'Use 120 characters or fewer.'),
-    detail: z.string().trim().max(400, 'Use 400 characters or fewer.').default(''),
-    year: z.string().trim().regex(/^(|\d{4})$/, 'Use a four-digit year, or leave it empty.').default(''),
-    evidenceUrl: z.string().trim().max(500)
-      .refine((s) => s === '' || /^https?:\/\/\S+$/.test(s), 'Use a full http(s) link, or leave it empty.')
-      .default(''),
-    pinned: z.boolean().default(false),
+    ...shape,
+    detail: shape.detail.default(''),
+    year: shape.year.default(''),
+    evidenceUrl: shape.evidenceUrl.default(''),
+    pinned: shape.pinned.default(false),
   })
   .strip();
 
-const patchBody = body.partial();
+const patchBody = z.object(shape).partial().strip();
 
 const verifyBody = z.object({ state: z.enum(['verified', 'rejected'], { message: 'Decide verified or rejected.' }) }).strip();
 

@@ -104,6 +104,22 @@ describe('POST /api/teams', () => {
     expect((await hana.delete(`/api/teams/${made.id}`)).statusCode).toBe(204);
   });
 
+  it('a one-field patch leaves the rest of the call alone', async () => {
+    const hana = api(app, await login(app, 'ta.hana'));
+    const made = (await hana.post('/api/teams', { ...call, sourceUrl: 'https://example.test/rubric' })).json();
+    const res = await hana.patch(`/api/teams/${made.id}`, { title: 'Renamed, same call' });
+    expect(res.statusCode).toBe(200);
+    // `.partial()` keeping the schema's defaults used to blank all of these on a rename.
+    expect(res.json()).toMatchObject({
+      title: 'Renamed, same call',
+      description: call.description,
+      teamSpec: call.teamSpec,
+      sourceUrl: 'https://example.test/rubric',
+      eligibility: call.eligibility,
+    });
+    expect(res.json().course?.code ?? res.json().courseCode).toBe('CSE362c');
+  });
+
   it('lets staff decline a student call by withdrawing it', async () => {
     const sara = api(app, await login(app, 's.sara'));
     const made = (await sara.post('/api/teams', call)).json();

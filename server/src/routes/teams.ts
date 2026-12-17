@@ -31,20 +31,38 @@ const eligibilityBody = z
   })
   .strip();
 
+/**
+ * The fields, declared once and **without defaults**, so that POST and PATCH can differ in
+ * exactly the way they must: POST fills an omitted field in, PATCH leaves it alone.
+ *
+ * `teamFields.partial()` would not do: `.partial()` makes a key optional but keeps its
+ * default, so a PATCH of one field would arrive carrying `description: ''`,
+ * `teamSpec: ''`, `sourceUrl: ''`, `courseCode: null` and a blank eligibility, and the
+ * handler cannot tell those from fields the caller meant to clear. Renaming a call would
+ * have wiped its description, its specification and its entry rules.
+ */
+const teamShape = {
+  kind: z.enum(TEAM_KINDS, { message: 'Pick what kind of call this is.' }),
+  title: z.string().trim().min(1, 'Give the call a title.').max(120, 'Use 120 characters or fewer.'),
+  description: z.string().trim().max(2000, 'Use 2000 characters or fewer.'),
+  sourceUrl: z.string().trim().max(500)
+    .refine((s) => s === '' || /^https?:\/\/\S+$/.test(s), 'Use a full http(s) link, or leave it empty.'),
+  teamSpec: z.string().trim().max(2000, 'Use 2000 characters or fewer.'),
+  minSize: z.number().int().min(MIN_TEAM_SIZE, `A team has at least ${MIN_TEAM_SIZE} member.`).max(MAX_TEAM_SIZE),
+  maxSize: z.number().int().min(MIN_TEAM_SIZE).max(MAX_TEAM_SIZE, `Use ${MAX_TEAM_SIZE} members or fewer.`),
+  eligibility: eligibilityBody,
+  courseCode: z.string().trim().max(32).nullable(),
+  deadline: z.string().datetime({ message: 'Give the deadline as an ISO date and time.' }),
+} as const;
+
 const teamFields = z
   .object({
-    kind: z.enum(TEAM_KINDS, { message: 'Pick what kind of call this is.' }),
-    title: z.string().trim().min(1, 'Give the call a title.').max(120, 'Use 120 characters or fewer.'),
-    description: z.string().trim().max(2000, 'Use 2000 characters or fewer.').default(''),
-    sourceUrl: z.string().trim().max(500)
-      .refine((s) => s === '' || /^https?:\/\/\S+$/.test(s), 'Use a full http(s) link, or leave it empty.')
-      .default(''),
-    teamSpec: z.string().trim().max(2000, 'Use 2000 characters or fewer.').default(''),
-    minSize: z.number().int().min(MIN_TEAM_SIZE, `A team has at least ${MIN_TEAM_SIZE} member.`).max(MAX_TEAM_SIZE),
-    maxSize: z.number().int().min(MIN_TEAM_SIZE).max(MAX_TEAM_SIZE, `Use ${MAX_TEAM_SIZE} members or fewer.`),
+    ...teamShape,
+    description: teamShape.description.default(''),
+    sourceUrl: teamShape.sourceUrl.default(''),
+    teamSpec: teamShape.teamSpec.default(''),
     eligibility: eligibilityBody.default({ minCgpa: null, minYearLevel: null, minPreviousProjectMark: null }),
-    courseCode: z.string().trim().max(32).nullable().default(null),
-    deadline: z.string().datetime({ message: 'Give the deadline as an ISO date and time.' }),
+    courseCode: teamShape.courseCode.default(null),
   })
   .strip();
 
@@ -54,7 +72,7 @@ const teamBody = teamFields.refine((t) => t.maxSize >= t.minSize, {
 });
 
 /** PATCH takes any subset; the min/max relation is re-checked against the stored row. */
-const teamPatchBody = teamFields.partial();
+const teamPatchBody = z.object(teamShape).partial().strip();
 
 const include = {
   course: { select: { code: true } },
