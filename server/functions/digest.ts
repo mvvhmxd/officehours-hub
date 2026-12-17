@@ -1,8 +1,7 @@
-import { timingSafeEqual } from 'node:crypto';
 import { Pool } from 'pg';
 import { attachDatabasePool } from '@neon/functions';
-import { parseTriggerDelivery } from '@neon/functions/triggers';
 import { runDeadlineDigest, type Exec } from '../src/jobs/deadlineDigest.js';
+import { authorizeDigest } from '../src/jobs/digestAuth.js';
 import type { Mail } from '../src/mail.js';
 
 /**
@@ -32,30 +31,6 @@ async function send(mail: Mail) {
   );
 }
 
-/**
- * The URL is public, so every caller is checked. Two are allowed and no others: a trigger
- * delivery, which Neon signs by sending `x-neon-trigger-invocation-id` (the Functions proxy
- * strips that header from client requests, so its presence and match with the body is the
- * proof), and a human with `DIGEST_SECRET`.
- *
- * `parseTriggerDelivery` **returns** its outcome rather than throwing, so `parsed.ok` is the
- * only thing that may be trusted here.
- */
-async function authorize(request: Request): Promise<{ ok: true; via: 'trigger' | 'manual' } | { ok: false; status: number }> {
-  const secret = process.env.DIGEST_SECRET;
-  const offered = request.headers.get('x-digest-secret');
-  if (secret && offered) {
-    const a = Buffer.from(offered);
-    const b = Buffer.from(secret);
-    if (a.length === b.length && timingSafeEqual(a, b)) return { ok: true, via: 'manual' };
-    return { ok: false, status: 403 };
-  }
-
-  const parsed = await parseTriggerDelivery(request.clone());
-  if (parsed.ok) return { ok: true, via: 'trigger' };
-  return { ok: false, status: parsed.error === 'invalid_body' ? 400 : 401 };
-}
-
 export default {
   async fetch(request: Request): Promise<Response> {
     if (request.method === 'GET') {
@@ -66,13 +41,15 @@ export default {
       return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, POST' } });
     }
 
-    const auth = await authorize(request);
+    const auth = await authorizeDigest(request);
     if (!auth.ok) return Response.json({ error: 'Not authorized to run this job.' }, { status: auth.status });
 
     try {
-      const mailed = await runDeadlineDigest(exec, send);
-      console.log(`[deadline-digest] via=${auth.via} mailed=${mailed}`);
-      return Response.json({ ok: true, mailed, via: auth.via });
+      const result = await runDeadlineDigest(exec, send);
+      console.log(
+        `[deadline-digest] via=${auth.via} mailed=${result.mailed} claimed=${result.claimed} released=${result.released}`,
+      );
+      return Response.json({ ok: true, ...result, via: auth.via });
     } catch (err) {
       console.error('[deadline-digest]', err);
       return Response.json({ error: 'The job failed. See the branch logs.' }, { status: 500 });

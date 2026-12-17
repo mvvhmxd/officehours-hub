@@ -212,7 +212,7 @@ describe('the spreadsheet', () => {
     const team = await prisma.teamCall.findFirstOrThrow({ where: { kind: 'COURSE_PROJECT' } });
     await prisma.teamCall.update({ where: { id: team.id }, data: { deadline: new Date(Date.now() - 1000) } });
 
-    expect(await runDeadlineDigest(prismaExec)).toBe(1);
+    expect(await runDeadlineDigest(prismaExec)).toMatchObject({ mailed: 1, claimed: 1, released: 0 });
     const mail = outbox.at(-1)!;
     expect(mail.to).toBe('prof.nadia@demo.msa.test');
     expect(mail.attachments![0]!.filename).toBe('teams.csv');
@@ -220,7 +220,7 @@ describe('the spreadsheet', () => {
 
     // A second pass does not mail the same professor again.
     clearOutbox();
-    expect(await runDeadlineDigest(prismaExec)).toBe(0);
+    expect(await runDeadlineDigest(prismaExec)).toMatchObject({ mailed: 0, claimed: 0 });
     expect(outbox).toHaveLength(0);
   });
 
@@ -230,7 +230,9 @@ describe('the spreadsheet', () => {
       where: { owner: { role: 'STUDENT' } },
       data: { deadline: new Date(Date.now() - 1000) },
     });
-    expect(await runDeadlineDigest(prismaExec)).toBe(0);
+    // The student's own call is claimed (so it is not reconsidered) but nothing is mailed.
+    const result = await runDeadlineDigest(prismaExec);
+    expect(result.mailed).toBe(0);
     expect(outbox).toHaveLength(0);
   });
 });

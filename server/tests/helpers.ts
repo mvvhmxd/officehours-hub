@@ -6,8 +6,23 @@ import { buildApp } from '../src/app.js';
 export const PASSWORD = 'Demo!2026';
 export const email = (key: string) => `${key}@demo.msa.test`;
 
-/** Truncates everything and re-seeds the test database. */
+/**
+ * Truncates everything and re-seeds the test database.
+ *
+ * The guard is not paranoia: a vitest config without `TEST_DATABASE_URL` leaves
+ * `DATABASE_URL` pointing at the developer's own database, and this function would empty it.
+ * `vitest.config.ts` refuses to start without that variable; this refuses to act on anything
+ * else, so a hand-written or narrowed config cannot reach past it either.
+ */
 export async function resetDb() {
+  const target = process.env.DATABASE_URL;
+  const allowed = process.env.TEST_DATABASE_URL;
+  if (!allowed || target !== allowed) {
+    throw new Error(
+      'resetDb refused: DATABASE_URL is not TEST_DATABASE_URL. ' +
+        'Run the suite through server/vitest.config.ts, which points the app at the test database.',
+    );
+  }
   await seed(prisma);
 }
 

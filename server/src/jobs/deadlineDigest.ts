@@ -7,12 +7,18 @@ import type { TeamKind } from '@prisma/client';
  * "After the Deadline Doctore get Email With Excel sheet with Teams, names, ID, Groups,
  * Title selected or created."
  *
- * One SQL statement, two callers: the API process runs it through Prisma, and the Neon
- * Function that the hourly trigger POSTs to runs it through `pg`. They share this file, so
- * the job cannot drift between them — a driver is passed in, nothing else differs.
+ * One implementation, two callers: the API process runs it through Prisma, the Neon Function
+ * behind the hourly trigger runs it through `pg`. A driver is passed in; nothing else differs,
+ * so the job cannot drift between them.
  *
- * `digestSentAt` is the record that the mail went, so a restart, a second pass, or both
- * runners firing at once cannot mail the same professor twice.
+ * **Claim before sending.** The first statement stamps `digestSentAt` on every due call and
+ * returns the ids it stamped, so two runners racing — the in-process timer and the trigger
+ * firing in the same second — cannot both pick up the same call: the second claims nothing.
+ * Reading first and marking afterwards would mail some professors twice.
+ *
+ * **Release on failure.** If the mail throws, that owner's calls are un-stamped and the next
+ * run picks them up again. One bad address does not stop the other owners' mail, and does not
+ * silently consume the only attempt.
  */
 
 export type Exec = (sql: string, params: unknown[]) => Promise<Record<string, unknown>[]>;
@@ -29,7 +35,18 @@ interface DueRow {
   members: { name: string; studentId: string; role: string }[];
 }
 
-const DUE_SQL = `
+/** Stamps every call whose deadline has passed and is unsent, and says which it stamped. */
+const CLAIM_SQL = `
+  UPDATE "TeamCall"
+     SET "digestSentAt" = $1
+   WHERE deadline <= $1
+     AND "digestSentAt" IS NULL
+  RETURNING id
+`;
+
+const RELEASE_SQL = `UPDATE "TeamCall" SET "digestSentAt" = NULL WHERE id = ANY($1::text[])`;
+
+const DETAILS_SQL = `
   SELECT t.id,
          t.title,
          t.kind::text                         AS kind,
@@ -53,25 +70,33 @@ const DUE_SQL = `
     LEFT JOIN "Course" c     ON c.id = t."courseId"
     LEFT JOIN "TeamMember" m ON m."teamId" = t.id
     LEFT JOIN "User" mu      ON mu.id = m."userId"
-   WHERE t.deadline <= $1
-     AND t."digestSentAt" IS NULL
+   WHERE t.id = ANY($1::text[])
    GROUP BY t.id, c.code, u.name, u.email, u.role
    ORDER BY t.deadline ASC
 `;
 
-const MARK_SQL = `UPDATE "TeamCall" SET "digestSentAt" = $1 WHERE id = ANY($2::text[])`;
-
 const asMembers = (value: unknown): DueRow['members'] =>
   (typeof value === 'string' ? JSON.parse(value) : (value ?? [])) as DueRow['members'];
 
-/** Mails every owning TA or professor whose call has closed. Returns how many were mailed. */
+export interface DigestResult {
+  /** Owners mailed. */
+  mailed: number;
+  /** Calls claimed by this run. */
+  claimed: number;
+  /** Calls released because their mail failed, and which will be retried. */
+  released: number;
+}
+
+/** Mails every owning TA or professor whose call has closed. */
 export async function runDeadlineDigest(
   exec: Exec,
   send: (mail: Mail) => Promise<void> = sendMail,
   now = new Date(),
-): Promise<number> {
-  const rows = (await exec(DUE_SQL, [now])) as unknown as DueRow[];
-  if (rows.length === 0) return 0;
+): Promise<DigestResult> {
+  const claimed = (await exec(CLAIM_SQL, [now])).map((r) => String(r.id));
+  if (claimed.length === 0) return { mailed: 0, claimed: 0, released: 0 };
+
+  const rows = (await exec(DETAILS_SQL, [claimed])) as unknown as DueRow[];
 
   const byOwner = new Map<string, DueRow[]>();
   for (const row of rows) {
@@ -80,15 +105,14 @@ export async function runDeadlineDigest(
     byOwner.set(row.owner_email, list);
   }
 
-  let sent = 0;
+  let mailed = 0;
+  const release: string[] = [];
   for (const [, teams] of byOwner) {
     const owner = teams[0]!;
-    const ids = teams.map((t) => t.id);
     // Students raise calls too; the brief asks for the mail to reach the owning staff member.
-    if (owner.owner_role === 'STUDENT') {
-      await exec(MARK_SQL, [now, ids]);
-      continue;
-    }
+    // Their claim stands: there is nothing to send, so nothing to retry.
+    if (owner.owner_role === 'STUDENT') continue;
+
     const csvTeams: CsvTeam[] = teams.map((t) => ({
       title: t.title,
       kind: teamKindId(t.kind as TeamKind),
@@ -97,29 +121,35 @@ export async function runDeadlineDigest(
       deadline: new Date(t.deadline).toISOString(),
       members: asMembers(t.members),
     }));
-    await send({
-      to: owner.owner_email,
-      subject: `Teams closed: ${teams.length === 1 ? owner.title : `${teams.length} calls`}`,
-      text: [
-        `${teams.length === 1 ? 'A team call' : `${teams.length} team calls`} you own passed its deadline.`,
-        'The attached sheet lists the teams, member names, university IDs, group roles and titles.',
-        '',
-        ...csvTeams.map((t) => `- ${t.title} — ${t.members.length} member(s)`),
-      ].join('\n'),
-      attachments: [{ filename: 'teams.csv', contentType: 'text/csv;charset=utf-8', content: withBom(teamsToCsv(csvTeams)) }],
-    });
-    await exec(MARK_SQL, [now, ids]);
-    sent += 1;
+    try {
+      await send({
+        to: owner.owner_email,
+        subject: `Teams closed: ${teams.length === 1 ? owner.title : `${teams.length} calls`}`,
+        text: [
+          `${teams.length === 1 ? 'A team call' : `${teams.length} team calls`} you own passed its deadline.`,
+          'The attached sheet lists the teams, member names, university IDs, group roles and titles.',
+          '',
+          ...csvTeams.map((t) => `- ${t.title} — ${t.members.length} member(s)`),
+        ].join('\n'),
+        attachments: [{ filename: 'teams.csv', contentType: 'text/csv;charset=utf-8', content: withBom(teamsToCsv(csvTeams)) }],
+      });
+      mailed += 1;
+    } catch (err) {
+      console.error(`[deadline-digest] mail to ${owner.owner_email} failed; releasing ${teams.length} call(s)`, err);
+      release.push(...teams.map((t) => t.id));
+    }
   }
-  return sent;
+
+  if (release.length > 0) await exec(RELEASE_SQL, [release]);
+  return { mailed, claimed: claimed.length, released: release.length };
 }
 
 const HOUR_MS = 60 * 60 * 1000;
 
 /**
  * The in-process runner, for `npm run dev` and any host that keeps a process alive. On Neon
- * the hourly Function Trigger owns this job instead; both are safe to have, because
- * `digestSentAt` makes a second run a no-op.
+ * the hourly Function Trigger owns this job instead; both can run, because the claim above
+ * is atomic.
  */
 export function startDeadlineDigest(exec: Exec, intervalMs = HOUR_MS) {
   const tick = () => {

@@ -10,9 +10,9 @@ import { defineConfig } from "@neon/config/v1";
  *   `DATABASE_URL_UNPOOLED`; the API queries over the pooled `DATABASE_URL`.
  * - **buckets.pictures** — profile pictures and team pictures. Rows keep the object key and
  *   the API signs a URL on read (`server/src/storage.ts`). Private, so a student's photo is
- *   not readable by URL alone. (`neon init` also created a `public_read` bucket named
- *   `uploads`; a bucket's access level is fixed at creation, so this one was made instead.
- *   `uploads` is unused and can be deleted.)
+ *   not readable by URL alone. (`neon init` created a `public_read` bucket named `uploads`,
+ *   and a bucket's access level is fixed at creation, so this one was made instead; `uploads`
+ *   was verified empty and unreferenced, then deleted.)
  * - **functions.digest** — the deadline spreadsheet job, run by the trigger below, next to
  *   the data and without a process that has to stay alive.
  * - **auth / aiGateway / preview.realtime** — provisioned, not wired into the app. The hub
