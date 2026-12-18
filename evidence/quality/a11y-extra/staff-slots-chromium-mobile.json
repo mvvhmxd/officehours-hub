@@ -1,0 +1,16 @@
+{
+  "page": "staff-slots",
+  "project": "chromium-mobile",
+  "lang": "en",
+  "title": "My slots · OfficeHours Hub",
+  "overflow320": 0,
+  "wideAt320": [
+    "th right=355",
+    "th right=457",
+    "th.col-actions right=549"
+  ],
+  "overflow200": 0,
+  "overflowSpacing": 0,
+  "clippedSpacing": [],
+  "bestPractice": []
+}

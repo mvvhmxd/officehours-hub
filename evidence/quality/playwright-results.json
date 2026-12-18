@@ -2,17 +2,17 @@
   "config": {
     "argv": [
       "/opt/homebrew/Cellar/node@22/22.24.0/bin/node",
-      "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/node_modules/.bin/playwright",
+      "<workspace>-2026-12-15-331445/officehours-hub/node_modules/.bin/playwright",
       "test",
       "-c",
       "e2e/playwright.config.ts"
     ],
-    "configFile": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/playwright.config.ts",
-    "rootDir": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e",
+    "configFile": "<workspace>-2026-12-15-331445/officehours-hub/e2e/playwright.config.ts",
+    "rootDir": "<workspace>-2026-12-15-331445/officehours-hub/e2e",
     "failOnFlakyTests": false,
     "forbidOnly": false,
     "fullyParallel": false,
-    "globalSetup": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/global-setup.ts",
+    "globalSetup": "<workspace>-2026-12-15-331445/officehours-hub/e2e/global-setup.ts",
     "globalTeardown": null,
     "globalTimeout": 0,
     "grep": {},
@@ -24,7 +24,7 @@
     "preserveOutput": "always",
     "projects": [
       {
-        "outputDir": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/evidence/quality/test-results",
+        "outputDir": "<workspace>-2026-12-15-331445/officehours-hub/evidence/quality/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
@@ -32,7 +32,7 @@
         },
         "id": "chromium-desktop",
         "name": "chromium-desktop",
-        "testDir": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e",
+        "testDir": "<workspace>-2026-12-15-331445/officehours-hub/e2e",
         "testIgnore": [],
         "testMatch": [
           "/.*\\.spec\\.ts/"
@@ -40,7 +40,7 @@
         "timeout": 120000
       },
       {
-        "outputDir": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/evidence/quality/test-results",
+        "outputDir": "<workspace>-2026-12-15-331445/officehours-hub/evidence/quality/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
@@ -48,7 +48,7 @@
         },
         "id": "chromium-mobile",
         "name": "chromium-mobile",
-        "testDir": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e",
+        "testDir": "<workspace>-2026-12-15-331445/officehours-hub/e2e",
         "testIgnore": [],
         "testMatch": [
           "/.*\\.spec\\.ts/"
@@ -56,7 +56,7 @@
         "timeout": 120000
       },
       {
-        "outputDir": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/evidence/quality/test-results",
+        "outputDir": "<workspace>-2026-12-15-331445/officehours-hub/evidence/quality/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
@@ -64,7 +64,7 @@
         },
         "id": "firefox-desktop",
         "name": "firefox-desktop",
-        "testDir": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e",
+        "testDir": "<workspace>-2026-12-15-331445/officehours-hub/e2e",
         "testIgnore": [],
         "testMatch": [
           "/.*\\.spec\\.ts/"
@@ -72,7 +72,7 @@
         "timeout": 120000
       },
       {
-        "outputDir": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/evidence/quality/test-results",
+        "outputDir": "<workspace>-2026-12-15-331445/officehours-hub/evidence/quality/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
@@ -80,7 +80,7 @@
         },
         "id": "firefox-mobile",
         "name": "firefox-mobile",
-        "testDir": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e",
+        "testDir": "<workspace>-2026-12-15-331445/officehours-hub/e2e",
         "testIgnore": [],
         "testMatch": [
           "/.*\\.spec\\.ts/"
@@ -88,7 +88,7 @@
         "timeout": 120000
       },
       {
-        "outputDir": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/evidence/quality/test-results",
+        "outputDir": "<workspace>-2026-12-15-331445/officehours-hub/evidence/quality/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
@@ -96,7 +96,7 @@
         },
         "id": "webkit-desktop",
         "name": "webkit-desktop",
-        "testDir": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e",
+        "testDir": "<workspace>-2026-12-15-331445/officehours-hub/e2e",
         "testIgnore": [],
         "testMatch": [
           "/.*\\.spec\\.ts/"
@@ -104,7 +104,7 @@
         "timeout": 120000
       },
       {
-        "outputDir": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/evidence/quality/test-results",
+        "outputDir": "<workspace>-2026-12-15-331445/officehours-hub/evidence/quality/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
@@ -112,7 +112,7 @@
         },
         "id": "webkit-mobile",
         "name": "webkit-mobile",
-        "testDir": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e",
+        "testDir": "<workspace>-2026-12-15-331445/officehours-hub/e2e",
         "testIgnore": [],
         "testMatch": [
           "/.*\\.spec\\.ts/"
@@ -124,15 +124,15 @@
       {
         "grep": {},
         "grepInvert": null,
-        "outputDir": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/evidence/quality/test-results",
+        "outputDir": "<workspace>-2026-12-15-331445/officehours-hub/evidence/quality/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
           "actualWorkers": 1
         },
         "name": "chromium-desktop",
-        "testDir": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e",
-        "snapshotDir": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e",
+        "testDir": "<workspace>-2026-12-15-331445/officehours-hub/e2e",
+        "snapshotDir": "<workspace>-2026-12-15-331445/officehours-hub/e2e",
         "testIgnore": [],
         "testMatch": {},
         "timeout": 120000,
@@ -164,15 +164,15 @@
       {
         "grep": {},
         "grepInvert": null,
-        "outputDir": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/evidence/quality/test-results",
+        "outputDir": "<workspace>-2026-12-15-331445/officehours-hub/evidence/quality/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
           "actualWorkers": 1
         },
         "name": "chromium-mobile",
-        "testDir": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e",
-        "snapshotDir": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e",
+        "testDir": "<workspace>-2026-12-15-331445/officehours-hub/e2e",
+        "snapshotDir": "<workspace>-2026-12-15-331445/officehours-hub/e2e",
         "testIgnore": [],
         "testMatch": {},
         "timeout": 120000,
@@ -204,15 +204,15 @@
       {
         "grep": {},
         "grepInvert": null,
-        "outputDir": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/evidence/quality/test-results",
+        "outputDir": "<workspace>-2026-12-15-331445/officehours-hub/evidence/quality/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
           "actualWorkers": 1
         },
         "name": "firefox-desktop",
-        "testDir": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e",
-        "snapshotDir": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e",
+        "testDir": "<workspace>-2026-12-15-331445/officehours-hub/e2e",
+        "snapshotDir": "<workspace>-2026-12-15-331445/officehours-hub/e2e",
         "testIgnore": [],
         "testMatch": {},
         "timeout": 120000,
@@ -244,15 +244,15 @@
       {
         "grep": {},
         "grepInvert": null,
-        "outputDir": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/evidence/quality/test-results",
+        "outputDir": "<workspace>-2026-12-15-331445/officehours-hub/evidence/quality/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
           "actualWorkers": 1
         },
         "name": "firefox-mobile",
-        "testDir": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e",
-        "snapshotDir": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e",
+        "testDir": "<workspace>-2026-12-15-331445/officehours-hub/e2e",
+        "snapshotDir": "<workspace>-2026-12-15-331445/officehours-hub/e2e",
         "testIgnore": [],
         "testMatch": {},
         "timeout": 120000,
@@ -284,15 +284,15 @@
       {
         "grep": {},
         "grepInvert": null,
-        "outputDir": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/evidence/quality/test-results",
+        "outputDir": "<workspace>-2026-12-15-331445/officehours-hub/evidence/quality/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
           "actualWorkers": 1
         },
         "name": "webkit-desktop",
-        "testDir": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e",
-        "snapshotDir": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e",
+        "testDir": "<workspace>-2026-12-15-331445/officehours-hub/e2e",
+        "snapshotDir": "<workspace>-2026-12-15-331445/officehours-hub/e2e",
         "testIgnore": [],
         "testMatch": {},
         "timeout": 120000,
@@ -324,15 +324,15 @@
       {
         "grep": {},
         "grepInvert": null,
-        "outputDir": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/evidence/quality/test-results",
+        "outputDir": "<workspace>-2026-12-15-331445/officehours-hub/evidence/quality/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
           "actualWorkers": 1
         },
         "name": "webkit-mobile",
-        "testDir": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e",
-        "snapshotDir": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e",
+        "testDir": "<workspace>-2026-12-15-331445/officehours-hub/e2e",
+        "snapshotDir": "<workspace>-2026-12-15-331445/officehours-hub/e2e",
         "testIgnore": [],
         "testMatch": {},
         "timeout": 120000,
@@ -1943,7 +1943,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                         "line": 15,
                         "column": 15
                       }
@@ -1967,7 +1967,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                             "line": 15,
                             "column": 15
                           }
@@ -1984,7 +1984,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                         "line": 15,
                         "column": 15
                       }
@@ -2008,7 +2008,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                             "line": 15,
                             "column": 15
                           }
@@ -2025,7 +2025,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                         "line": 15,
                         "column": 15
                       }
@@ -2049,7 +2049,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                             "line": 15,
                             "column": 15
                           }
@@ -2066,7 +2066,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                         "line": 15,
                         "column": 15
                       }
@@ -2090,7 +2090,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                             "line": 15,
                             "column": 15
                           }
@@ -2107,7 +2107,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                         "line": 15,
                         "column": 15
                       }
@@ -2131,7 +2131,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                             "line": 15,
                             "column": 15
                           }
@@ -2148,7 +2148,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                         "line": 15,
                         "column": 15
                       }
@@ -2172,7 +2172,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                             "line": 15,
                             "column": 15
                           }
@@ -2200,7 +2200,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                         "line": 15,
                         "column": 15
                       }
@@ -2224,7 +2224,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                             "line": 15,
                             "column": 15
                           }
@@ -2241,7 +2241,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                         "line": 15,
                         "column": 15
                       }
@@ -2265,7 +2265,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                             "line": 15,
                             "column": 15
                           }
@@ -2282,7 +2282,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                         "line": 15,
                         "column": 15
                       }
@@ -2306,7 +2306,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                             "line": 15,
                             "column": 15
                           }
@@ -2323,7 +2323,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                         "line": 15,
                         "column": 15
                       }
@@ -2347,7 +2347,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                             "line": 15,
                             "column": 15
                           }
@@ -2364,7 +2364,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                         "line": 15,
                         "column": 15
                       }
@@ -2388,7 +2388,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                             "line": 15,
                             "column": 15
                           }
@@ -2405,7 +2405,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                         "line": 15,
                         "column": 15
                       }
@@ -2429,7 +2429,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                             "line": 15,
                             "column": 15
                           }
@@ -2457,7 +2457,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                         "line": 15,
                         "column": 15
                       }
@@ -2481,7 +2481,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                             "line": 15,
                             "column": 15
                           }
@@ -2498,7 +2498,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                         "line": 15,
                         "column": 15
                       }
@@ -2522,7 +2522,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                             "line": 15,
                             "column": 15
                           }
@@ -2539,7 +2539,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                         "line": 15,
                         "column": 15
                       }
@@ -2563,7 +2563,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                             "line": 15,
                             "column": 15
                           }
@@ -2580,7 +2580,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                         "line": 15,
                         "column": 15
                       }
@@ -2604,7 +2604,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                             "line": 15,
                             "column": 15
                           }
@@ -2621,7 +2621,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                         "line": 15,
                         "column": 15
                       }
@@ -2645,7 +2645,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                             "line": 15,
                             "column": 15
                           }
@@ -2662,7 +2662,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                         "line": 15,
                         "column": 15
                       }
@@ -2686,7 +2686,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                             "line": 15,
                             "column": 15
                           }
@@ -2714,7 +2714,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                         "line": 15,
                         "column": 15
                       }
@@ -2738,7 +2738,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                             "line": 15,
                             "column": 15
                           }
@@ -2755,7 +2755,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                         "line": 15,
                         "column": 15
                       }
@@ -2779,7 +2779,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                             "line": 15,
                             "column": 15
                           }
@@ -2796,7 +2796,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                         "line": 15,
                         "column": 15
                       }
@@ -2820,7 +2820,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                             "line": 15,
                             "column": 15
                           }
@@ -2837,7 +2837,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                         "line": 15,
                         "column": 15
                       }
@@ -2861,7 +2861,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                             "line": 15,
                             "column": 15
                           }
@@ -2878,7 +2878,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                         "line": 15,
                         "column": 15
                       }
@@ -2902,7 +2902,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                             "line": 15,
                             "column": 15
                           }
@@ -2919,7 +2919,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                         "line": 15,
                         "column": 15
                       }
@@ -2943,7 +2943,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                             "line": 15,
                             "column": 15
                           }
@@ -2971,7 +2971,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                         "line": 15,
                         "column": 15
                       }
@@ -2995,7 +2995,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                             "line": 15,
                             "column": 15
                           }
@@ -3012,7 +3012,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                         "line": 15,
                         "column": 15
                       }
@@ -3036,7 +3036,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                             "line": 15,
                             "column": 15
                           }
@@ -3053,7 +3053,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                         "line": 15,
                         "column": 15
                       }
@@ -3077,7 +3077,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                             "line": 15,
                             "column": 15
                           }
@@ -3094,7 +3094,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                         "line": 15,
                         "column": 15
                       }
@@ -3118,7 +3118,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                             "line": 15,
                             "column": 15
                           }
@@ -3135,7 +3135,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                         "line": 15,
                         "column": 15
                       }
@@ -3159,7 +3159,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                             "line": 15,
                             "column": 15
                           }
@@ -3176,7 +3176,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                         "line": 15,
                         "column": 15
                       }
@@ -3200,7 +3200,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                             "line": 15,
                             "column": 15
                           }
@@ -3228,7 +3228,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                         "line": 15,
                         "column": 15
                       }
@@ -3252,7 +3252,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                             "line": 15,
                             "column": 15
                           }
@@ -3269,7 +3269,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                         "line": 15,
                         "column": 15
                       }
@@ -3293,7 +3293,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                             "line": 15,
                             "column": 15
                           }
@@ -3310,7 +3310,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                         "line": 15,
                         "column": 15
                       }
@@ -3334,7 +3334,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                             "line": 15,
                             "column": 15
                           }
@@ -3351,7 +3351,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                         "line": 15,
                         "column": 15
                       }
@@ -3375,7 +3375,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                             "line": 15,
                             "column": 15
                           }
@@ -3392,7 +3392,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                         "line": 15,
                         "column": 15
                       }
@@ -3416,7 +3416,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                             "line": 15,
                             "column": 15
                           }
@@ -3433,7 +3433,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                         "line": 15,
                         "column": 15
                       }
@@ -3457,7 +3457,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j2.spec.ts",
                             "line": 15,
                             "column": 15
                           }
@@ -3502,7 +3502,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
                         "line": 5,
                         "column": 15
                       }
@@ -3526,7 +3526,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
                             "line": 5,
                             "column": 15
                           }
@@ -3543,7 +3543,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
                         "line": 5,
                         "column": 15
                       }
@@ -3567,7 +3567,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
                             "line": 5,
                             "column": 15
                           }
@@ -3584,7 +3584,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
                         "line": 5,
                         "column": 15
                       }
@@ -3608,7 +3608,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
                             "line": 5,
                             "column": 15
                           }
@@ -3625,7 +3625,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
                         "line": 5,
                         "column": 15
                       }
@@ -3649,7 +3649,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
                             "line": 5,
                             "column": 15
                           }
@@ -3666,7 +3666,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
                         "line": 5,
                         "column": 15
                       }
@@ -3690,7 +3690,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
                             "line": 5,
                             "column": 15
                           }
@@ -3707,7 +3707,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
                         "line": 5,
                         "column": 15
                       }
@@ -3731,7 +3731,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
                             "line": 5,
                             "column": 15
                           }
@@ -3759,7 +3759,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
                         "line": 5,
                         "column": 15
                       }
@@ -3783,7 +3783,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
                             "line": 5,
                             "column": 15
                           }
@@ -3800,7 +3800,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
                         "line": 5,
                         "column": 15
                       }
@@ -3824,7 +3824,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
                             "line": 5,
                             "column": 15
                           }
@@ -3841,7 +3841,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
                         "line": 5,
                         "column": 15
                       }
@@ -3865,7 +3865,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
                             "line": 5,
                             "column": 15
                           }
@@ -3882,7 +3882,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
                         "line": 5,
                         "column": 15
                       }
@@ -3906,7 +3906,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
                             "line": 5,
                             "column": 15
                           }
@@ -3923,7 +3923,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
                         "line": 5,
                         "column": 15
                       }
@@ -3947,7 +3947,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
                             "line": 5,
                             "column": 15
                           }
@@ -3964,7 +3964,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
                         "line": 5,
                         "column": 15
                       }
@@ -3988,7 +3988,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/j3.spec.ts",
                             "line": 5,
                             "column": 15
                           }
@@ -4033,7 +4033,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/keyboard.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/keyboard.spec.ts",
                         "line": 36,
                         "column": 15
                       }
@@ -4057,7 +4057,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/keyboard.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/keyboard.spec.ts",
                             "line": 36,
                             "column": 15
                           }
@@ -4074,7 +4074,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/keyboard.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/keyboard.spec.ts",
                         "line": 36,
                         "column": 15
                       }
@@ -4098,7 +4098,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/keyboard.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/keyboard.spec.ts",
                             "line": 36,
                             "column": 15
                           }
@@ -4115,7 +4115,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/keyboard.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/keyboard.spec.ts",
                         "line": 36,
                         "column": 15
                       }
@@ -4139,7 +4139,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/keyboard.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/keyboard.spec.ts",
                             "line": 36,
                             "column": 15
                           }
@@ -4156,7 +4156,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/keyboard.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/keyboard.spec.ts",
                         "line": 36,
                         "column": 15
                       }
@@ -4180,7 +4180,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/keyboard.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/keyboard.spec.ts",
                             "line": 36,
                             "column": 15
                           }
@@ -4197,7 +4197,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/keyboard.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/keyboard.spec.ts",
                         "line": 36,
                         "column": 15
                       }
@@ -4221,7 +4221,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/keyboard.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/keyboard.spec.ts",
                             "line": 36,
                             "column": 15
                           }
@@ -4238,7 +4238,7 @@
                     {
                       "type": "serial",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/keyboard.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/keyboard.spec.ts",
                         "line": 36,
                         "column": 15
                       }
@@ -4262,7 +4262,7 @@
                         {
                           "type": "serial",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/keyboard.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/keyboard.spec.ts",
                             "line": 36,
                             "column": 15
                           }
@@ -5517,7 +5517,7 @@
                       "type": "skip",
                       "description": "mobile projects only",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/responsive.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/responsive.spec.ts",
                         "line": 26,
                         "column": 10
                       }
@@ -5542,7 +5542,7 @@
                           "type": "skip",
                           "description": "mobile projects only",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/responsive.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/responsive.spec.ts",
                             "line": 26,
                             "column": 10
                           }
@@ -5583,7 +5583,7 @@
                       "type": "skip",
                       "description": "mobile projects only",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/responsive.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/responsive.spec.ts",
                         "line": 26,
                         "column": 10
                       }
@@ -5608,7 +5608,7 @@
                           "type": "skip",
                           "description": "mobile projects only",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/responsive.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/responsive.spec.ts",
                             "line": 26,
                             "column": 10
                           }
@@ -5649,7 +5649,7 @@
                       "type": "skip",
                       "description": "mobile projects only",
                       "location": {
-                        "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/responsive.spec.ts",
+                        "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/responsive.spec.ts",
                         "line": 26,
                         "column": 10
                       }
@@ -5674,7 +5674,7 @@
                           "type": "skip",
                           "description": "mobile projects only",
                           "location": {
-                            "file": "/Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/e2e/responsive.spec.ts",
+                            "file": "<workspace>-2026-12-15-331445/officehours-hub/e2e/responsive.spec.ts",
                             "line": 26,
                             "column": 10
                           }

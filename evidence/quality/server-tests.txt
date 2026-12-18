@@ -1,5 +1,5 @@
 
- RUN  v5.1.2 /Users/balash/Library/Application Support/Claude/scratch-workspaces/113aa3d0-9800-46cc-8594-4191ec596dff/34900371-88fa-4850-a988-288b646956bc/scratch-2026-12-15-331445/officehours-hub/server
+ RUN  v5.1.2 <workspace>-2026-12-15-331445/officehours-hub/server
 
  ✓ tests/j2.test.ts > J2 POST /api/requests: success > 201 red request: RequestView + stored row + score breakdown (no history = 50) 182ms
  ✓ tests/j2.test.ts > J2 POST /api/requests: success > 201 green request: score 20, and history is applied (omar served last round: 20 - 20 = 0; mona unserved: 50 + 30 = 80) 262ms

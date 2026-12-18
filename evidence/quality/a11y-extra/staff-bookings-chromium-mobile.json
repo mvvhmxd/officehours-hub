@@ -1,0 +1,16 @@
+{
+  "page": "staff-bookings",
+  "project": "chromium-mobile",
+  "lang": "en",
+  "title": "Bookings and attendance · OfficeHours Hub",
+  "overflow320": 0,
+  "wideAt320": [
+    "th right=372",
+    "th right=454",
+    "th.col-actions right=575"
+  ],
+  "overflow200": 0,
+  "overflowSpacing": 0,
+  "clippedSpacing": [],
+  "bestPractice": []
+}

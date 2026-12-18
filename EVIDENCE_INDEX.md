@@ -42,6 +42,8 @@ Every course requirement → the file, test or command that proves it. All evide
 | Positive and negative tests | `evidence/quality/server-tests.txt` (167/167, every test name) |
 | Business-rule test | `server/tests/allocation.test.ts` "BUSINESS RULE: reference scenario" (90/80/50/30) with two negative controls |
 | Concurrency | `allocation.test.ts` "two simultaneous allocate calls"; `j3.test.ts` "ATOMICITY: two concurrent PATCHes" |
+| Final-version run, v1.0.2 (Chromium, 2 widths) | `evidence/quality/v1.0.2-server-tests.txt` (167/167), `evidence/quality/v1.0.2-e2e-chromium.txt` (75 passed, 1 skipped, 0 failed) |
+| Reflow 320 px, 200% zoom, text spacing, language and titles | `e2e/a11y-extra.spec.ts`; per-page results in `evidence/quality/a11y-extra/*.json` |
 | Compatibility (3 engines × 2 widths) | `evidence/quality/e2e-summary.md`, `evidence/quality/playwright-report/`, `playwright-results.json` |
 | Regression | GitHub Actions `.github/workflows/ci.yml`; run history on GitHub (failure 49673270976 → fix → success 49674392115 and later) |
 | Tested setup | `README.md`; `evidence/quality/setup-check.md` |
@@ -51,6 +53,7 @@ Every course requirement → the file, test or command that proves it. All evide
 | Requirement | Evidence |
 |---|---|
 | Threats, controls, verification | `docs/security.md` (SEC-01 … SEC-19) |
+| Stored markup in a real browser (SEC-07b) | `e2e/security.spec.ts` (6/6 in `evidence/quality/v1.0.2-e2e-chromium.txt`) |
 | Attack tests | `server/tests/security.test.ts` (19), `security.j1j2.test.ts` (9), SEC cases in `j1`/`j2` tests; results in `evidence/quality/server-tests.txt` |
 | No secrets in the repository | `.gitignore` (`.env*`, except `.env.example`); SEC-17 test |
 
@@ -60,7 +63,7 @@ Every course requirement → the file, test or command that proves it. All evide
 |---|---|
 | Defect diagnosed and fixed, before/after | `evidence/diagnosis/defect-01.md`, `defect-01-before-375.jpg`, `defect-01-after-375.jpg`, `defect-01-restore-diff.txt` |
 | Insufficient-evidence diagnosis | `evidence/diagnosis/insufficient-evidence-01.md` with `-ci-failure.log`, `-reproduced.log`, `-fixed.log`; fix commit ddf9721 |
-| Open defects and next actions | `docs/known-issues.md` (19 items, incl. #19 dependency audit: `evidence/quality/npm-audit-prod.txt`) |
+| Open defects and next actions | `docs/known-issues.md` (20 items, incl. #19 dependency audit: `evidence/quality/npm-audit-prod.txt`) |
 
 ## Project management and submission
 
@@ -68,7 +71,7 @@ Every course requirement → the file, test or command that proves it. All evide
 |---|---|
 | Decisions | `docs/decisions.md` (D1-D9) |
 | Frozen contract | `docs/CONTRACTS.md` |
-| Report | `report/OfficeHours-Hub-Report.docx` (built from `report/report.md` by `report/build_docx.py`) |
+| Report | `OfficeHours_Hub_Project_Report.pdf` / `.docx`, submitted with this repository (course template) |
 | Slides, demo script | `presentation/slides.pptx`, `presentation/demo-script.md` |
 | Individual defense | `presentation/defense-prep.md` |
-| Tagged version | `git tag` → see report cover |
+| Tagged version | `v1.0.2` (`git rev-parse v1.0.2`); the report cover and the slides name the same tag |

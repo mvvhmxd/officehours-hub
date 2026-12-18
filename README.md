@@ -136,7 +136,7 @@ officehours-hub/
   e2e/               Playwright specs and axe checks
   docs/              contract, decisions, security, state plan, API, known issues
   evidence/          test logs, journey transcripts, screenshots
-  report/            report draft
+  report/            diagrams for the report
   scripts/           evidence capture scripts
 ```
 
@@ -156,7 +156,7 @@ The hosted copy (Vercel and Neon) is optional; the assessed setup is the local o
 - [docs/design-system.md](docs/design-system.md): design system
 - [docs/known-issues.md](docs/known-issues.md): open defects and limitations
 - [evidence/README.md](evidence/README.md) and [EVIDENCE_INDEX.md](EVIDENCE_INDEX.md): index of evidence files (to be added by the evidence step; may not exist yet)
-- [report/](report/): written report
+- [report/](report/): report diagrams (the written report is submitted as a PDF and DOCX beside this repository)
 
 ## Version
 

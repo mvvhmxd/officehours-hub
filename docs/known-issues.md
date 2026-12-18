@@ -1,6 +1,6 @@
 # Known issues and limitations
 
-Open at submission, 2026-12-16. "Next action" is what we would do first; none of it is scheduled.
+Open at submission (v1.0.2), 2026-12-18. "Next action" is what we would do first; none of it is scheduled.
 
 | # | Issue | Impact | Next action |
 |---|---|---|---|
@@ -23,3 +23,4 @@ Open at submission, 2026-12-16. "Next action" is what we would do first; none of
 | 17 | **Resolved: fresh-database migration.** The clean-clone check on commit 4ac8d12 applied both migrations to an empty database (`evidence/quality/clean-clone-check.md`). | None. | None. |
 | 18 | **Shared demo password and public seed.** Every seeded account uses `Demo!2026`; the seed wipes all tables. | Never run against real data or a public deployment with real users. | Keep the live demo database separate and disposable. |
 | 19 | **Known vulnerabilities in dependencies.** `npm audit --omit=dev` on v1.0.0 reports 7 (6 high, 1 moderate): react-router 6 (open redirect, ReDoS), zod 3 (memory use on oversized collections), and `deepmerge-ts`/`effect` inside the Prisma CLI (`evidence/quality/npm-audit-prod.txt`). | Low for this app as built: every navigation target is a fixed internal path, request bodies are capped at Fastify's default 1 MiB and arrays in our schemas are short (skills max 5), and the Prisma CLI runs only at build or migrate time, not on requests. Not verified by an attack test. | Upgrade to react-router 7 and zod 4 (both breaking), run `npm audit fix` for the Prisma tooling, then re-run all tests. We did not do this the night before submission. |
+| 20 | **Resolved in v1.0.2: reflow at 320 px.** The top bar overflowed by 9 px on four student pages at 320 CSS px (WCAG 1.4.10). Found by `e2e/a11y-extra.spec.ts`; fixed with a wrapping rule in `client/src/styles/app.css`. | None. | None. |
